@@ -1,5 +1,4 @@
-ECHO attivo.
-bin\ 
-doc\ 
+bin/ 
+doc/ 
 *.log 
 *.pdf 
