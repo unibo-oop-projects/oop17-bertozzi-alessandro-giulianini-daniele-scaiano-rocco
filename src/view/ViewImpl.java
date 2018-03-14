@@ -2,7 +2,6 @@ package view;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
-import java.awt.Graphics;
 import java.awt.Toolkit;
 import java.util.Arrays;
 import java.util.List;
@@ -12,8 +11,7 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import game.Entity;
-import utilities.ImageLoader;
-import utilities.Pair;
+import game.GameState;
 
 /**
  *
@@ -48,25 +46,25 @@ public final class ViewImpl extends JFrame implements View {
         this.mainPanel = new JPanel(cards);
         this.add(mainPanel);
         this.mainPanel.add(new Menu(this), Menu.TITLE);
-        this.setVisible(true);
     }
 
     @Override
     public void setController(final Controller controller) {
         this.controller = controller;
     }
+ 
+    @Override
+    public void start() {
+        this.setVisible(true);
+    }
 
     @Override
-    public void draw(final List<Entity> gameEntities) {
-        final Graphics graphics =  Arrays.stream(this.mainPanel.getComponents())
-                                           .filter(comp -> comp.isVisible())
-                                           .findFirst()
-                                           .get().getGraphics();
-        gameEntities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
-                             .forEach(p -> {
-                                 graphics.drawImage(p.getY(), (int) p.getX().getX(), 
-                                         (int) p.getX().getY(), 16, 16, null);
-                             });
+    public void draw(final List<Entity> gameEntities, final GameState state) {
+        final ActiveWindow window = (ActiveWindow) Arrays.stream(this.mainPanel.getComponents())
+                                                         .filter(comp -> comp.isVisible())
+                                                         .findFirst()
+                                                         .get();
+        window.render(gameEntities, state);
     }
 
     @Override

@@ -3,6 +3,7 @@ package view;
 import java.util.List;
 import controller.Controller;
 import game.Entity;
+import game.GameState;
 
 /**
  * 
@@ -14,10 +15,15 @@ public interface View {
      */
     void setController(Controller controller);
     /**
+     * Starts the view.
+     */
+    void start();
+    /**
      * Draws the view. Must be called in every cycle of the gameLoop
      * @param gameEntities All the entities currently in the game
+     * @param state the state of the game
      */
-    void draw(List<Entity> gameEntities);
+    void draw(List<Entity> gameEntities, GameState state);
     /**
      * @return the last input
      */
