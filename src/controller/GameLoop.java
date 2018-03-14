@@ -60,7 +60,7 @@ public final class GameLoop implements Runnable {
                 delta--;
             }
             if (this.state.equals(GameLoopState.RUNNING)) {
-                this.view.draw(this.game.getEntities(), this.game.getState());
+                this.view.draw(this.game.getEntities(), this.game.getMode());
             }
             frames++;
             if (System.currentTimeMillis() - timer > 1000) {

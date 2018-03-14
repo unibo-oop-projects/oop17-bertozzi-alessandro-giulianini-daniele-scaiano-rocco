@@ -39,17 +39,15 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void pauseGameLoop() {
-        this.gameLoop.pause();
     }
 
     @Override
     public void resumeGameLoop() {
-        this.gameLoop.resume();
     }
 
     @Override
     public GameState checkGameState() {
-        return this.game.getState();
+        return null;
     } 
 
 }
