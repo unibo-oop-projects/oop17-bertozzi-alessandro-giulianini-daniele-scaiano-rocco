@@ -1,5 +1,6 @@
 package controller;
 
+import game.GameMode;
 import game.GameState;
 import view.View;
 
@@ -14,8 +15,9 @@ public interface Controller {
     void setView(View view);
     /**
      * Starts the gameLoop.
+     * @mode the gamemode chosen
      */
-    void startGameLoop();
+    void startGameLoop(GameMode mode);
     /**
      * Stops the gameLoop.
      */

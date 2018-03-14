@@ -5,6 +5,10 @@ package controller;
  */
 public enum GameLoopState {
     /**
+     * GameLoop created but not running yet.
+     */
+    READY,
+    /**
      * GameLoop running.
      */
     RUNNING,
