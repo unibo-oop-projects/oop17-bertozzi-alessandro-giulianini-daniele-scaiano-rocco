@@ -15,9 +15,18 @@ import game.Entity;
  *
  */
 public final class ViewImpl extends JFrame implements View {
-
-    private static final int HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height;
-    private static final int WIDTH = Toolkit.getDefaultToolkit().getScreenSize().width;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 4682353300719766083L;
+    /**
+     * The width of the main window. 
+     */
+    public static final int SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().width / 6 * 5;
+    /**
+     * The height of the main window.
+     */
+    public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height / 6 * 5;
 
     private Controller controller;
     private final JPanel mainPanel;
@@ -28,17 +37,13 @@ public final class ViewImpl extends JFrame implements View {
      */
     public ViewImpl() {
         this.setTitle("SpaceWar 2.0");
-
-        this.setMinimumSize(new Dimension(WIDTH / 4, HEIGHT / 4));
-        this.setPreferredSize(new Dimension(WIDTH / 3 * 2, HEIGHT / 3 * 2));
-        this.setMaximumSize(new Dimension(WIDTH, HEIGHT));
-
+        this.setMinimumSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(true);
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         this.mainPanel = new JPanel(cards);
         this.add(mainPanel);
-        this.mainPanel.add(new Menu(this, this.getWidth(), this.getHeight()), Menu.TITLE);
+        this.mainPanel.add(new Menu(this), Menu.TITLE);
         this.setVisible(true);
     }
 
