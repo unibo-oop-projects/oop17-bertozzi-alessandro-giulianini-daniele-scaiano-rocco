@@ -5,13 +5,9 @@ package game;
  */
 public enum GameState {
     /**
-     * Game running in SinglePlayer mode.
+     * Game running.
      */
-    SINGLEPLAYER,
-    /**
-     * Game running in MultiPlayer mode.
-     */
-    MULTIPLAYER,
+    RUNNING,
     /**
      * Game won.
      */
