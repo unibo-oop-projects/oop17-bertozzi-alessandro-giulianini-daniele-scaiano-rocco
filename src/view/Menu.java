@@ -38,7 +38,7 @@ public final class Menu extends JPanel {
         this.play.setOpaque(false);
         this.play.setContentAreaFilled(false);
         this.play.addActionListener(e -> {
-            view.addWindow(new GameWindow(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT), GameWindow.TITLE);
+            view.addWindow(new GameWindow(), GameWindow.TITLE);
             view.switchWindow(GameWindow.TITLE);
         });
         this.add(play);

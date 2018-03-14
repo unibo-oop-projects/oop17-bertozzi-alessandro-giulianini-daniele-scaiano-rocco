@@ -2,7 +2,9 @@ package view;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
+import java.awt.Graphics;
 import java.awt.Toolkit;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.JFrame;
@@ -10,6 +12,8 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import game.Entity;
+import utilities.ImageLoader;
+import utilities.Pair;
 
 /**
  *
@@ -54,7 +58,15 @@ public final class ViewImpl extends JFrame implements View {
 
     @Override
     public void draw(final List<Entity> gameEntities) {
-        // TODO Auto-generated method stub
+        final Graphics graphics =  Arrays.stream(this.mainPanel.getComponents())
+                                           .filter(comp -> comp.isVisible())
+                                           .findFirst()
+                                           .get().getGraphics();
+        gameEntities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
+                             .forEach(p -> {
+                                 graphics.drawImage(p.getY(), (int) p.getX().getX(), 
+                                         (int) p.getX().getY(), 16, 16, null);
+                             });
     }
 
     @Override
