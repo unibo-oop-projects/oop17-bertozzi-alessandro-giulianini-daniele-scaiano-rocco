@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import javax.swing.JPanel;
 
 import game.Entity;
-import game.GameState;
+import game.GameMode;
 import game.ID;
 import utilities.ImageLoader;
 import utilities.Pair;
@@ -37,13 +37,13 @@ public final class GameWindow extends JPanel implements ActiveWindow {
     }
 
     @Override
-    public void render(final List<Entity> entities, final GameState state) {
+    public void render(final List<Entity> entities, final GameMode mode) {
         entities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
                          .forEach(p -> {
                              this.getGraphics().drawImage(p.getY(), (int) p.getX().getX(), 
                                      (int) p.getX().getY(), 16, 16, null);
         });
         hud.render(entities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
-                         .collect(Collectors.toList()), state);
+                         .collect(Collectors.toList()), mode);
     }
 }

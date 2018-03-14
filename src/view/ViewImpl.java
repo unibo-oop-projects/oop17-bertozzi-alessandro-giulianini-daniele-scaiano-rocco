@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import game.Entity;
-import game.GameState;
+import game.GameMode;
 
 /**
  *
@@ -30,15 +30,17 @@ public final class ViewImpl extends JFrame implements View {
      */
     public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height / 6 * 5;
 
-    private Controller controller;
+    private final Controller controller;
     private final JPanel mainPanel;
     private final CardLayout cards = new CardLayout();
 
     /**
      * Creates the JFrame which will host all the windows of our application.
+     * @param controller the controller of the game
      */
-    public ViewImpl() {
+    public ViewImpl(final Controller controller) {
         this.setTitle("SpaceWar 2.0");
+        this.controller = controller;
         this.setMinimumSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
@@ -49,22 +51,17 @@ public final class ViewImpl extends JFrame implements View {
     }
 
     @Override
-    public void setController(final Controller controller) {
-        this.controller = controller;
-    }
- 
-    @Override
     public void start() {
         this.setVisible(true);
     }
 
     @Override
-    public void draw(final List<Entity> gameEntities, final GameState state) {
+    public void draw(final List<Entity> gameEntities, final GameMode mode) {
         final ActiveWindow window = (ActiveWindow) Arrays.stream(this.mainPanel.getComponents())
                                                          .filter(comp -> comp.isVisible())
                                                          .findFirst()
                                                          .get();
-        window.render(gameEntities, state);
+        window.render(gameEntities, mode);
     }
 
     @Override
