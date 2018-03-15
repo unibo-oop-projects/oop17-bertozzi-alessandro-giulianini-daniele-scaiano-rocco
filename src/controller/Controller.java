@@ -5,7 +5,7 @@ import game.GameState;
 import view.View;
 
 /**
- *
+ *   
  */
 public interface Controller {
     /**
