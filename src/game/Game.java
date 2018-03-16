@@ -18,4 +18,9 @@ public interface Game {
      * @return the game mode
      */
     GameMode getMode();
+    /**
+     * The method that checks if two entities are colliding with each other.
+     * It needs to be called once every cycle of the game loop.
+     */
+    void checkCollisions();
 }

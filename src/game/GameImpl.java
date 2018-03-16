@@ -12,6 +12,7 @@ public final class GameImpl implements Game {
     private GameState state;
     private final GameMode mode;
     private final List<Entity> livingEntities;
+    private final List<Entity> deadEntities;
     private int score;
     private int level;
     /**
@@ -19,6 +20,7 @@ public final class GameImpl implements Game {
      */
     public GameImpl(final GameMode mode) {
         this.livingEntities = new ArrayList<>();
+        this.deadEntities = new ArrayList<>();
         this.mode = mode;
         this.state = GameState.RUNNING;
         this.level = 0;
@@ -45,5 +47,9 @@ public final class GameImpl implements Game {
     @Override
     public GameMode getMode() {
         return this.mode;
+    }
+
+    @Override
+    public void checkCollisions() {
     }
 }
