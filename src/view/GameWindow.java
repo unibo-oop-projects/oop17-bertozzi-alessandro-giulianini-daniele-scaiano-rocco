@@ -40,8 +40,11 @@ public final class GameWindow extends JPanel implements ActiveWindow {
     public void render(final List<Entity> entities, final GameMode mode) {
         entities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
                          .forEach(p -> {
-                             this.getGraphics().drawImage(p.getY(), (int) p.getX().getX(), 
-                                     (int) p.getX().getY(), 16, 16, null);
+                             this.getGraphics().drawImage(p.getY(), 
+                                     (int) p.getX().getPosition().getXCoordinate(), 
+                                     (int) p.getX().getPosition().getYCoordinate(), 
+                                     p.getX().getHitbox().getWidth(), 
+                                     p.getX().getHitbox().getHeight(), null);
         });
         hud.render(entities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
                          .collect(Collectors.toList()), mode);

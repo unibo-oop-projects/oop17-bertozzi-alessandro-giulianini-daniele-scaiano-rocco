@@ -30,18 +30,18 @@ public abstract class Entity {
     }
 
     /**
-     * 
+     * The method that updates the status of the entity.
      */
-    private void updatePosition() {
-        this.update();
+    public void update() {
+        this.updateEntity();
         this.position.setXCoordinate(this.clamp(this.position.getXCoordinate() + this.velocityX));
         this.position.setYCoordinate(this.clamp(this.position.getYCoordinate() + this.velocityY));
     }
 
     /**
-     * The method that updates the status of the entity.
+     * This method is used to update other aspects of the entity.
      */
-    public abstract void update();
+    protected abstract void updateEntity();
 
     /**
      * Clamp has to prevent entity from exiting the game window either by killing them 
@@ -75,14 +75,14 @@ public abstract class Entity {
     /**
      * @param velocityX the new x velocity
      */
-    public void setXVelocity(final double velocityX) {
+    public void setVelocityX(final double velocityX) {
         this.velocityX = velocityX;
     }
 
     /**
      * @param velocityY the new y velocity
      */
-    public void setYVelocity(final double velocityY) {
+    public void setvelocityY(final double velocityY) {
         this.velocityY = velocityY;
     }
  
@@ -92,5 +92,19 @@ public abstract class Entity {
      */
     public void setHitbox(final int width, final int height) {
         this.hitbox = new Hitbox(width, height);
+    }
+
+    /**
+     * @return whether the entity is dead
+     */
+    public boolean isDead() {
+        return dead;
+    }
+
+    /**
+     * Kills the entity.
+     */
+    public void setDead() {
+        this.dead = true;
     }
 }
