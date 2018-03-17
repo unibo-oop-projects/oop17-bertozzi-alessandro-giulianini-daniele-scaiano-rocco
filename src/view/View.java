@@ -1,6 +1,8 @@
 package view;
 
 import java.util.List;
+
+import controller.Controller;
 import game.Entity;
 import game.GameMode;
 
@@ -22,4 +24,8 @@ public interface View {
      * @return the last input
      */
     List<String> getInput();
+    /**
+     * @return the controller bound to the view
+     */
+    Controller getController();
 }

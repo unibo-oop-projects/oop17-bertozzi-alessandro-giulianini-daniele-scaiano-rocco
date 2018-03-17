@@ -88,4 +88,9 @@ public final class ViewImpl extends JFrame implements View {
     public void switchWindow(final String title) {
         this.cards.show(this.mainPanel, title);
     }
+
+    @Override
+    public Controller getController() {
+       return this.controller;
+    }
 }
