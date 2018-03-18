@@ -37,45 +37,44 @@ public final class SwingMenu extends JPanel {
 
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
         this.setBackground(Color.BLACK);                //decorations
-        JLabel title = new JLabel("SPACE WAR");
+        final JLabel title = new JLabel("SPACE WAR");
         title.setAlignmentX(CENTER_ALIGNMENT);
         title.setFont(new Font("Arial", Font.PLAIN, BUTTON_SIZE.height));
         title.setForeground(Color.WHITE);
         this.add(title);
         this.add(Box.createRigidArea(BUTTON_SIZE));
 
-        this.createAndPrepareButton("Play", this).addActionListener(e -> {
+        this.prepareButton("Play", this).addActionListener(e -> {
             this.createSelectionPlayerPanel();
         });
-        this.createAndPrepareButton("Close", this).addActionListener(e -> {
+        this.prepareButton("Close", this).addActionListener(e -> {
             this.view.getController().abortGameLoop();
             Runtime.getRuntime().exit(0);       //System.exit(0); to avoid spotbugs warning
         });
-        this.createAndPrepareButton("Instructions", this).addActionListener(e -> {
+        this.prepareButton("Instructions", this).addActionListener(e -> {
             this.createInstructionsPanel();
         });
-        this.createAndPrepareButton("High Scores", this).addActionListener(e -> {
+        this.prepareButton("High Scores", this).addActionListener(e -> {
             this.createHighScoresPanel();
             //to add
         });
     }
 
     private void createSelectionPlayerPanel() { //me le decoro come voglio
-        JPanel choosep = new JPanel();
+        final JPanel choosep = new JPanel();
         choosep.setBackground(Color.BLACK);
-        ActionListener al = e -> {
+        final ActionListener al = e -> {
             this.view.getController().startGameLoop(GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()));
         };
-        this.createAndPrepareButton(GameMode.SINGLEPLAYER.name(), choosep).addActionListener(al);
-        this.createAndPrepareButton(GameMode.MULTIPLAYER.name(), choosep).addActionListener(al);
-        this.createAndPrepareButton("back", choosep).addActionListener(e -> {
+        this.prepareButton(GameMode.SINGLEPLAYER.name(), choosep).addActionListener(al);
+        this.prepareButton(GameMode.MULTIPLAYER.name(), choosep).addActionListener(al);
+        this.prepareButton("back", choosep).addActionListener(e -> {
             this.view.switchWindow(TITLE);
         });
         this.display(choosep, "ChoosePlayers");
     }
 
     private void createHighScoresPanel() {
-        return;
     }
 
     private void createInstructionsPanel() {
@@ -86,8 +85,8 @@ public final class SwingMenu extends JPanel {
                 + "the W,A,S,D keys.");
     }
 
-    private JButton createAndPrepareButton(final String title, final JPanel panel) { //solo qui indicherò il font e l'allineamento/contiene: testo del bottone, layout position, font e aggiunta al pannello
-        JButton button = new JButton(title);
+    private JButton prepareButton(final String title, final JPanel panel) { //solo qui indicherò il font e l'allineamento/contiene: testo del bottone, layout position, font e aggiunta al pannello
+        final JButton button = new JButton(title);
         button.setSize(BUTTON_SIZE);
         button.setFont(new Font("Arial", Font.PLAIN, BUTTON_SIZE.height / 3));
         button.setBackground(Color.WHITE);
