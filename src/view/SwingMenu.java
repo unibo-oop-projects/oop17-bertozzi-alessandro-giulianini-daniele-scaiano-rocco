@@ -44,7 +44,7 @@ public final class SwingMenu extends JPanel {
         this.add(title);
         this.add(Box.createRigidArea(BUTTON_SIZE));
 
-        this.createAndPrepareButton("Play", this).addActionListener(e-> {
+        this.createAndPrepareButton("Play", this).addActionListener(e -> {
             this.createSelectionPlayerPanel();
         });
         this.createAndPrepareButton("Close", this).addActionListener(e -> {
