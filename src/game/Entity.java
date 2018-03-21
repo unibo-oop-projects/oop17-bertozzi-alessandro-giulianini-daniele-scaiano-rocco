@@ -39,6 +39,15 @@ public abstract class Entity {
     }
 
     /**
+     * This method may need to be re-defined if, upon collision, the entity needs to
+     * spawn an explosion or if it has a health bar.
+     * @param entity the entity which this entity is colliding with
+     */
+    public void collide(final Entity entity) {
+        this.setDead();
+    }
+ 
+    /**
      * This method is used to update other aspects of the entity.
      */
     protected abstract void updateEntity();
