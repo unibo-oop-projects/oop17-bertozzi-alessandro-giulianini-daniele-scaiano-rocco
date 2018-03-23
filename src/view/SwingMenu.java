@@ -64,12 +64,12 @@ public final class SwingMenu extends JPanel {
         final JPanel choosep = new JPanel();
         choosep.setBackground(Color.BLACK);
         final ActionListener al = e -> {
-            this.view.getController().startGameLoop(GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()));
+            //this.view.getController().startGameLoop(GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()));
         };
         this.prepareButton(GameMode.SINGLEPLAYER.name(), choosep).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), choosep).addActionListener(al);
         this.prepareButton("back", choosep).addActionListener(e -> {
-            this.view.switchWindow(TITLE);
+            this.view.switchWindow(this, TITLE);
         });
         this.display(choosep, "ChoosePlayers");
     }
@@ -96,7 +96,7 @@ public final class SwingMenu extends JPanel {
     }
 
     private void display(final JPanel jp, final String title) {     //title is identifier for CardLayout
-        this.view.addWindow(jp, title);
-        this.view.switchWindow(title);
+        //this.view.addWindow(jp, title);
+        this.view.switchWindow(jp, title);
     }
 }
