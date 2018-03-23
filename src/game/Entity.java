@@ -1,5 +1,8 @@
 package game;
 
+import utilities.Clamp;
+import view.ViewImpl;
+
 /**
  * A class describing the basic behavior of every object in the game.
  */
@@ -34,8 +37,8 @@ public abstract class Entity {
      */
     public void update() {
         this.updateEntity();
-        this.position.setXCoordinate(this.clamp(this.position.getXCoordinate() + this.velocityX));
-        this.position.setYCoordinate(this.clamp(this.position.getYCoordinate() + this.velocityY));
+        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
+        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
     }
 
     /**
@@ -51,14 +54,6 @@ public abstract class Entity {
      * This method is used to update other aspects of the entity.
      */
     protected abstract void updateEntity();
-
-    /**
-     * Clamp has to prevent entity from exiting the game window either by killing them 
-     * or by making them "bounce".
-     * @param coordinate the x or y coordinate of the entity
-     * @return the new position of the entity
-     */
-    protected abstract double clamp(double coordinate);
  
     /**
      * @return the hitbox of the entity
