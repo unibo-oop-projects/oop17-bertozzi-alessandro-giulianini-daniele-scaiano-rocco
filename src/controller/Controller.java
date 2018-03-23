@@ -5,7 +5,7 @@ import game.GameState;
 import view.View;
 
 /**
- *   
+ *
  */
 public interface Controller {
     /**
@@ -15,9 +15,9 @@ public interface Controller {
     void setView(View view);
     /**
      * Starts the gameLoop.
-     * @mode the gamemode chosen
+     * @param mode the gamemode chosen
      */
-    void startGameLoop(GameMode mode);
+    void startGame(GameMode mode);
     /**
      * Stops the gameLoop.
      */

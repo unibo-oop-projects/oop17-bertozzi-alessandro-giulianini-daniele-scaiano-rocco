@@ -3,6 +3,7 @@ package view;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -33,6 +34,7 @@ public final class ViewImpl extends JFrame implements View {
     private final Controller controller;
     private final JPanel mainPanel;
     private final CardLayout cards = new CardLayout();
+    private final List<String> currentCards;
 
     /**
      * Creates the JFrame which will host all the windows of our application.
@@ -41,13 +43,15 @@ public final class ViewImpl extends JFrame implements View {
     public ViewImpl(final Controller controller) {
         this.setTitle("SpaceWar 2.0");
         this.controller = controller;
+        this.currentCards = new ArrayList<>();
         this.setMinimumSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setLocationRelativeTo(null);
         this.mainPanel = new JPanel(cards);
         this.add(mainPanel);
-        this.mainPanel.add(new Menu(this), Menu.TITLE);
+        this.mainPanel.add(new SwingMenu(this), SwingMenu.TITLE);
+        this.currentCards.add(SwingMenu.TITLE);
     }
 
     @Override
@@ -57,11 +61,11 @@ public final class ViewImpl extends JFrame implements View {
 
     @Override
     public void draw(final List<Entity> gameEntities, final GameMode mode) {
-        final ActiveWindow window = (ActiveWindow) Arrays.stream(this.mainPanel.getComponents())
+        final GameWindow window =  (GameWindow) Arrays.stream(this.mainPanel.getComponents())
                                                          .filter(comp -> comp.isVisible())
                                                          .findFirst()
                                                          .get();
-        window.render(gameEntities, mode);
+        window.render(gameEntities);
     }
 
     @Override
@@ -76,16 +80,15 @@ public final class ViewImpl extends JFrame implements View {
      * @param window the new Window to be added
      * @param title a String identifying the new Window
      */
-    public void addWindow(final JPanel window, final String title) {
-        this.mainPanel.add(window, title);
+    private void addWindow(final JPanel window, final String title) {
+        if (!this.currentCards.contains(title)) {
+            this.mainPanel.add(window, title);
+        }
     }
 
-    /**
-     * Switches the window to another one in the cardLayout.
-     * 
-     * @param title the String identifying the Window
-     */
-    public void switchWindow(final String title) {
+    @Override
+    public void switchWindow(final JPanel window, final String title) {
+        this.addWindow(window, title);
         this.cards.show(this.mainPanel, title);
     }
 
