@@ -1,5 +1,8 @@
 package game;
 
+import utilities.Clamp;
+import view.ViewImpl;
+
 /**
  * A class describing the basic behavior of every object in the game.
  */
@@ -34,8 +37,8 @@ public abstract class Entity {
      */
     public void update() {
         this.updateEntity();
-        this.position.setXCoordinate(this.clamp(this.position.getXCoordinate() + this.velocityX));
-        this.position.setYCoordinate(this.clamp(this.position.getYCoordinate() + this.velocityY));
+        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
+        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
     }
 
     /**
