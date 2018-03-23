@@ -64,7 +64,7 @@ public final class SwingMenu extends JPanel {
         final JPanel choosep = new JPanel();
         choosep.setBackground(Color.BLACK);
         final ActionListener al = e -> {
-            //this.view.getController().startGameLoop(GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()));
+            this.view.getController().startGame(GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()));
         };
         this.prepareButton(GameMode.SINGLEPLAYER.name(), choosep).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), choosep).addActionListener(al);
