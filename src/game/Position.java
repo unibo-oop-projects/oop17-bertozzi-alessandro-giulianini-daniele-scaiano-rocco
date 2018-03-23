@@ -11,7 +11,7 @@ public class Position {
      * @param xCoordinate the x coordinate of the position
      * @param yCoordinate the y coordinate of the position
      */
-    public Position(final double xCoordinate, final int yCoordinate) {
+    public Position(final double xCoordinate, final double yCoordinate) {
         this.xCoordinate = xCoordinate;
         this.yCoordinate = yCoordinate;
     }
