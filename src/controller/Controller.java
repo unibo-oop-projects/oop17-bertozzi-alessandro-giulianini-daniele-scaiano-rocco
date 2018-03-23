@@ -17,7 +17,7 @@ public interface Controller {
      * Starts the gameLoop.
      * @param mode the gamemode chosen
      */
-    void startGameLoop(GameMode mode);
+    void startGame(GameMode mode);
     /**
      * Stops the gameLoop.
      */

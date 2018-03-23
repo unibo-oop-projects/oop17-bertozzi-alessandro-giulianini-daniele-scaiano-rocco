@@ -4,6 +4,7 @@ import game.Game;
 import game.GameImpl;
 import game.GameMode;
 import game.GameState;
+import view.GameWindow;
 import view.View;
 
 /**
@@ -26,10 +27,11 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGameLoop(final GameMode mode) {
+    public void startGame(final GameMode mode) {
         this.game = new GameImpl(mode);
-        this.gameLoop = new GameLoop(this.game, this.view);
-        this.gameLoop.start();
+        //this.gameLoop = new GameLoop(this.game, this.view);
+        this.view.switchWindow(new GameWindow(mode), GameWindow.TITLE);
+        //this.gameLoop.start();
     }
 
     @Override
