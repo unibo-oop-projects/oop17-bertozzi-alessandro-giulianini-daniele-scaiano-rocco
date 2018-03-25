@@ -6,7 +6,6 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import game.Entity;
-import game.GameMode;
 
 /**
  * 
@@ -19,9 +18,11 @@ public interface View {
     /**
      * Draws the view. Must be called in every cycle of the gameLoop
      * @param gameEntities All the entities currently in the game
-     * @param mode the mode of the game
+     * @param score the current score
+     * @param level the current level
+     * @param entity the player/players
      */
-    void draw(List<Entity> gameEntities, GameMode mode);
+    void draw(List<Entity> gameEntities, int score, int level);
     /**
      * @return the last input
      */

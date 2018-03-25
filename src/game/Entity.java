@@ -17,7 +17,7 @@ public abstract class Entity {
     private final ID id;
     private double velocityX;
     private double velocityY;
-    private boolean dead = false;
+    private boolean dead;
 
     /**
      * @param position the starting position of the entity
@@ -36,7 +36,6 @@ public abstract class Entity {
      * The method that updates the status of the entity.
      */
     public void update() {
-        this.updateEntity();
         this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
         this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
     }
@@ -49,11 +48,6 @@ public abstract class Entity {
     public void collide(final Entity entity) {
         this.setDead();
     }
- 
-    /**
-     * This method is used to update other aspects of the entity.
-     */
-    protected abstract void updateEntity();
  
     /**
      * @return the hitbox of the entity
