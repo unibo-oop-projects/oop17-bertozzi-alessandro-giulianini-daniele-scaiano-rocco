@@ -60,12 +60,12 @@ public final class ViewImpl extends JFrame implements View {
     }
 
     @Override
-    public void draw(final List<Entity> gameEntities, final GameMode mode) {
+    public void draw(final List<Entity> gameEntities, int score, int level) {
         final GameWindow window =  (GameWindow) Arrays.stream(this.mainPanel.getComponents())
                                                          .filter(comp -> comp.isVisible())
                                                          .findFirst()
                                                          .get();
-        window.render(gameEntities);
+        window.render(gameEntities, score, level);
     }
 
     @Override
