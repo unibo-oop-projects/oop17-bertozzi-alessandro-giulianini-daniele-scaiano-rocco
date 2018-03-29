@@ -29,27 +29,29 @@ public final class ControllerImpl implements Controller {
     @Override
     public void startGame(final GameMode mode) {
         this.game = new GameImpl(mode);
-        //this.gameLoop = new GameLoop(this.game, this.view);
+        this.gameLoop = new GameLoop(this.game, this.view);
         this.view.switchWindow(new GameWindow(mode), GameWindow.TITLE);
-        //this.gameLoop.start();
+        this.gameLoop.start();
     }
 
     @Override
     public void abortGameLoop() {
-        this.gameLoop.stop();
+        this.gameLoop.abort();
     }
 
     @Override
     public void pauseGameLoop() {
+//        this.gameLoop.stop();
     }
 
     @Override
     public void resumeGameLoop() {
+//        this.gameLoop.notify();
     }
 
     @Override
     public GameState checkGameState() {
-        return null;
+        return this.game.getState();
     } 
 
 }
