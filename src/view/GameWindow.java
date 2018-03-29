@@ -1,12 +1,13 @@
 package view;
 
-import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Graphics;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 import game.Entity;
 import game.GameMode;
@@ -34,7 +35,6 @@ public final class GameWindow extends JPanel {
     public GameWindow(final GameMode mode) {
         this.hud = mode.equals(GameMode.SINGLEPLAYER) ? new SinglePlayerDisplay() : new MultiPlayerDisplay();
         this.setPreferredSize(new Dimension(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
-        this.setBackground(Color.BLUE);
         this.add(this.hud);
         final JButton test = new JButton("Test");
         test.addActionListener(e -> hud.render(null, 20, 2));
@@ -57,5 +57,11 @@ public final class GameWindow extends JPanel {
         });
         hud.render(entities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
                          .collect(Collectors.toList()), score, level);
+    }
+
+    @Override
+    public void paintComponent(final Graphics g) {
+        super.paintComponent(g);
+        g.drawImage(ImageLoader.loadBackground(GameWindow.TITLE), 0, 0, SwingUtilities.getWindowAncestor(this).getWidth(), SwingUtilities.getWindowAncestor(this).getHeight(),this);
     }
 }
