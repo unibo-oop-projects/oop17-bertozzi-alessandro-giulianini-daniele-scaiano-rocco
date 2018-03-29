@@ -1,19 +1,12 @@
 package game;
 
-import utilities.Clamp;
-import view.ViewImpl;
-
 /**
  * A class describing the basic behavior of every object in the game.
+ * HEI! LAVORATEVELA VOI LA CLASSE ENTITY. MODIFICATELA, AGGIUNGETE O TOGLIETE METODI. DIVERTITEVI
  */
-public abstract class Entity {
-    /**
-     * The default hitbox for an entity.
-     */
-    private static final Hitbox DEFAULT_HITBOX = new Hitbox(10, 10);
- 
-    private Position position;
-    private Hitbox hitbox = DEFAULT_HITBOX;
+public abstract class Entity implements GameObject {
+    private final Position position;
+    private Hitbox hitbox = GameObject.DEFAULT_HITBOX;
     private final ID id;
     private double velocityX;
     private double velocityY;
@@ -32,22 +25,17 @@ public abstract class Entity {
         this.id = id;
     }
 
-    /**
-     * The method that updates the status of the entity.
-     */
-    public void update() {
-        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
-        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
-    }
+    @Override
+    public abstract void update();
+    //servono a tutti queste righe o no ?!
+//        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
+//        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
 
     /**
-     * This method may need to be re-defined if, upon collision, the entity needs to
-     * spawn an explosion or if it has a health bar.
+     * This method is used to set the entity behavior upon collision.
      * @param entity the entity which this entity is colliding with
      */
-    public void collide(final Entity entity) {
-        this.setDead();
-    }
+    public abstract void collide(Entity entity);
  
     /**
      * @return the hitbox of the entity

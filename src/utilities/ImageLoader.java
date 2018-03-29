@@ -1,6 +1,7 @@
 package utilities;
 
 import java.awt.Image;
+import javax.swing.ImageIcon;
 
 import game.Entity;
 
@@ -25,6 +26,6 @@ public final class ImageLoader {
      * @return the Image used for the game background
      */
     public static Image loadBackground(final String windowCurrentlyDisplayed) {
-        return null;
+        return new ImageIcon("res\\Background.jpg").getImage();
     }
 }

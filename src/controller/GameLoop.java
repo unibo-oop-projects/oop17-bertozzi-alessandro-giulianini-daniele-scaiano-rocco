@@ -1,6 +1,7 @@
 package controller;
 
 import game.Game;
+import game.GameState;
 import view.View;
 
 /**
@@ -12,6 +13,9 @@ public final class GameLoop implements Runnable {
     private GameLoopState state;
     private Game game;
     private View view;
+    private int score;
+    private int level;
+
     /**
      * @param game the model of the game
      * @param view the view {@link OfDouble} the game
@@ -19,6 +23,8 @@ public final class GameLoop implements Runnable {
     public GameLoop(final Game game, final View view) {
         this.game = game;
         this.view = view;
+        this.score = 0;
+        this.level = 1;
         this.state = GameLoopState.READY;
     }
  
@@ -51,16 +57,28 @@ public final class GameLoop implements Runnable {
         double delta = 0;
         long timer = System.currentTimeMillis();
         int frames = 0;
-        while (this.state.equals(GameLoopState.RUNNING)) {
+        while (!this.state.equals(GameLoopState.ENDED)) {
+            if (this.state.equals(GameLoopState.PAUSED)) {
+                try {
+                    wait();
+                    this.state = GameLoopState.RUNNING;
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
             long now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;
             while (delta >= 1) {
                 this.game.update();
+                this.game.checkCollisions();
                 delta--;
             }
             if (this.state.equals(GameLoopState.RUNNING)) {
-                this.view.draw(this.game.getEntities(), 1, 1); //modify here
+                this.view.draw(this.game.getEntities(), this.score, this.level);
+            }
+            if (!this.game.getState().equals(GameState.RUNNING)) {
+                this.abort();
             }
             frames++;
             if (System.currentTimeMillis() - timer > 1000) {
@@ -70,5 +88,13 @@ public final class GameLoop implements Runnable {
             }
         }
         stop();
+    }
+
+    /**
+     * Aborts the gameLoop.
+     */
+    public void abort() {
+        this.stop();
+        this.state = GameLoopState.ENDED;
     }
 }

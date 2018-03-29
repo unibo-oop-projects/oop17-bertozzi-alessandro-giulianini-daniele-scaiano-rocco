@@ -12,7 +12,6 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import game.Entity;
-import game.GameMode;
 
 /**
  *
