@@ -30,6 +30,7 @@ public final class GameImpl implements Game {
     @Override
     public void update() {
         this.livingEntities.forEach(e -> e.update());
+        this.livingEntities.stream().filter(e -> e.isDead()).forEach(e -> deadEntities.add(e));
     }
  
     /**
@@ -47,6 +48,10 @@ public final class GameImpl implements Game {
     @Override
     public GameMode getMode() {
         return this.mode;
+    }
+    
+    public GameState getState() {
+        return this.state;
     }
 
     @Override
