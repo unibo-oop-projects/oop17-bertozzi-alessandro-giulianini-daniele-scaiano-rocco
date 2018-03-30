@@ -75,8 +75,21 @@ public abstract class Entity implements GameObject {
     /**
      * @param velocityY the new y velocity
      */
-    public void setvelocityY(final double velocityY) {
+    public void setVelocityY(final double velocityY) {
         this.velocityY = velocityY;
+    }
+
+    /**
+     * @return velocityX of the entity.
+     */
+    protected double getVelocityX() {
+        return this.velocityX;
+    }
+    /**
+     * @return velocityY of the entity.
+     */
+    protected double getVelocityY() {
+        return this.velocityY;
     }
  
     /**
