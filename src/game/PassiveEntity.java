@@ -3,10 +3,10 @@ package game;
 /**
  *
  */
-public class DeadEntity implements GameObject {
+public class PassiveEntity implements GameObject {
 
     @Override
-    public void update() {      
+    public void update() {
     }
 
     @Override
