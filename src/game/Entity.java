@@ -5,7 +5,7 @@ package game;
  * HEI! LAVORATEVELA VOI LA CLASSE ENTITY. MODIFICATELA, AGGIUNGETE O TOGLIETE METODI. DIVERTITEVI
  */
 public abstract class Entity implements GameObject {
-    private final Position position;
+    private Position position;
     private Hitbox hitbox = GameObject.DEFAULT_HITBOX;
     private final ID id;
     private double velocityX;
@@ -22,6 +22,13 @@ public abstract class Entity implements GameObject {
         this.position = position;
         this.velocityX = velocityX;
         this.velocityY = velocityY;
+        this.id = id;
+    }
+
+    /**
+     * @param id id.
+     */
+    public Entity(final ID id) {   //for decorator pattern
         this.id = id;
     }
 
