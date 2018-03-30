@@ -27,4 +27,12 @@ public interface Game {
      * It needs to be called once every cycle of the game loop.
      */
     void checkCollisions();
+    /**
+     * @return the current level
+     */
+    int getLevel();
+    /**
+     * @return the current score
+     */
+    int getScore();
 }

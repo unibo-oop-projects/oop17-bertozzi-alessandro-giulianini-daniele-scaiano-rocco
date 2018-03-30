@@ -17,7 +17,7 @@ public final class GameImpl implements Game {
 //    private final List<Enemy> enemies;
 //    private final List<Asteroids> asteroids;
 //    private final List<Bullets> bullets;
-    private final List<Entity> deadEntities;
+    private final List<PassiveEntity> deadEntities;
     private int score;
     private int level;
     /**
@@ -64,5 +64,15 @@ public final class GameImpl implements Game {
 
     @Override
     public void checkCollisions() {
+    }
+
+    @Override
+    public int getLevel() {
+        return this.level;
+    }
+
+    @Override
+    public int getScore() {
+        return this.score;
     }
 }
