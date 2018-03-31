@@ -32,11 +32,22 @@ public abstract class Entity implements GameObject {
         this.id = id;
     }
 
+    /**
+     * The method that updates the status of the entity. It contains code common to all the instances while the 
+     * subclasses-dependent behavior is implemented in updateEntity() method.
+     */
     @Override
-    public abstract void update();
-    //servono a tutti queste righe o no ?!
+    public void update() { //forse updateEntity() da eliminare e lasciare solo abstract update()
+        this.updateEntity();
+//servono a tutti queste righe o no ?!
 //        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
 //        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
+    }
+
+    /**
+     * This method is used to update other aspects of the entity.
+     */
+    protected abstract void updateEntity();
 
     /**
      * This method is used to set the entity behavior upon collision.
