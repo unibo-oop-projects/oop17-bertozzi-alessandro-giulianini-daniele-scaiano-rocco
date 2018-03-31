@@ -18,7 +18,7 @@ public final class GameLoop implements Runnable {
 
     /**
      * @param game the model of the game
-     * @param view the view {@link OfDouble} the game
+     * @param view the view of the game
      */
     public GameLoop(final Game game, final View view) {
         this.game = game;
@@ -72,10 +72,8 @@ public final class GameLoop implements Runnable {
             while (delta >= 1) {
                 this.game.update();
                 this.game.checkCollisions();
-                delta--;
-            }
-            if (this.state.equals(GameLoopState.RUNNING)) {
                 this.view.draw(this.game.getEntities(), this.score, this.level);
+                delta--;
             }
             if (!this.game.getState().equals(GameState.RUNNING)) {
                 this.abort();

@@ -9,9 +9,9 @@ public enum GameState {
      */
     RUNNING,
     /**
-     * Game won.
+     * Game ended.
      */
-    WON,
+    ENDED,
     /**
      * Game lost.
      */
