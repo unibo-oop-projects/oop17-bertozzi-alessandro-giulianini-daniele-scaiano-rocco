@@ -19,5 +19,24 @@ public enum ID {
     /**
      * An enemy.
      */
-    BASIC_ENEMY;
+    BASIC_ENEMY,
+
+
+    /** {@link SimpleObstacle}.*/
+    SIM_OBSTACLE,
+    /**{@link MovingObstacle}.*/
+    MOV_OBSTACLE,
+    /**{@link VulnerableObstacle} {@link MovingObstacle}.*/
+    VUL_MOV_OBSTACLE,
+    /**{@link VulnerableObstacle}.*/
+    VUL_OBSTACLE,
+    /**{@link MultipleDamageObstacle} {@link VulnerableObstacle} {@link MovingObstacle}.*/
+    MUL_VUL_MOV_OBSTACLE,
+    /**{@link MultipleDamageObstacle} {@link VulnerableObstacle}.*/
+    MUL_VUL_OBSTACLE,
+    /**{@link MultipleDamageObstacle} {@link MovingObstacle}.*/
+    MUL_MOV_OBSTACLE,
+    /**{@link MultipleDamageObstacle}.*/
+    MUL_OBSTACLE;
+
 }

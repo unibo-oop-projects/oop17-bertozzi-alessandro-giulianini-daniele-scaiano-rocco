@@ -26,7 +26,7 @@ public final class SwingMenu extends JPanel {
      */
     public static final String TITLE = "Menu";
 
-    private final ViewImpl view;        //dipendenza da ViewImpl
+    private final View view;
 
     /**
      * @param view
