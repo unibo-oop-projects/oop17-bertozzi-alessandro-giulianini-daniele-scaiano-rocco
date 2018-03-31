@@ -29,7 +29,7 @@ public abstract class Obstacle extends Entity {
 
         private static final double SIMPLE_OBSTACLE_VELOCITY_X = 0;
         private static final double SIMPLE_OBSTACLE_VELOCITY_Y = 0;
-        /**Constructor used to place the object.
+        /**Constructor used to place the object in the game area.
          * @param position to place the object.
          */
         public SimpleObstacle(final Position position) {
