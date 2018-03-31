@@ -47,13 +47,12 @@ public final class GameLoop implements Runnable {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    } 
- 
+    }
     @Override
     public void run() {
         long lastTime = System.nanoTime();
-        double amountOfTicks = 60.0;
-        double ns = 1000000000 / amountOfTicks;
+        int fps = 60;
+        long timePerFrame = 1000000000 / fps;
         double delta = 0;
         long timer = System.currentTimeMillis();
         int frames = 0;
@@ -67,25 +66,29 @@ public final class GameLoop implements Runnable {
                 }
             }
             long now = System.nanoTime();
-            delta += (now - lastTime) / ns;
+            delta += (now - lastTime) / timePerFrame;
             lastTime = now;
             while (delta >= 1) {
                 this.game.update();
                 this.game.checkCollisions();
-                this.view.draw(this.game.getEntities(), this.score, this.level);
                 delta--;
             }
+            this.view.draw(this.game.getEntities(), this.score, this.level);
             if (!this.game.getState().equals(GameState.RUNNING)) {
-                this.abort();
+                this.state = GameLoopState.ENDED;
             }
             frames++;
+            try{
+                Thread.sleep((lastTime - System.nanoTime() + timePerFrame) / 1000000);
+            } catch (Exception e) {
+                System.out.println("Fuck");
+            }
             if (System.currentTimeMillis() - timer > 1000) {
                 timer += 1000;
                 System.out.println("FPS:" + frames);
                 frames = 0;
             }
         }
-        stop();
     }
 
     /**
