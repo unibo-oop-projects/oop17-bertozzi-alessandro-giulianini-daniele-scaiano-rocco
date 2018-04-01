@@ -2,6 +2,7 @@ package game;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,7 +49,7 @@ public final class GameImpl implements Game {
 
     @Override
     public List<Entity> getEntities() {
-        return null;
+        return new LinkedList<>();
 //        return Collections.unmodifiableList(this.livingEntities);
     }
 
