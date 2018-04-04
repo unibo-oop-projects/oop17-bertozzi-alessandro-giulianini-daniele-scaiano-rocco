@@ -10,9 +10,11 @@ import javax.swing.GroupLayout;
 import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
+import game.GameObject;
+
 import javax.swing.GroupLayout.Alignment;
 
-import game.Entity;
 
 /**
  *
@@ -59,7 +61,7 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
     }
 
     @Override
-    public void render(final List<Entity> entity, final int score, final int level) {
+    public void render(final List<GameObject> entity, final int score, final int level) { 
         this.pBar1.setValue(30);
         this.pBar1.setForeground(new Color((255 * (100 - pBar1.getValue()))/100, 255 * pBar1.getValue()/100, 0));
         this.pBar2.setValue(50);

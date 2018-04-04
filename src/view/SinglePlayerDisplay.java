@@ -12,7 +12,7 @@ import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-import game.Entity;
+import game.GameObject;
 
 /**
  * Head-up-display it displays health-bar and score both for singlePlayer and MultiPlayer.
@@ -58,7 +58,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
  
     //Invece di entity qui ci va player. Il player avrà al suo interno la vita e lo stato di eventuali power ups raccolti
     @Override
-    public void render(final List<Entity> entity, final int score, final int level) {
+    public void render(final List<GameObject> entity, final int score, final int level) {
         this.level.setText("Level" + level);
         this.score.setText(Integer.toString(score));
         this.pBar.setValue(30);

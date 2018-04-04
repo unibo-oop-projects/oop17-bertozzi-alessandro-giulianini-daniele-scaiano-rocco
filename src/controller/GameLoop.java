@@ -2,6 +2,7 @@ package controller;
 
 import game.Game;
 import game.GameState;
+import view.EndScreen;
 import view.View;
 
 /**
@@ -9,6 +10,10 @@ import view.View;
  */
 public final class GameLoop implements Runnable { 
 
+    /**
+     * The FPS at which the game is supposed to run.
+     */
+    public static final int FPS = 60;
     private Thread thread;
     private GameLoopState state;
     private Game game;
@@ -33,8 +38,10 @@ public final class GameLoop implements Runnable {
      */
     public synchronized void start() {
         this.thread = new Thread(this);
-        this.thread.start();
-        this.state = GameLoopState.RUNNING;
+        if (this.state.equals(GameLoopState.READY)) {
+            this.thread.start();
+            this.state = GameLoopState.RUNNING;
+        }
     }
 
     /**
@@ -51,8 +58,7 @@ public final class GameLoop implements Runnable {
     @Override
     public void run() {
         long lastTime = System.nanoTime();
-        int fps = 60;
-        long timePerFrame = 1000000000 / fps;
+        long timePerFrame = 1000000000 / FPS;
         double delta = 0;
         long timer = System.currentTimeMillis();
         int frames = 0;
@@ -78,10 +84,10 @@ public final class GameLoop implements Runnable {
                 this.state = GameLoopState.ENDED;
             }
             frames++;
-            try{
+            try {
                 Thread.sleep((lastTime - System.nanoTime() + timePerFrame) / 1000000);
             } catch (Exception e) {
-                System.out.println("Fuck");
+                this.state = GameLoopState.ENDED;
             }
             if (System.currentTimeMillis() - timer > 1000) {
                 timer += 1000;
@@ -89,6 +95,7 @@ public final class GameLoop implements Runnable {
                 frames = 0;
             }
         }
+//        this.view.switchWindow(new EndScreen(this.game.getMode(), this.game.player1Won(), this.game.getScore()), EndScreen.END_SCREEN);
     }
 
     /**

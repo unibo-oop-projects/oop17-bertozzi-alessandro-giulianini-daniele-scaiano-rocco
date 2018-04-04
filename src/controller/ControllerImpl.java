@@ -36,7 +36,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void abortGameLoop() {
-        this.gameLoop.abort();
+        if (this.gameLoop != null) {
+            this.gameLoop.abort();
+        }
     }
 
     @Override

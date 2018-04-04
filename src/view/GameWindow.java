@@ -5,12 +5,11 @@ import java.awt.Graphics;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import game.Entity;
 import game.GameMode;
+import game.GameObject;
 import game.ID;
 import utilities.ImageLoader;
 import utilities.Pair;
@@ -36,18 +35,15 @@ public final class GameWindow extends JPanel {
         this.hud = mode.equals(GameMode.SINGLEPLAYER) ? new SinglePlayerDisplay() : new MultiPlayerDisplay();
         this.setPreferredSize(new Dimension(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
         this.add(this.hud);
-        final JButton test = new JButton("Test");
-        test.addActionListener(e -> hud.render(null, 20, 2));
-        this.add(test);
     }
 
     /**
-     * @param entities all the entities in the game at the moment
+     * @param gameEntities all the entities in the game at the moment
      * @param score the current score
      * @param level the current level
      */
-    public void render(final List<Entity> entities, final int score, final int level) {
-        entities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
+    public void render(final List<GameObject> gameEntities, final int score, final int level) {
+        gameEntities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
                          .forEach(p -> {
                              this.getGraphics().drawImage(p.getY(), 
                                      (int) p.getX().getPosition().getXCoordinate(), 
@@ -55,7 +51,7 @@ public final class GameWindow extends JPanel {
                                      p.getX().getHitbox().getWidth(), 
                                      p.getX().getHitbox().getHeight(), null);
         });
-        hud.render(entities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
+        hud.render(gameEntities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
                          .collect(Collectors.toList()), score, level);
     }
 
