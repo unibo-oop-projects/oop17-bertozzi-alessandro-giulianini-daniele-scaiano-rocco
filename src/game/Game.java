@@ -13,7 +13,7 @@ public interface Game {
     /**
      * @return all the entities currently in game
      */
-    List<Entity> getEntities();
+    List<GameObject> getEntities();
     /**
      * @return the game mode
      */
@@ -35,4 +35,8 @@ public interface Game {
      * @return the current score
      */
     int getScore();
+    /**
+     * @return whether the player1 won the game
+     */
+    boolean player1Won();
 }
