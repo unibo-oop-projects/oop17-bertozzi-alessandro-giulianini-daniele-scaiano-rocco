@@ -1,6 +1,7 @@
 package game;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -106,7 +107,23 @@ public final class GameImpl implements Game {
     public int getScore() {
         return this.score;
     }
-
+//    /**
+//     * @return the player/s currently in game
+//     */
+//    public List<Player> getPlayer() {
+//        final List<PLayer> players = new ArrayList<>();
+//        players.add(this.player1);
+//        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+//            players.add(this.player2.get());
+//        }
+//        return players;
+//    }
+//    /**
+//     * @return the list of bullets in the game
+//     */
+//    public List<Bullet> getBullets() {
+//        return this.bullets;
+//    }
     @Override
     public boolean player1Won() {
 //        return !this.player1.isDead();
