@@ -17,7 +17,19 @@ public interface GameObject {
      */
     Hitbox getHitbox();
     /**
-     * @return the current position of this entity.
+     * @return the current position of this entity
      */
     Position getPosition();
+    /**
+     * @return whether this entity is dead
+     */
+    boolean isDead();
+    /**
+     * Sets this entity as dead.
+     */
+    void setDead();
+    /**
+     * @return the id of the entity
+     */
+    ID getID();
 }

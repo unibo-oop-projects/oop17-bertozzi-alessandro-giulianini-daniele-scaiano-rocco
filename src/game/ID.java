@@ -37,6 +37,11 @@ public enum ID {
     /**{@link MultipleDamageObstacle} {@link MovingObstacle}.*/
     MUL_MOV_OBSTACLE,
     /**{@link MultipleDamageObstacle}.*/
-    MUL_OBSTACLE;
+    MUL_OBSTACLE,
+ 
+    /**
+     * What's left after an enemy or player dies.
+     */
+    EXPLOSION;
 
 }
