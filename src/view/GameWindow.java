@@ -43,13 +43,19 @@ public final class GameWindow extends JPanel {
      * @param level the current level
      */
     public void render(final List<GameObject> gameEntities, final int score, final int level) {
+        //DEVO USARE UNA STRONZA BUFFEREDIMAGE O QUELLE STUPIDE ENTITY SARANNO BLOCCATE ALLA DIMENSIONE SCELTA INIZIALMENTE FUCK!
+        //CON UNA BUFFEREDIMAGE E MOLTO SUDORE POSSO FAR SI CHE QUANDO FACCIO RENDER CONTROLLO SE LA DIMENSIONE DELLO SCHERMO E VARIATA
+        //E IN CASO AFFERMATIVO, GRAZIE ALLE PROPORZIONI RIDIMENSIONARE LE ENTITY SENZA MODIFICARLE. IL RIDIMENSIONAMENTO é SOLO GRAFICO
+        // NON SO QUANTO IMPATTERA' SULLE PRESTAZIONI. LASCEREI QUESTO COME ULTIMO ASPETTO NEL CASO IN CUI CI SIA TEMPO. LA GUI SE LA BECCANO NON RESIZABLE MA
+        //ADATTABILE AD OGNI SCHERMO (IN TEORIA);
+        //CERCHIAMO DI RENDERE IL TUTTO PIU' "LIBERO" COSi' CHE RENDERE RESIZABLE SIA MENO FATICOSO POSSIBILE(SWING....)
         gameEntities.stream().map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
                          .forEach(p -> {
                              this.getGraphics().drawImage(p.getY(), 
-                                     (int) p.getX().getPosition().getXCoordinate(), 
-                                     (int) p.getX().getPosition().getYCoordinate(), 
-                                     p.getX().getHitbox().getWidth(), 
-                                     p.getX().getHitbox().getHeight(), null);
+                                     p.getX().getPosition().getX().intValue(), 
+                                     p.getX().getPosition().getY().intValue(), 
+                                     (int) p.getX().getHitbox().getCenterX(), 
+                                     (int) p.getX().getHitbox().getCenterY(), null);
         });
         hud.render(gameEntities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
                          .collect(Collectors.toList()), score, level);
@@ -58,6 +64,6 @@ public final class GameWindow extends JPanel {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        g.drawImage(ImageLoader.loadBackground(GameWindow.TITLE), 0, 0, SwingUtilities.getWindowAncestor(this).getWidth(), SwingUtilities.getWindowAncestor(this).getHeight(),this);
+        g.drawImage(ImageLoader.loadBackground(GameWindow.TITLE), 0, 0, SwingUtilities.getWindowAncestor(this).getWidth(), SwingUtilities.getWindowAncestor(this).getHeight(), this);
     }
 }

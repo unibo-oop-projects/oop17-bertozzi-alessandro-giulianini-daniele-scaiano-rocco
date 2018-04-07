@@ -1,15 +1,22 @@
 package game;
 
+import java.awt.geom.RectangularShape;
+
+import utilities.Pair;
+
 /**
  * A class describing the basic behavior of every object in the game.
- * HEI! LAVORATEVELA VOI LA CLASSE ENTITY. MODIFICATELA, AGGIUNGETE O TOGLIETE METODI. DIVERTITEVI
  */
 public abstract class Entity implements GameObject {
-    private Position position;
-    private Hitbox hitbox = GameObject.DEFAULT_HITBOX;
+//<<<<<<< HEAD
+//    private Position position;
+//    private Hitbox hitbox = GameObject.DEFAULT_HITBOX;
+//=======
+    private final Pair<Double, Double> position;
+    private RectangularShape hitbox; 
+//>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
     private final ID id;
-    private double velocityX;
-    private double velocityY;
+    private final Pair<Double, Double> velocity;
     private boolean dead;
 
     /**
@@ -18,10 +25,10 @@ public abstract class Entity implements GameObject {
      * @param velocityY the starting y velocity of the entity
      * @param id the id identifying what this entity is
      */
-    public Entity(final Position position, final double velocityX, final double velocityY, final ID id) {
+    public Entity(final Pair<Double, Double> position, final double velocityX, final double velocityY, final ID id) {
         this.position = position;
-        this.velocityX = velocityX;
-        this.velocityY = velocityY;
+        this.hitbox = null;
+        this.velocity = new Pair<>(velocityX, velocityY);
         this.id = id;
     }
 
@@ -37,17 +44,21 @@ public abstract class Entity implements GameObject {
      * subclasses-dependent behavior is implemented in updateEntity() method.
      */
     @Override
-    public void update() { //forse updateEntity() da eliminare e lasciare solo abstract update()
-        this.updateEntity();
-//servono a tutti queste righe o no ?!
-//        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
-//        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
-    }
-
-    /**
-     * This method is used to update other aspects of the entity.
-     */
-    protected abstract void updateEntity();
+//<<<<<<< HEAD
+//    public void update() { //forse updateEntity() da eliminare e lasciare solo abstract update()
+//        this.updateEntity();
+////servono a tutti queste righe o no ?!
+////        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
+////        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
+//    }
+//
+//    /**
+//     * This method is used to update other aspects of the entity.
+//     */
+//    protected abstract void updateEntity();
+//=======
+    public abstract void update();
+//>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
 
     /**
      * This method is used to set the entity behavior upon collision.
@@ -58,14 +69,14 @@ public abstract class Entity implements GameObject {
     /**
      * @return the hitbox of the entity
      */
-    public Hitbox getHitbox() {
+    public RectangularShape getHitbox() {
         return this.hitbox;
     }
 
     /**
      * @return the current position of this entity.
      */
-    public Position getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
 
@@ -80,14 +91,19 @@ public abstract class Entity implements GameObject {
      * @param velocityX the new x velocity
      */
     public void setVelocityX(final double velocityX) {
-        this.velocityX = velocityX;
+        this.velocity.setX(velocityX);
     }
 
     /**
      * @param velocityY the new y velocity
      */
-    public void setVelocityY(final double velocityY) {
-        this.velocityY = velocityY;
+////<<<<<<< HEAD
+//    public void setVelocityY(final double velocityY) {
+//        this.velocityY = velocityY;
+//=======
+    public void setvelocityY(final double velocityY) {
+        this.velocity.setY(velocityY);
+//>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
     }
 
     /**
@@ -104,11 +120,10 @@ public abstract class Entity implements GameObject {
     }
  
     /**
-     * @param width the new width for the hitbox
-     * @param height the new height for the hitbox
+     * @param hitbox the new hitbox
      */
-    public void setHitbox(final int width, final int height) {
-        this.hitbox = new Hitbox(width, height);
+    public void setHitbox(final RectangularShape hitbox) {
+        this.hitbox = hitbox;
     }
 
     /**
