@@ -53,11 +53,6 @@ public abstract class Entity implements GameObject {
         return this.velocity;
     }
 
-    @Override
-    public final ID getID() {
-        return this.id;
-    }
-
     /**
      * 
      * @param velocityX velocity X
@@ -66,7 +61,12 @@ public abstract class Entity implements GameObject {
     public void setVelocity(final double velocityX, final double velocityY) {
         this.velocity = new Pair<Double, Double>(velocityX, velocityY);
     }
- 
+
+    @Override
+    public final ID getID() {
+        return this.id;
+    }
+
     /**
      * @param hitbox the new hitbox
      */
