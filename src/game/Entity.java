@@ -16,7 +16,7 @@ public abstract class Entity implements GameObject {
     private RectangularShape hitbox; 
 //>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
     private final ID id;
-    private final Pair<Double, Double> velocity;
+    private Pair<Double, Double> velocity;
     private boolean dead;
 
     /**
@@ -43,22 +43,7 @@ public abstract class Entity implements GameObject {
      * The method that updates the status of the entity. It contains code common to all the instances while the 
      * subclasses-dependent behavior is implemented in updateEntity() method.
      */
-    @Override
-//<<<<<<< HEAD
-//    public void update() { //forse updateEntity() da eliminare e lasciare solo abstract update()
-//        this.updateEntity();
-////servono a tutti queste righe o no ?!
-////        this.position.setXCoordinate(Clamp.clamp(this.position.getXCoordinate() + this.velocityX, 0, ViewImpl.SCREEN_WIDTH));
-////        this.position.setYCoordinate(Clamp.clamp(this.position.getYCoordinate() + this.velocityY, 0, ViewImpl.SCREEN_HEIGHT));
-//    }
-//
-//    /**
-//     * This method is used to update other aspects of the entity.
-//     */
-//    protected abstract void updateEntity();
-//=======
     public abstract void update();
-//>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
 
     /**
      * This method is used to set the entity behavior upon collision.
@@ -87,37 +72,12 @@ public abstract class Entity implements GameObject {
     public final ID getID() {
         return this.id;
     }
-
     /**
-     * @param velocityX the new x velocity
+     * @param velocityX cc
+     * @param velocityY cc
      */
-    public void setVelocityX(final double velocityX) {
-        this.velocity.setX(velocityX);
-    }
-
-    /**
-     * @param velocityY the new y velocity
-     */
-////<<<<<<< HEAD
-//    public void setVelocityY(final double velocityY) {
-//        this.velocityY = velocityY;
-//=======
-    public void setvelocityY(final double velocityY) {
-        this.velocity.setY(velocityY);
-//>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
-    }
-
-    /**
-     * @return velocityX of the entity.
-     */
-    protected double getVelocityX() {
-        return this.velocityX;
-    }
-    /**
-     * @return velocityY of the entity.
-     */
-    protected double getVelocityY() {
-        return this.velocityY;
+    public void setVelocity(final double velocityX, final double velocityY) {
+        this.velocity = new Pair<Double, Double>(velocityX, velocityY);
     }
  
     /**
