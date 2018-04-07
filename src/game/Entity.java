@@ -66,24 +66,18 @@ public abstract class Entity implements GameObject {
      */
     public abstract void collide(Entity entity);
  
-    /**
-     * @return the hitbox of the entity
-     */
-    public RectangularShape getHitbox() {
+    @Override
+    public final RectangularShape getHitbox() {
         return this.hitbox;
     }
 
-    /**
-     * @return the current position of this entity.
-     */
-    public Pair<Double, Double> getPosition() {
+    @Override
+    public final Pair<Double, Double> getPosition() {
         return this.position;
     }
 
-    /**
-     * @return the ID of this entity
-     */
-    public ID getID() {
+    @Override
+    public final ID getID() {
         return this.id;
     }
 
@@ -126,17 +120,13 @@ public abstract class Entity implements GameObject {
         this.hitbox = hitbox;
     }
 
-    /**
-     * @return whether the entity is dead
-     */
-    public boolean isDead() {
+    @Override
+    public final boolean isDead() {
         return dead;
     }
 
-    /**
-     * Kills the entity.
-     */
-    public void setDead() {
+    @Override
+    public final void setDead() {
         this.dead = true;
     }
 }
