@@ -1,5 +1,7 @@
 package controller;
 
+import javax.swing.SwingUtilities;
+
 import game.Game;
 import game.GameState;
 import view.EndScreen;
@@ -48,13 +50,9 @@ public final class GameLoop implements Runnable {
      * 
      */
     public synchronized void stop() {
-        try {
-            thread.join();
             this.state = GameLoopState.PAUSED;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
+    
     @Override
     public void run() {
         long lastTime = System.nanoTime();
@@ -75,11 +73,15 @@ public final class GameLoop implements Runnable {
             delta += (now - lastTime) / timePerFrame;
             lastTime = now;
             while (delta >= 1) {
-                this.game.update();
+                this.game.update();          //qui servirebbero più thread per questi due metodi
                 this.game.checkCollisions();
                 delta--;
             }
-            this.view.draw(this.game.getEntities(), this.score, this.level);
+            SwingUtilities.invokeLater(new Runnable() {
+                public void run() {
+                    GameLoop.this.view.draw(GameLoop.this.game.getEntities(), GameLoop.this.score, GameLoop.this.level);
+                }
+            });
             if (!this.game.getState().equals(GameState.RUNNING)) {
                 this.state = GameLoopState.ENDED;
             }
@@ -95,14 +97,17 @@ public final class GameLoop implements Runnable {
                 frames = 0;
             }
         }
-//        this.view.switchWindow(new EndScreen(this.game.getMode(), this.game.player1Won(), this.game.getScore()), EndScreen.END_SCREEN);
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), GameLoop.this.game.player1Won(), GameLoop.this.game.getScore()), EndScreen.TITLE);
+            }
+        });
     }
 
     /**
      * Aborts the gameLoop.
      */
     public void abort() {
-        this.stop();
         this.state = GameLoopState.ENDED;
     }
 }
