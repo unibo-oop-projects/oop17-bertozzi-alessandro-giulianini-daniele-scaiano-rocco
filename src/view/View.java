@@ -36,5 +36,9 @@ public interface View {
      * @param window the window to be added or switched to
      * @param title the String identifying the Window
      */
-    void switchWindow(JPanel window, String title);
+    void switchWindow(JPanel window, String title); 
+    /**
+     * Closes the game bringing the user back to the main menu.
+     */
+    void resetToMenu();
 }

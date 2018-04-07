@@ -12,6 +12,10 @@ import java.util.Optional;
  */
 public final class GameImpl implements Game {
 
+//    private static final int ASTEROID_DEAD = 10;
+//    private static final int ENEMY_DEAD = 100;
+//    private static final int POWER_UP_GOT = 150;
+
     private GameState state;
     private final GameMode mode;
 //    private final Player player1;
@@ -35,8 +39,15 @@ public final class GameImpl implements Game {
 
     @Override
     public void update() {
-//        this.livingEntities.forEach(e -> e.update());
-//        this.livingEntities.stream().filter(e -> e.isDead()).forEach(e -> deadEntities.add(e));
+//        this.player1.update();
+//        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+//            this.player2.get().update();
+//        }
+//        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+//            this.enemies.get().forEach(e -> e.update(this.player1.getPosition()));
+//        }
+//        this.asteroids.forEach(a -> a.update());
+//        this.bullets.forEach(b -> b.update(this.bullets));
         this.effects.forEach(e -> e.update());
     }
  
@@ -90,10 +101,11 @@ public final class GameImpl implements Game {
 //        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
 //            this.enemies.get().stream()
 //            .filter(e -> e.isDead())
+//            .peek(e -> this.score + ENEMY_DEAD * this.level)
 //            .peek(e -> this.explosions.add(new SpecialEffect(ID.EXPLOSION, e.getPosition(), SpecialEffectType.Explosion.getLifetime())))
 //            .forEach(this.enemies.remove(e));
 //        }
-//        this.asteroids.stream().filter(a -> a.isDead()).forEach(a -> this.asteroids.remove(a));
+//        this.asteroids.stream().filter(a -> a.isDead()).peek(a -> this.score + ASTEROID_DEAD).forEach(a -> this.asteroids.remove(a));
 //        this.bullets.stream().filter(b -> b.isDead()).forEach(b -> this.bullets.remove(b));
 //        this.effects.stream().filter(e -> e.isDead()).forEach(e -> this.effects.remove(e));
     }

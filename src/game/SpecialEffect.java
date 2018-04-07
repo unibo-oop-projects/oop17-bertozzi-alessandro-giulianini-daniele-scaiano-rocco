@@ -1,13 +1,14 @@
 package game;
 
 import controller.GameLoop;
+import utilities.Pair;
 /**
  *
  */
 public final class SpecialEffect extends PassiveEntity {
 
     /**
-     *This enum identifies the different types of Explosions in the game.
+     * This enum identifies the different types of Explosions in the game.
      */
     public enum SpecialEffectType {
         /**
@@ -35,7 +36,7 @@ public final class SpecialEffect extends PassiveEntity {
      * @param position 
      * @param lifetime how much this entity will last for
      */
-    public SpecialEffect(final ID id, final Position position, final int lifetime) {
+    public SpecialEffect(final ID id, final Pair<Double, Double> position, final int lifetime) {
         super(id, position);
         this.lifetime = lifetime;
     }

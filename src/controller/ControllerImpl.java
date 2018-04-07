@@ -16,11 +16,6 @@ public final class ControllerImpl implements Controller {
     private GameLoop gameLoop;
     private Game game;
 
-    /**
-     * 
-     */
-    public ControllerImpl() { }
-
     @Override
     public void setView(final View view) {
         this.view = view;

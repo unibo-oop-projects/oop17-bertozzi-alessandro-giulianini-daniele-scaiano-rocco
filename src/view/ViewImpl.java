@@ -43,7 +43,7 @@ public final class ViewImpl extends JFrame implements View {
         this.setTitle("SpaceWar 2.0");
         this.controller = controller;
         this.currentCards = new ArrayList<>();
-        this.setMinimumSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
+        this.setMinimumSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT + this.getInsets().top));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setLocationRelativeTo(null);
@@ -82,6 +82,7 @@ public final class ViewImpl extends JFrame implements View {
     private void addWindow(final JPanel window, final String title) {
         if (!this.currentCards.contains(title)) {
             this.mainPanel.add(window, title);
+            this.currentCards.add(title);
         }
     }
 
@@ -89,6 +90,12 @@ public final class ViewImpl extends JFrame implements View {
     public void switchWindow(final JPanel window, final String title) {
         this.addWindow(window, title);
         this.cards.show(this.mainPanel, title);
+    }
+
+    @Override
+    public void resetToMenu() {
+        Arrays.stream(this.mainPanel.getComponents()).skip(1).forEach(p -> this.mainPanel.remove(p));
+        this.currentCards.stream().skip(1).forEach(c -> this.currentCards.remove(c));
     }
 
     @Override
