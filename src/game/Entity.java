@@ -11,7 +11,7 @@ public abstract class Entity implements GameObject {
     private final Pair<Double, Double> position;
     private RectangularShape hitbox; 
     private final ID id;
-    private final Pair<Double, Double> velocity;
+    private Pair<Double, Double> velocity;
     private boolean dead;
 
     /**
@@ -59,17 +59,12 @@ public abstract class Entity implements GameObject {
     }
 
     /**
-     * @param velocityX the new x velocity
+     * 
+     * @param velocityX velocity X
+     * @param velocityY velocity Y
      */
-    public void setVelocityX(final double velocityX) {
-        this.velocity.setX(velocityX);
-    }
-
-    /**
-     * @param velocityY the new y velocity
-     */
-    public void setvelocityY(final double velocityY) {
-        this.velocity.setY(velocityY);
+    public void setVelocity(final double velocityX, final double velocityY) {
+        this.velocity = new Pair<Double, Double>(velocityX, velocityY);
     }
  
     /**
