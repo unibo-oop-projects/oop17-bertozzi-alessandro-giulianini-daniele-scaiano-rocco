@@ -76,6 +76,13 @@ public abstract class Entity implements GameObject {
         return this.position;
     }
 
+    /**
+     * @return the current velocity
+     */
+    public final Pair<Double, Double> getVelocity() {
+        return this.velocity;
+    }
+
     @Override
     public final ID getID() {
         return this.id;
