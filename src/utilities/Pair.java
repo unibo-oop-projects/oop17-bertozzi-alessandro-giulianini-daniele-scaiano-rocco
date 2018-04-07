@@ -6,8 +6,8 @@ package utilities;
  */
 public final class Pair<X, Y> {
 
-    private final X x;
-    private final Y y;
+    private X x;
+    private Y y;
 
     /**
      * @param x first element of the pair
@@ -31,6 +31,20 @@ public final class Pair<X, Y> {
      */
     public Y getY() {
         return y;
+    }
+
+    /**
+     * @param x the new first element
+     */
+    public void setX(final X x) {
+        this.x = x;
+    }
+
+    /**
+     * @param y the new second element
+     */
+    public void setY(final Y y) {
+        this.y = y;
     }
 
     @Override
