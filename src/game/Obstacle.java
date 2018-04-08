@@ -3,7 +3,7 @@ package game;
 import utilities.Pair;
 
 /**
- * Class that models obstacles in the game. Obstacle is a {@link Entity} that moves inside the gameArea causing damages to the 
+ * Class that models obstacles in the game. Obstacle is an {@link Entity} that moves inside the gameArea causing damages to the 
  * {@link Player} instance. Unlike {@link Enemy}, obstacle is not able to chase the Player. To check collisions obstacles are 
  * represented over the game area by a square shape (@link ObstacleHitBox}.
  */
@@ -20,7 +20,7 @@ public abstract class Obstacle extends Entity {
         super(position, velocityX, velocityY, id);
         this.setHitbox(new ObstacleHitBox(position, sideLength));
     }
-    /** return a {@link Obstacle}.
+    /** return an {@link Obstacle}.
      * @param id id.
     */
     public Obstacle(final ID id) {      //costruttore per decoratori
@@ -42,7 +42,7 @@ public abstract class Obstacle extends Entity {
     public abstract void updateEntity();
 
     /**
-     * Class that models the simplest version of a obstacle: vulnerable, moving, but not bouncing against the edges and other entities.
+     * Class that models the simplest version of an obstacle: vulnerable, moving, but not bouncing against the edges and other entities.
      */
     public static class SimpleObstacle extends Obstacle {
         private static final int SIMPLE_OBSTACLE_LIFE = 5;
@@ -54,7 +54,7 @@ public abstract class Obstacle extends Entity {
          * @param sideLength length of the side of the hitBox of the obstacle to be created.
          */
         public SimpleObstacle(final Pair<Double, Double> position, final double velocityX, final double velocityY, final int sideLength) {
-            super(position, velocityX, velocityY, sideLength, ID.SIM_OBSTACLE);
+            super(position, velocityX, velocityY, sideLength, ID.SMP_OBSTACLE);
         }
         /**
          * @param entity the entity which this obstacle is colliding with.

@@ -1,5 +1,7 @@
 package game;
 
+import game.ObstacleDecorator.TimeLimitedObstacle;
+
 /**
  * Every entity in the game has its id to be distinguishable from others.
  */
@@ -22,23 +24,24 @@ public enum ID {
     BASIC_ENEMY,
 
 
-    /** {@link SimpleObstacle}.*/
-    SIM_OBSTACLE,
-    /**{@link MovingObstacle}.*/
-    MOV_OBSTACLE,
-    /**{@link VulnerableObstacle} {@link MovingObstacle}.*/
-    VUL_MOV_OBSTACLE,
-    /**{@link VulnerableObstacle}.*/
-    VUL_OBSTACLE,
-    /**{@link MultipleDamageObstacle} {@link VulnerableObstacle} {@link MovingObstacle}.*/
-    MUL_VUL_MOV_OBSTACLE,
-    /**{@link MultipleDamageObstacle} {@link VulnerableObstacle}.*/
-    MUL_VUL_OBSTACLE,
-    /**{@link MultipleDamageObstacle} {@link MovingObstacle}.*/
-    MUL_MOV_OBSTACLE,
-    /**{@link MultipleDamageObstacle}.*/
-    MUL_OBSTACLE,
+    /** {@link Obstacle.SimpleObstacle}.*/
+    SMP_OBSTACLE,
+    /**{@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    BNC_OBSTACLE,
+    /**{@link AcceleratingObstacle} {@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    ACC_BNC_OBSTACLE,
+    /**{@link AcceleratingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    ACC_OBSTACLE,
+    /**{@link TimeLimitedDamageObstacle} {@link AcceleratingObstacle} {@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    TML_ACC_BNC_OBSTACLE,
+    /**{@link TimeLimitedDamageObstacle} {@link AcceleratingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    TML_ACC_OBSTACLE,
+    /**{@link TimeLimitedObstacle} {@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    TML_BNC_OBSTACLE,
+    /**{@link TimeLimitedObstacle} {@link Obstacle.SimpleObstacle}.*/
+    TML_OBSTACLE,
  
+
     /**
      * What's left after an enemy or player dies.
      */
