@@ -10,7 +10,8 @@ import view.ViewImpl;
  */
 public abstract class ObstacleDecorator extends Obstacle {
     private final Obstacle decorated;
-    /** Constructor used by all {@link ObstacleDecorator} subclasses.
+    /** Constructor used by all {@link ObstacleDecorator} subclasses. Subclasses allow to create a hierarchy of {@link Obstacle}s
+     * with different behaviors by simply composing subclasses instances each responsible of one specific feature.
      * @param obstacle a obstacle. 
      * @param id id*/
     public ObstacleDecorator(final Obstacle obstacle, final ID id) {
