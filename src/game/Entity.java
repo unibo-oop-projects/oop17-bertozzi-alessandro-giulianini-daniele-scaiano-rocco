@@ -27,13 +27,13 @@ public abstract class Entity implements GameObject {
         this.id = id;
     }
 
-//    /**
-//     * @param id id.
-//     */
-//    public Entity(final ID id) {   //for decorator pattern
-//        this.id = id;
-////        this.
-//    }
+    /**
+     * @param id id
+     */
+    public Entity(final ID id) {
+        this.position = new Pair<Double, Double>(0.0, 0.0);
+        this.id = id;
+    }
 
     /**
      * The method that updates the status of the entity. It contains code common to all the instances while the 
@@ -47,13 +47,19 @@ public abstract class Entity implements GameObject {
      */
     public abstract void collide(Entity entity);
  
+    /**
+     * return current hitbox.
+     */
     @Override
-    public final RectangularShape getHitbox() {
+    public RectangularShape getHitbox() {
         return this.hitbox;
     }
 
+    /**
+     * @return the current position of this entity.
+     */
     @Override
-    public final Pair<Double, Double> getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
 
@@ -78,7 +84,7 @@ public abstract class Entity implements GameObject {
     }
  
     /**
-     * @param hitbox the new hitbox
+     * @param hitbox the new hitbox.
      */
     public void setHitbox(final RectangularShape hitbox) {
         this.hitbox = hitbox;
