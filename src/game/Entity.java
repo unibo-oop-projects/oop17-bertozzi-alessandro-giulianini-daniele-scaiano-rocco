@@ -42,7 +42,7 @@ public abstract class Entity implements GameObject {
     }
 
     @Override
-    public final Pair<Double, Double> getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
 
@@ -52,7 +52,22 @@ public abstract class Entity implements GameObject {
     public final Pair<Double, Double> getVelocity() {
         return this.velocity;
     }
-
+    
+    /**
+     * sets the velocity on x to velX.
+     * @param velX
+     */
+    public void setVelocityX(Double velX){
+    	this.velocity.setX(velX);
+    }
+    /**
+     * set the velocity on y to velY.
+     * @param velY
+     */
+    public void setVelocityY(Double velY) {
+    	this.velocity.setY(velY);
+    }
+    
     @Override
     public final ID getID() {
         return this.id;

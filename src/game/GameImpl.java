@@ -18,11 +18,11 @@ public final class GameImpl implements Game {
 
     private GameState state;
     private final GameMode mode;
-//    private final Player player1;
-//    private final Optional<Player> player2;
+    private final Player player1;
+    private final Optional<Player> player2;
 //    private final Optional<List<Enemy>> enemies;
 //    private final List<Obstacle> asteroids;
-//    private final List<Bullets> bullets;
+    private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private int score;
     private int level;
@@ -35,6 +35,7 @@ public final class GameImpl implements Game {
         this.state = GameState.RUNNING;
         this.level = 0;
         this.score = 0;
+        
     }
 
     @Override
@@ -122,20 +123,20 @@ public final class GameImpl implements Game {
 //    /**
 //     * @return the player/s currently in game
 //     */
-//    public List<Player> getPlayer() {
-//        final List<PLayer> players = new ArrayList<>();
-//        players.add(this.player1);
-//        if (this.mode.equals(GameMode.MULTIPLAYER)) {
-//            players.add(this.player2.get());
-//        }
-//        return players;
-//    }
-//    /**
-//     * @return the list of bullets in the game
-//     */
-//    public List<Bullet> getBullets() {
-//        return this.bullets;
-//    }
+    public List<Player> getPlayer() {
+        final List<Player> players = new ArrayList<>();
+        players.add(this.player1);
+        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+           players.add(this.player2.get());
+        }
+        return players;
+    }
+    /**
+     * @return the list of bullets in the game
+     */
+    public List<Bullet> getBullets() {
+        return this.bullets;
+    }
     @Override
     public boolean player1Won() {
 //        return !this.player1.isDead();
