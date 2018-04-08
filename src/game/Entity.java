@@ -71,8 +71,8 @@ public abstract class Entity implements GameObject {
     }
 
     /**
-     * @param velocityX vx
-     * @param velocityY vy
+     * @param velocityX velocityX
+     * @param velocityY velocityY
      */
     public void setVelocity(final double velocityX, final double velocityY) {
         this.velocity = new Pair<Double, Double>(velocityX, velocityY);
