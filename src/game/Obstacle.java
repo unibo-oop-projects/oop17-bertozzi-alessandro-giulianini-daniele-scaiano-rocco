@@ -1,45 +1,63 @@
 package game;
 
+import utilities.Pair;
+
 /**
- * Class that models obstacles in the game.
+ * Class that models obstacles in the game. Obstacle is a {@link Entity} that moves inside the gameArea causing damages to the 
+ * {@link Player} instance. Unlike {@link Enemy}, obstacles are not able to chase the Player. To check collisions obstacles are 
+ * represented over the gameArea by a square shape (@link ObstacleHitBox}.
  */
 public abstract class Obstacle extends Entity {
     /**
-     * Constructor used for the SimpleObstacle to be implemented.
+     * Constructor used for the SimpleObstacle to be created.
      * @param position the starting position of the entity
      * @param velocityX the starting x velocity of the entity
      * @param velocityY the starting y velocity of the entity
+     * @param sideLength of the side of the hitBox of the obstacle to be created.
      * @param id the id identifying what this entity is
      */
-    public Obstacle(final Position position, final double velocityX, final double velocityY, final ID id) {
+    public Obstacle(final Pair<Double, Double> position, final double velocityX, final double velocityY, final int sideLength, final ID id) {     //costruttore per simpleObstacle
         super(position, velocityX, velocityY, id);
+        this.setHitbox(new ObstacleHitBox(position, sideLength));
     }
 
     /** return a {@link Obstacle}.
      * @param id id.
     */
-    protected Obstacle(final ID id) {
+    public Obstacle(final ID id) {      //costruttore per decoratori
         super(id);
     }
 
     /**
-     * Class that models the simplest version of a obstacle: motionless, indestructible.
+     * Class that models the simplest version of a obstacle: vulnerable, moving, but not bouncing against the edges and other entities.
      */
     public static class SimpleObstacle extends Obstacle {
-
-        private static final double SIMPLE_OBSTACLE_VELOCITY_X = 0;
-        private static final double SIMPLE_OBSTACLE_VELOCITY_Y = 0;
-        /**Constructor used to place the object in the game area.
+        private static final int SIMPLE_OBSTACLE_LIFE = 5;
+        private int life = SIMPLE_OBSTACLE_LIFE;
+        /**Constructs a {@link SimpleObstacle} with the specified position, velocity and with a square hitBox with a side sideLength long.
          * @param position to place the object.
+         * @param velocityX velocityX of the Obstacle instance.
+         * @param velocityY velocityY of the Obstacle instance.
+         * @param sideLength length of the side of the hitBox of the obstacle to be created.
          */
-        public SimpleObstacle(final Position position) {
-            super(position, SIMPLE_OBSTACLE_VELOCITY_X, SIMPLE_OBSTACLE_VELOCITY_Y, ID.SIM_OBSTACLE);
+        public SimpleObstacle(final Pair<Double, Double> position, final double velocityX, final double velocityY, final int sideLength) {
+            super(position, velocityX, velocityY, sideLength, ID.SIM_OBSTACLE);
         }
+
+        /**
+         * @param entity the entity which this obstacle is colliding with.
+         */
         @Override
         public void collide(final Entity entity) {
-        } //se collide con nemici/ostacoli o loro proiettili non fa nulla sull'ostacolo, solo sul player produce degli effetti (ma è il player che si diminuirà la vita se ci sbatte)
+            this.life--;
+            if (this.life <= 0) {
+                this.setDead();
+            }
+        }
+        //L'effetto della collisione sul player è gestito nella classe del Player.
+
         @Override
-        protected void updateEntity() { 
+        public void update() { 
         }
     }
 }
