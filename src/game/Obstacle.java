@@ -60,12 +60,12 @@ public abstract class Obstacle extends Entity {
          * @param entity the entity which this obstacle is colliding with.
          */
         @Override
-        public void collide(final Entity entity) {
+        public void collide(final Entity entity) { //L'effetto della collisione sul player è gestito nella classe del Player.
             this.life--;
             if (this.life <= 0) {
                 this.setDead();
             }
-        } //L'effetto della collisione sul player è gestito nella classe del Player.
+        }
         @Override
         public void updateEntity() {
         }
