@@ -73,10 +73,10 @@ public abstract class ObstacleDecorator extends Obstacle {
     public static final class BouncingObstacle extends ObstacleDecorator {
         /**
          * creates a {@link BouncingObstacle} instance.
-         * @param obstacle a obstacle
+         * @param obstacle an obstacle
          */
         public BouncingObstacle(final Obstacle obstacle) {
-            super(obstacle, ID.MOV_OBSTACLE);
+            super(obstacle, ID.BNC_OBSTACLE);
         }
         @Override
         public void collide(final Entity entity) {
@@ -107,10 +107,10 @@ public abstract class ObstacleDecorator extends Obstacle {
         private double x;
         /**
          * creates a {@link AcceleratingObstacle} instance.
-         * @param obstacle a obstacle
+         * @param obstacle an obstacle
          */
         public AcceleratingObstacle(final Obstacle obstacle) {
-            super(obstacle, obstacle instanceof SimpleObstacle ? ID.VUL_OBSTACLE : ID.VUL_MOV_OBSTACLE);
+            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_OBSTACLE : ID.ACC_BNC_OBSTACLE);
             x = 0;
         }
         @Override
@@ -139,9 +139,9 @@ public abstract class ObstacleDecorator extends Obstacle {
          */
         public TimeLimitedObstacle(final Obstacle obstacle) { //oppure time immune
             super(obstacle, 
-                    obstacle instanceof SimpleObstacle ? ID.MUL_OBSTACLE
-                            :  obstacle instanceof BouncingObstacle ? ID.MUL_MOV_OBSTACLE
-                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.MUL_VUL_MOV_OBSTACLE : ID.MUL_VUL_OBSTACLE); //MUL_MOV_VUL_OBSTACLE, //MUL_VUL_OBSTACLE);
+                    obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
+                            :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
+                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_ACC_BNC_OBSTACLE : ID.TML_ACC_OBSTACLE);
             this.timer = TIME_LIFE;
         }
         @Override
@@ -175,10 +175,9 @@ public abstract class ObstacleDecorator extends Obstacle {
 //                    obstacle instanceof SimpleObstacle ? ID.MUL_OBSTACLE
 //                    :  obstacle instanceof BouncingObstacle ? ID.MUL_MOV_OBSTACLE
 //                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.MUL_VUL_MOV_OBSTACLE : ID.MUL_VUL_OBSTACLE);
-//            this.setVelocity(V, V); //se voglio attribuire una velocità tipica della classe, altrimenti non c'è bisogno
 //        }
 //        @Override
-//        public void collide(final Entity entity) {      //fa tutto il player
+//        public void collide(final Entity entity) {
 //        }
 //        @Override
 //        public void updateEntity() {
