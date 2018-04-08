@@ -66,7 +66,7 @@ public abstract class Entity implements GameObject {
     /**
      * @return the current velocity
      */
-    public final Pair<Double, Double> getVelocity() {
+    public Pair<Double, Double> getVelocity() {
         return this.velocity;
     }
 
