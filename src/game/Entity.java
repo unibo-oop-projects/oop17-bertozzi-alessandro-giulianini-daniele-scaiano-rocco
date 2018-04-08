@@ -90,13 +90,19 @@ public abstract class Entity implements GameObject {
         this.hitbox = hitbox;
     }
 
+    /**
+     * @return whether this entity is dead
+     */
     @Override
-    public final boolean isDead() {
+    public boolean isDead() {
         return dead;
     }
 
+    /**
+     * Sets this entity as dead.
+     */
     @Override
-    public final void setDead() {
+    public void setDead() {
         this.dead = true;
     }
 }

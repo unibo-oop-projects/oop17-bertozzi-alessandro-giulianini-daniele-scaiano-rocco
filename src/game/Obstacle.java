@@ -4,8 +4,8 @@ import utilities.Pair;
 
 /**
  * Class that models obstacles in the game. Obstacle is a {@link Entity} that moves inside the gameArea causing damages to the 
- * {@link Player} instance. Unlike {@link Enemy}, obstacles are not able to chase the Player. To check collisions obstacles are 
- * represented over the gameArea by a square shape (@link ObstacleHitBox}.
+ * {@link Player} instance. Unlike {@link Enemy}, obstacle is not able to chase the Player. To check collisions obstacles are 
+ * represented over the game area by a square shape (@link ObstacleHitBox}.
  */
 public abstract class Obstacle extends Entity {
     /**
@@ -20,14 +20,12 @@ public abstract class Obstacle extends Entity {
         super(position, velocityX, velocityY, id);
         this.setHitbox(new ObstacleHitBox(position, sideLength));
     }
-
     /** return a {@link Obstacle}.
      * @param id id.
     */
     public Obstacle(final ID id) {      //costruttore per decoratori
         super(id);
     }
-
     /**
      * Updates the status of the obstacle.
      */
@@ -58,7 +56,6 @@ public abstract class Obstacle extends Entity {
         public SimpleObstacle(final Pair<Double, Double> position, final double velocityX, final double velocityY, final int sideLength) {
             super(position, velocityX, velocityY, sideLength, ID.SIM_OBSTACLE);
         }
-
         /**
          * @param entity the entity which this obstacle is colliding with.
          */
@@ -69,7 +66,6 @@ public abstract class Obstacle extends Entity {
                 this.setDead();
             }
         } //L'effetto della collisione sul player è gestito nella classe del Player.
-
         @Override
         public void updateEntity() {
         }
