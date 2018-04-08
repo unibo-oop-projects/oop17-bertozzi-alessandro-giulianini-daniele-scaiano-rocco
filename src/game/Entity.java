@@ -8,13 +8,8 @@ import utilities.Pair;
  * A class describing the basic behavior of every object in the game.
  */
 public abstract class Entity implements GameObject {
-//<<<<<<< HEAD
-//    private Position position;
-//    private Hitbox hitbox = GameObject.DEFAULT_HITBOX;
-//=======
     private final Pair<Double, Double> position;
     private RectangularShape hitbox; 
-//>>>>>>> a2f33117125950d344ae3dd2b2a30a212b18f11e
     private final ID id;
     private Pair<Double, Double> velocity;
     private boolean dead;
@@ -32,12 +27,13 @@ public abstract class Entity implements GameObject {
         this.id = id;
     }
 
-    /**
-     * @param id id.
-     */
-    public Entity(final ID id) {   //for decorator pattern
-        this.id = id;
-    }
+//    /**
+//     * @param id id.
+//     */
+//    public Entity(final ID id) {   //for decorator pattern
+//        this.id = id;
+////        this.
+//    }
 
     /**
      * The method that updates the status of the entity. It contains code common to all the instances while the 
@@ -68,16 +64,17 @@ public abstract class Entity implements GameObject {
         return this.velocity;
     }
 
-    @Override
-    public final ID getID() {
-        return this.id;
-    }
     /**
-     * @param velocityX cc
-     * @param velocityY cc
+     * @param velocityX vx
+     * @param velocityY vy
      */
     public void setVelocity(final double velocityX, final double velocityY) {
         this.velocity = new Pair<Double, Double>(velocityX, velocityY);
+    }
+
+    @Override
+    public final ID getID() {
+        return this.id;
     }
  
     /**
