@@ -29,6 +29,21 @@ public abstract class Obstacle extends Entity {
     }
 
     /**
+     * Updates the status of the obstacle.
+     */
+    @Override
+    public void update() {
+        this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/);
+        this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY()/**dt*/);
+        this.updateEntity();
+    }
+
+    /**
+     * Updates all the not-physics aspects of the obstacle status.
+     */
+    public abstract void updateEntity();
+
+    /**
      * Class that models the simplest version of a obstacle: vulnerable, moving, but not bouncing against the edges and other entities.
      */
     public static class SimpleObstacle extends Obstacle {
@@ -53,11 +68,10 @@ public abstract class Obstacle extends Entity {
             if (this.life <= 0) {
                 this.setDead();
             }
-        }
-        //L'effetto della collisione sul player è gestito nella classe del Player.
+        } //L'effetto della collisione sul player è gestito nella classe del Player.
 
         @Override
-        public void update() { 
+        public void updateEntity() {
         }
     }
 }
