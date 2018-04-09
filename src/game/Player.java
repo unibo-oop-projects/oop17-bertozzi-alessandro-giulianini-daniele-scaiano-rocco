@@ -14,6 +14,7 @@ public class Player extends Entity{
 	private float x,y;
 	private float sizeX,sizeY;
 	private float velX,velY;
+	private int hps=100;
 	private boolean isDead=false;
 	ID id;
 	
@@ -26,7 +27,7 @@ public class Player extends Entity{
 	
 	
 	/**
-	 * updates the position of the player and checks if it's regular.
+	 * updates the position of the player and checks if it's regular + checks if the player is still alive.
 	 */
 	public void update() {
 		x+=velX;
@@ -37,6 +38,10 @@ public class Player extends Entity{
 		}
 		if(this.getID()==ID.PLAYER2) {
 			y=(float) Clamp.clamp(y, (float)0, (float)ViewImpl.HEIGHT/2);
+		}
+		super.setHitbox(getHitbox());
+		if(this.hps<=0) {
+			this.setDead();
 		}
 		
 	}
@@ -54,24 +59,23 @@ public class Player extends Entity{
 		return super.getPosition();
 	}
 
-
-
 	
-	public Rectangle getBounds() {
-		return new Rectangle((int)x, (int)y, (int)sizeX, (int)sizeY);
+	/**
+	 * takes damage if the player collides with an entity.
+	 */
+	public void collide(Entity entity) {
+			this.hps-=game.getLevel()*5;
 	}
 	
+	/**
+	 * takes less damage if player collides with a bullet.
+	 * @param bullet
+	 */
+	public void collide (Bullet bullet) {
+		if(bullet.getOwner()!=this.getID()) {
+			this.hps-=game.getLevel()*2;
+		}
 	
-	
-	public void collide(Entity entity) {
 		
-		for(int i=0;i<game.getBullets().size();i++) {
-			Bullet tempObj=game.getBullets().get(i);
-			if(tempObj.getOwner()!=this.getID()) {
-				if(getBounds().intersects(tempObj.getBounds())) {
-					//do stuff to sign damage.
-				}
-			}
-		}	
 	}
 }
