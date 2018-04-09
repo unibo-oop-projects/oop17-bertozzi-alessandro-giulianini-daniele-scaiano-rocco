@@ -17,7 +17,15 @@ public class Bullet extends Entity{
 	GameImpl game;
 	
 	public Bullet(Double x,Double y,ID owner) {
-		super(new Pair<Double, Double>(x,y),10,10,id=ID.BULLET);
+		super(new Pair<Double, Double>(x,y),0,10,id=ID.BULLET);
+		if(owner==ID.PLAYER2) {
+			this.velY*=-1;
+		}
+		this.owner=owner;
+	}
+	
+	public Bullet(Double x,Double y, float velX, float velY, ID owner){
+		super(new Pair<Double, Double>(x,y),velX,velY,id=ID.BULLET);
 		this.owner=owner;
 	}
 	
