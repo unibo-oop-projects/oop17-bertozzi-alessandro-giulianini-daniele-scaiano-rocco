@@ -1,7 +1,5 @@
 package game;
 
-import game.ObstacleDecorator.TimeLimitedObstacle;
-
 /**
  * Every entity in the game has its id to be distinguishable from others.
  */
