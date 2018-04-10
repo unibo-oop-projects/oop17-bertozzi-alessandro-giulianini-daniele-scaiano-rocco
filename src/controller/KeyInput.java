@@ -60,19 +60,19 @@ public class KeyInput extends KeyAdapter{
 				//key events for player 1.
 				if(key == KeyEvent.VK_W) {
 					tempObject.setVelocityY(-8.0);
-					keyDownPlayer1[0]=true;
+					keyDownPlayer2[0]=true;
 				}
 				if(key == KeyEvent.VK_S) {
 					tempObject.setVelocityY(8.0);
-					keyDownPlayer1[1]=true;
+					keyDownPlayer2[1]=true;
 				}
 				if(key == KeyEvent.VK_A) {
 					tempObject.setVelocityX(-8.0);
-					keyDownPlayer1[2]=true;
+					keyDownPlayer2[2]=true;
 				}
 				if(key == KeyEvent.VK_D) {
 					tempObject.setVelocityX(8.0);
-					keyDownPlayer1[3]=true;
+					keyDownPlayer2[3]=true;
 				}
 				if(key== KeyEvent.VK_SPACE) {
 					game.getBullets().add(new Bullet(tempObject.getPosition().getX(),tempObject.getPosition().getY(),tempObject.getID()));
