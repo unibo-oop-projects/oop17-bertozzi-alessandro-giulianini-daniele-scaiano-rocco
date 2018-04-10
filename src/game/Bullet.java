@@ -2,7 +2,6 @@ package game;
 
 import java.awt.Rectangle;
 import java.awt.Window;
-
 import utilities.Pair;
 
 
@@ -49,12 +48,11 @@ public class Bullet extends Entity{
 		velY=velX;
 	}
 	
-	
 	@Override
 	public void update() {
 		x+=velX;
 		y+=velY;	
-		if(this.y>=window.getHeight()||this.y<0) {
+		if(this.y>=window.getHeight()||this.y<0||this.x>=window.getWidth()||this.x<0) {
 			game.getBullets().remove(this);
 		}
 		
