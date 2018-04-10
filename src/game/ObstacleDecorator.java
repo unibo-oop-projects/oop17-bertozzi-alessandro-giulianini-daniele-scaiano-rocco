@@ -119,6 +119,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             this.setVelocity(this.getVelocity().getX() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR / 2, this.getVelocity().getY() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR);
             this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/);
             this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY()/**dt*/);
+            ((ObstacleHitBox) (this.getHitbox())).updateHitBox(this.getPosition());
             this.updateEntity();
         }
         @Override
