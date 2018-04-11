@@ -20,12 +20,15 @@ public final class GameImpl implements Game {
     private final GameMode mode;
     private final Player player1;
     private final Optional<Player> player2;
-//    private final Optional<List<Enemy>> enemies;
-//    private final List<Obstacle> asteroids;
+    private final Optional<List<Enemy>> enemies;
+    //private final List<Obstacle> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
+    //AGGIUNTA DA SCAIANO
+    private InterfaceLevel level;
+    
     private int score;
-    private int level;
+    //private int level;
     /**
      * @param mode the gamemode chosen
      */
@@ -33,9 +36,8 @@ public final class GameImpl implements Game {
         this.effects = new ArrayList<>();
         this.mode = mode;
         this.state = GameState.RUNNING;
-        this.level = 0;
+        //this.level = 0;
         this.score = 0;
-        
     }
 
     @Override
@@ -113,7 +115,8 @@ public final class GameImpl implements Game {
 
     @Override
     public int getLevel() {
-        return this.level;
+        //return this.level;
+    	return level.getLevel();
     }
 
     @Override
@@ -142,4 +145,16 @@ public final class GameImpl implements Game {
 //        return !this.player1.isDead();
         return true;
     }
+    
+    /**
+     * @return the list of enemies in the game
+     */
+    public Optional<List<Enemy>> getEnemies(){
+    	return this.enemies;
+    }
+    
+    /*public List<Obstacle> getObstacles(){
+    	return this.asteroids;
+    }*/
+     
 }
