@@ -80,16 +80,16 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
         @Override
         public void collide(final Entity entity) {
-//            if (false/*entity instanceof Player*/) {   //to add when player is done
-//              this.setVelocity(-this.getVelocity().getX() + 2 * entity.getVelocity().getX(),
-//                               -this.getVelocity().getY() + 2 * entity.getVelocity().getY()); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
-//          }
+            if (entity instanceof Player) {   //to try, eventually to remove
+              this.setVelocity(-this.getVelocity().getX() + 2 * entity.getVelocity().getX(),
+                               -this.getVelocity().getY() + 2 * entity.getVelocity().getY()); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
+          }
         }
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
             if (this.getPosition().getX() + this.getHitbox().getWidth() / 2 > ViewImpl.SCREEN_WIDTH
-                  || this.getPosition().getX() + this.getHitbox().getWidth() / 2 <= 0) {
+                  || this.getPosition().getX() - this.getHitbox().getWidth() / 2 <= 0) {
               this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
           }
           if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > ViewImpl.SCREEN_HEIGHT
@@ -102,7 +102,7 @@ public abstract class ObstacleDecorator extends Obstacle {
     /**
      * Obstacle that changes its velocity applying an acceleration that constantly changes.
      */
-    public static final class AcceleratingObstacle extends ObstacleDecorator {       //deve essere il terminale perché non può settare da sotto la hitBox del decoratore
+    public static final class AcceleratingObstacle extends ObstacleDecorator {
         private static final int ACCELLERATION_CORRECTION_FACTOR = 5000;
         private double x;
         /**
@@ -117,7 +117,7 @@ public abstract class ObstacleDecorator extends Obstacle {
         public void update() {
             x++;
             this.setVelocity(this.getVelocity().getX() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR / 2, this.getVelocity().getY() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR);
-            this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/);
+            this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/); //to improve
             this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY()/**dt*/);
             ((ObstacleHitBox) (this.getHitbox())).updateHitBox(this.getPosition());
             this.updateEntity();
@@ -147,9 +147,9 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
         @Override
         public void collide(final Entity entity) {      //it dies immediately after colliding with the player
-//            if (false/*entity instanceof Player*/) {  //to add when player is done
-//                this.setDead();
-//            }
+            if (entity instanceof Player) { //to try, eventually to remove 
+                this.setDead();
+            }
         }
         @Override
         public void updateEntity() {
@@ -166,7 +166,6 @@ public abstract class ObstacleDecorator extends Obstacle {
 //     * Obstacle class that causes multiple damages during a collision with the player.
 //     */
 //    public static final class MultipleDamageObstacle extends ObstacleDecorator {
-//        private static final double V = 0.012;
 //        /**
 //         * creates a {@link MultipleDamageObstacle} instance.
 //         * @param obstacle obstacle
