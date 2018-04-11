@@ -93,7 +93,7 @@ public abstract class ObstacleDecorator extends Obstacle {
               this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
           }
           if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > ViewImpl.SCREEN_HEIGHT
-                  || this.getPosition().getY() + this.getHitbox().getHeight() / 2 <= 0) {
+                  || this.getPosition().getY() - this.getHitbox().getHeight() / 2 <= 0) {
               this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
             }
         }
