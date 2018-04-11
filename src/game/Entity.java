@@ -8,7 +8,7 @@ import utilities.Pair;
  * A class describing the basic behavior of every object in the game.
  */
 public abstract class Entity implements GameObject {
-    private final Pair<Double, Double> position;
+    private Pair<Double, Double> position;
     private RectangularShape hitbox; 
     private final ID id;
     private Pair<Double, Double> velocity;
@@ -20,6 +20,12 @@ public abstract class Entity implements GameObject {
      * @param velocityY the starting y velocity of the entity
      * @param id the id identifying what this entity is
      */
+   /* public Entity() {
+    	this.position = null;
+    	this.hitbox = null;
+    	this.velocity = null;
+    	this.id = null;
+    }*/
     public Entity(final Pair<Double, Double> position, final double velocityX, final double velocityY, final ID id) {
         this.position = position;
         this.hitbox = null;
@@ -103,6 +109,13 @@ public abstract class Entity implements GameObject {
      */
     public void setHitbox(final RectangularShape hitbox) {
         this.hitbox = hitbox;
+    }
+    
+    /**
+     * @param id the new id
+     */
+    public void setPosition(final Pair<Double, Double> position) {
+    	this.position = position;
     }
 
     /**
