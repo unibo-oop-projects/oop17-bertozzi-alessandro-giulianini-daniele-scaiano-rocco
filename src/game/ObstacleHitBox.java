@@ -9,7 +9,7 @@ import utilities.Pair;
 public class ObstacleHitBox extends Rectangle {
 
     private static final long serialVersionUID = 1L;
-    private int sideLength;
+    private final int sideLength;
     /**
      * Provides a {@link Obstacle}-specific hitBox.
      * @param position position of the {@link Obstacle}.
