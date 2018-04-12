@@ -23,10 +23,6 @@ public interface View {
      */
     void draw(List<GameObject> list, int score, int level);
     /**
-     * @return the last input
-     */
-    List<String> getInput();
-    /**
      * @return the controller bound to the view
      */
     Controller getController();
