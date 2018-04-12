@@ -1,5 +1,7 @@
 package controller;
 
+import javax.swing.JPanel;
+
 import game.Game;
 import game.GameImpl;
 import game.GameMode;
@@ -15,6 +17,7 @@ public final class ControllerImpl implements Controller {
     private View view;
     private GameLoop gameLoop;
     private Game game;
+    private KeyInput input;
 
     @Override
     public void setView(final View view) {
@@ -25,7 +28,11 @@ public final class ControllerImpl implements Controller {
     public void startGame(final GameMode mode) {
         this.game = new GameImpl(mode);
         this.gameLoop = new GameLoop(this.game, this.view);
-        this.view.switchWindow(new GameWindow(mode), GameWindow.TITLE);
+        this.input = new KeyInput(game, this);
+        this.game.setInput(this.input);
+        final JPanel window = new GameWindow(mode, this.input); 
+        this.view.switchWindow(window, GameWindow.TITLE);
+        window.requestFocusInWindow();
         this.gameLoop.start();
     }
 
@@ -38,12 +45,12 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void pauseGameLoop() {
-//        this.gameLoop.stop();
+        this.gameLoop.stop();
     }
 
     @Override
     public void resumeGameLoop() {
-//        this.gameLoop.notify();
+        this.gameLoop.resume();
     }
 
     @Override
