@@ -3,6 +3,7 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -12,6 +13,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import game.GameObject;
+import game.Player;
 
 import javax.swing.GroupLayout.Alignment;
 
@@ -61,10 +63,10 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
     }
 
     @Override
-    public void render(final List<GameObject> entity, final int score, final int level) { 
-        this.pBar1.setValue(30);
+    public void render(final List<Player> entity, final int score, final int level) { 
+        this.pBar1.setValue(entity.get(0).getHealth());
         this.pBar1.setForeground(new Color((255 * (100 - pBar1.getValue()))/100, 255 * pBar1.getValue()/100, 0));
-        this.pBar2.setValue(50);
+        this.pBar2.setValue(entity.get(1).getHealth());
         this.pBar2.setForeground(new Color((255 * (100 - pBar2.getValue()))/100, 255 * pBar2.getValue()/100, 0));
     }
  
@@ -86,9 +88,14 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
         final JTextField text = new JTextField(20);
         text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / 35));
         text.setEditable(false);
+        text.setForeground(Color.WHITE);
         text.setBorder(BorderFactory.createEmptyBorder());
         text.setOpaque(false);
         text.setHorizontalAlignment(SwingConstants.CENTER);
         return text;
+    }  
+    @Override
+    public void paintComponent(final Graphics g) {
+        
     }
 }

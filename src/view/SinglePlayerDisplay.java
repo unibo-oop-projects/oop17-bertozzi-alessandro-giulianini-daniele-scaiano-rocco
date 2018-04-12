@@ -13,13 +13,16 @@ import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-import game.GameObject;
+import game.Player;
 
 /**
  * Head-up-display it displays health-bar and score both for singlePlayer and MultiPlayer.
  */
 public final class SinglePlayerDisplay extends HeadUpDisplay {
  
+    private static final int HEALTH_BAR_MAX_VALUE = 100;
+    private static final int HEALTH_BAR_MIN_VALUE = 0;
+//    private static final Dimension pBar 
     private final JProgressBar pBar;
     private final JTextField score;
     private final JTextField level;
@@ -30,15 +33,13 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         final GroupLayout group = new GroupLayout(this);
         this.setLayout(group);
         this.setOpaque(false);
-        this.pBar = new JProgressBar(0, 100);
+        this.pBar = new JProgressBar(HEALTH_BAR_MIN_VALUE, HEALTH_BAR_MAX_VALUE);
         this.pBar.setMinimumSize(new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 25));
         this.pBar.setValue(100);
         this.pBar.setBackground(Color.BLACK);
         this.pBar.setForeground(Color.GREEN);
         this.score = this.setTextFieldProperties();
-        this.score.setText("0");
         this.level = this.setTextFieldProperties();
-        this.level.setText("Level 1");
         group.setAutoCreateContainerGaps(true);
         group.setHorizontalGroup(group.createSequentialGroup()
                 .addContainerGap()
@@ -56,12 +57,11 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
                 );
     }
  
-    //Invece di entity qui ci va player. Il player avrà al suo interno la vita e lo stato di eventuali power ups raccolti
     @Override
-    public void render(final List<GameObject> entity, final int score, final int level) {
-        this.level.setText("Level" + level);
+    public void render(final List<Player> entity, final int score, final int level) {
+        this.level.setText("Level " + level);
         this.score.setText(Integer.toString(score));
-        this.pBar.setValue(30);
+        this.pBar.setValue(entity.get(0).getHealth());
         this.pBar.setForeground(new Color((255 * (100 - pBar.getValue()))/100, 255 * pBar.getValue()/100, 0));
     }
 
@@ -74,11 +74,11 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         text.setEditable(false);
         text.setBorder(BorderFactory.createEmptyBorder());
         text.setOpaque(false);
+        text.setForeground(Color.WHITE);
         text.setHorizontalAlignment(SwingConstants.RIGHT);
         return text;
     }
     @Override
     public void paintComponent(final Graphics g) {
-        
     }
 }
