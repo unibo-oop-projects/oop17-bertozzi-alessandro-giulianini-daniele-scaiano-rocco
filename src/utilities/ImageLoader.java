@@ -1,16 +1,19 @@
 package utilities;
 
 import java.awt.Image;
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.swing.ImageIcon;
 
 import game.GameObject;
 import view.EndScreen;
-import view.GameWindow;
 
 /**
  * The class that loads all the images used in the game.
  */
 public final class ImageLoader {
+    private static final Map<String, Image> IMAGES = new HashMap<>();
     private ImageLoader() { }
     /**
      * Loads the right image from res folder.
@@ -34,6 +37,14 @@ public final class ImageLoader {
                                     break;
             default :              path = "res\\background.jpg";
         }
-        return new ImageIcon(path).getImage();
+        addIfNotPresent(path);
+        return IMAGES.get(path);
+    }
+
+    private static void addIfNotPresent(final String path) {
+        if (!IMAGES.keySet().stream().anyMatch(s -> s.equals(path))) {
+            final Image image = new ImageIcon(path).getImage();
+            IMAGES.put(path, image);
+        }
     }
 }

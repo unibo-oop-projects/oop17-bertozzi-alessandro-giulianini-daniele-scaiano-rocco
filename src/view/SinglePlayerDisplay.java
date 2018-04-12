@@ -3,6 +3,7 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -28,7 +29,6 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
     public SinglePlayerDisplay() {
         final GroupLayout group = new GroupLayout(this);
         this.setLayout(group);
-        this.setBackground(Color.BLACK);
         this.setOpaque(false);
         this.pBar = new JProgressBar(0, 100);
         this.pBar.setMinimumSize(new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 25));
@@ -76,5 +76,9 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         text.setOpaque(false);
         text.setHorizontalAlignment(SwingConstants.RIGHT);
         return text;
+    }
+    @Override
+    public void paintComponent(final Graphics g) {
+        
     }
 }

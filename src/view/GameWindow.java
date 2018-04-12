@@ -5,6 +5,7 @@ import java.awt.Graphics;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
@@ -64,6 +65,7 @@ public final class GameWindow extends JPanel {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        g.drawImage(ImageLoader.loadBackground(GameWindow.TITLE), 0, 0, SwingUtilities.getWindowAncestor(this).getWidth(), SwingUtilities.getWindowAncestor(this).getHeight(), this);
+        final JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        g.drawImage(ImageLoader.loadBackground(GameWindow.TITLE), 0, 0, frame.getWidth(), frame.getHeight() - frame.getInsets().top, this);
     }
 }

@@ -8,7 +8,7 @@ import utilities.Pair;
  * A class describing the basic behavior of every object in the game.
  */
 public abstract class Entity implements GameObject {
-    private final Pair<Double, Double> position;
+    private Pair<Double, Double> position;
     private RectangularShape hitbox; 
     private final ID id;
     private Pair<Double, Double> velocity;
@@ -27,7 +27,24 @@ public abstract class Entity implements GameObject {
         this.id = id;
     }
 
-    @Override
+    /* public Entity() {
+    this.position = null;
+    this.hitbox = null;
+    this.velocity = null;
+    this.id = null;
+}*/
+    /**
+     * @param id id
+     */
+    public Entity(final ID id) {
+        this.position = new Pair<Double, Double>(0.0, 0.0);
+        this.id = id;
+    }
+
+    /**
+     * The method that updates the status of the entity. It contains code common to all the instances while the 
+     * subclasses-dependent behavior is implemented in updateEntity() method.
+     */
     public abstract void update();
 
     /**
@@ -36,27 +53,47 @@ public abstract class Entity implements GameObject {
      */
     public abstract void collide(Entity entity);
  
+    /**
+     * return current hitbox.
+     */
     @Override
-    public final RectangularShape getHitbox() {
+    public RectangularShape getHitbox() {
         return this.hitbox;
     }
 
+    /**
+     * @return the current position of this entity.
+     */
     @Override
-    public final Pair<Double, Double> getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
 
     /**
      * @return the current velocity
      */
-    public final Pair<Double, Double> getVelocity() {
+    public Pair<Double, Double> getVelocity() {
         return this.velocity;
     }
 
     /**
-     * 
-     * @param velocityX velocity X
-     * @param velocityY velocity Y
+     * sets the velocity on x to velX.
+     * @param velX velocity X
+     */
+    public void setVelocityX(final Double velX) {
+        this.velocity.setX(velX);
+    }
+    /**
+     * set the velocity on y to velY.
+     * @param velY velocity Y
+     */
+    public void setVelocityY(final Double velY) {
+        this.velocity.setY(velY);
+    }
+
+    /**
+     * @param velocityX velocityX
+     * @param velocityY velocityY
      */
     public void setVelocity(final double velocityX, final double velocityY) {
         this.velocity = new Pair<Double, Double>(velocityX, velocityY);
@@ -68,19 +105,32 @@ public abstract class Entity implements GameObject {
     }
 
     /**
-     * @param hitbox the new hitbox
+     * @param hitbox the new hitbox.
      */
     public void setHitbox(final RectangularShape hitbox) {
         this.hitbox = hitbox;
     }
 
+    /**
+     * @param position new position of the entity
+     */
+    public void setPosition(final Pair<Double, Double> position) {
+        this.position = position;
+    }
+
+    /**
+     * @return whether this entity is dead
+     */
     @Override
-    public final boolean isDead() {
+    public boolean isDead() {
         return dead;
     }
 
+    /**
+     * Sets this entity as dead.
+     */
     @Override
-    public final void setDead() {
+    public void setDead() {
         this.dead = true;
     }
 }
