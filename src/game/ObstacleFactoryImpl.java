@@ -19,7 +19,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     private static final double MAX_VELOCITY_ACCELERATING_OBSTACLE = 0.5;
     private static final int MAX_ACCELERATING_OBSTACLE_RADIUS = 15;
 
-    private static final double MAX_VELOCITY_TIMELIMITED_OBSTACLE = 0.3;
+    private static final double MAX_VELOCITY_TIMELIMITED_OBSTACLE = 0.6;
     private static final int MAX_TIMELIMITED_OBSTACLE_RADIUS = 40;
 
     /** {@inheritDoc}*/

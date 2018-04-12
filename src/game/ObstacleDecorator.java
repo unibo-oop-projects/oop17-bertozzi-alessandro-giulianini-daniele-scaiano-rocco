@@ -116,7 +116,7 @@ public abstract class ObstacleDecorator extends Obstacle {
         @Override
         public void update() {
             x++;
-            this.setVelocity(this.getVelocity().getX() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR / 2, this.getVelocity().getY() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR);
+            this.setVelocity(this.getVelocity().getX() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR / 2/**dt*/, this.getVelocity().getY() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR/**dt*/);
             this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/); //to improve
             this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY()/**dt*/);
             ((ObstacleHitBox) (this.getHitbox())).updateHitBox(this.getPosition());
@@ -138,7 +138,7 @@ public abstract class ObstacleDecorator extends Obstacle {
          * creates a {@link TimeLimitedObstacle} instance.
          * @param obstacle obstacle
          */
-        public TimeLimitedObstacle(final Obstacle obstacle) { //oppure time immune
+        public TimeLimitedObstacle(final Obstacle obstacle) {
             super(obstacle, 
                     obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
                             :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
