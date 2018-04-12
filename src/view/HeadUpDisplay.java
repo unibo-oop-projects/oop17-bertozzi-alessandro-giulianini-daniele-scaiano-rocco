@@ -4,7 +4,7 @@ import java.util.List;
 
 import javax.swing.JPanel;
 
-import game.GameObject;
+import game.Player;
 
 /**
  *
@@ -16,5 +16,5 @@ public abstract class HeadUpDisplay extends JPanel {
      * @param score the current score
      * @param level the current level
      */
-    public abstract void render(List<GameObject> list, int score, int level);
+    public abstract void render(List<Player> list, int score, int level);
 }
