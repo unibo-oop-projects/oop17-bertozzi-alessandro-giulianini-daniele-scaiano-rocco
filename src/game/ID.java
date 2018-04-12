@@ -20,6 +20,10 @@ public enum ID {
      * An enemy.
      */
     BASIC_ENEMY,
+    /**
+     * An enemy's shoot
+     */
+    SHOOT,
 
 
     /** {@link SimpleObstacle}.*/

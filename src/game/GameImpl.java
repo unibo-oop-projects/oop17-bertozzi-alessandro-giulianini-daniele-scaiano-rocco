@@ -23,13 +23,16 @@ public final class GameImpl implements Game {
     private final GameMode mode;
     private final Player player1;
     private final Optional<Player> player2;
-//    private final Optional<List<Enemy>> enemies;
-//    private final List<Obstacle> asteroids;
+    private final Optional<List<Enemy>> enemies;
+    //private final List<Obstacle> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private KeyInput input;
+    //AGGIUNTA DA SCAIANO
+    private InterfaceLevel level;
+    private final List<Shoot> shoots;  
     private int score;
-    private int level;
+    //private int level;
     /**
      * @param mode the gamemode chosen
      */
@@ -38,7 +41,7 @@ public final class GameImpl implements Game {
         this.bullets = new ArrayList<>();
         this.mode = mode;
         this.state = GameState.RUNNING;
-        this.level = 0;
+        //this.level = 0;
         this.score = 0;
         this.player1 = new Player(ID.PLAYER, this);
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
@@ -144,7 +147,8 @@ public final class GameImpl implements Game {
 
     @Override
     public int getLevel() {
-        return this.level;
+        //return this.level;
+    	return level.getLevel();
     }
 
     @Override
@@ -173,4 +177,23 @@ public final class GameImpl implements Game {
     public void setInput(KeyInput input) {
         this.input = input;
     }
+    
+    /**
+     * @return the list of enemies in the game
+     */
+    public Optional<List<Enemy>> getEnemies(){
+    	return this.enemies;
+    }
+    
+    /**
+     * @return the list of enemies's shoots in the game
+     */
+    public List<Shoot> getShoots(){
+    	return this.shoots;
+    }
+    
+    /*public List<Obstacle> getObstacles(){
+    	return this.asteroids;
+    }*/
+     
 }

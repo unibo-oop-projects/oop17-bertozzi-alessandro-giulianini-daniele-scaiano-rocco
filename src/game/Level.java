@@ -1,0 +1,97 @@
+package game;
+
+import java.util.*;
+
+public class Level implements InterfaceLevel{
+	
+	private GameImpl game;
+	private int level = 0;
+	private Player player;
+	private int nEnemy = 3;
+	private int nObstacle = 4;
+	private int randomNumber;
+	private Random random;
+	private Map<Integer,Boolean> randomMap;
+	private ID id;
+	
+	public Level (GameImpl game, Player player) {
+		this.game = game;
+		this.player = player;
+		random = new Random();
+		randomMap = new HashMap<>();
+		completeMap();
+		createEnemies(nEnemy);
+		//createObstacles(nObstacles);
+	}
+	
+	public void nextLevel() {
+		level++;
+		nEnemy += 2;
+		nObstacle += 2;
+		createEnemies(nEnemy);
+		//createObstacles(nObstacles);
+	}
+	
+	private void createEnemies(int nEnemies) {
+		for (int i = 0; i < nEnemies; i++) {
+			game.getEnemies().get().add(new Enemy(player, game));
+		}
+	}
+	
+	/*private void createObstacles(int nObstacles) {
+		for (int i = 0; i < nObstacles; i++) {
+			game.getObstacles().add(new Obstacles());
+		}
+	}*/
+
+	@Override
+	public int getLevel() {
+		return level;
+	}
+
+	@Override
+	public void resetLevel() {
+		level = 0;
+		nEnemy = 3;
+		nObstacle = 4;
+	}
+	
+	private ID randomObstacles(int level) {
+		do {
+			randomNumber = random.nextInt(8 + 1);
+		} while(randomMap.get(randomNumber));
+		doneMap(randomNumber);
+		switch(randomNumber) {
+		case 1: id = ID.SIM_OBSTACLE;
+			break;
+		case 2: id = ID.MOV_OBSTACLE;
+			break;
+		case 3: id = ID.VUL_OBSTACLE;
+			break;
+		case 4: id = ID.MUL_OBSTACLE;
+			break;
+		case 5: id = ID.MUL_VUL_OBSTACLE;
+			break;
+		case 6: id = ID.VUL_MOV_OBSTACLE;
+			break;
+		case 7: id = ID.MUL_MOV_OBSTACLE;
+			break;
+		case 8: id = ID.MUL_VUL_MOV_OBSTACLE;
+			break;
+		default: 
+			break;
+		}
+		return id;
+		
+	}
+	
+	private void completeMap() {
+		for (int i = 5; i <= 12; i++) {
+			randomMap.put(i, false);
+		}
+	}
+	
+	private void doneMap(int i) {
+		randomMap.replace(i, true);
+	}
+}
