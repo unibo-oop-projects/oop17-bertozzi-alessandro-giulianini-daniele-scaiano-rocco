@@ -12,7 +12,7 @@ import game.Player;
 
 
 //prendere da view
-public class Enemy extends Entity {
+public class Enemy extends Entity implements InterfaceEnemy{
 	private final static int WIDTH_X = ViewImpl.SCREEN_WIDTH; // numero minimo da estrarre
 	private final static int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT; // numero massimo da estrarre
 	private static Random ram; // variabile per numeri random
@@ -22,12 +22,15 @@ public class Enemy extends Entity {
 	private Double xEnemy;
 	private Double yEnemy;
 	private final static ID id = ID.BASIC_ENEMY;
+	private DirEnemy dir = null;
 	private Player player;
 	private Pair<Double, Double> playerPosition;
 	private final static Double vel = 10.0;
 	private GameImpl game;
-	private boolean done = false;
-	private final static Double sizePitcure = 12.0;
+	private InterfaceModelEnemy model;
+	private boolean done = true;
+	//private final static Double sizePitcure = 12.0;
+	private Double shootGun = 0.0;
 	
 	public Enemy(/*int nEnemy,*/ Player player, GameImpl game) {
 		super(null, vel, vel, id);
@@ -39,21 +42,21 @@ public class Enemy extends Entity {
 		this.game = game;
 		playerPosition = player.getPosition();
 		ram = new Random();
+		model = new ModelEnemy();
 		createEnemy();
 	}
 	
 	private void createEnemy() {
 		do {
 			N = ThreadLocalRandom.current().nextDouble(0, WIDTH_X);
-		} while ((N > WIDTH_X /3 && N < (WIDTH_X * 2) /3) || busyX(N) );	
+		} while ((N > WIDTH_X /3 && N < (WIDTH_X * 2) /3) || model.busyX(N) );	
 		listEnemyX.add(N);
 		xEnemy = N;
 		do {
 			N = ThreadLocalRandom.current().nextDouble(0, HEIGHT_Y);
-		} while ((N > HEIGHT_Y/4 && N < (HEIGHT_Y * 3) /4) || busyY(N) );	
+		} while ((N > HEIGHT_Y/4 && N < (HEIGHT_Y * 3) /4) || model.busyY(N) );	
 		listEnemyY.add(N);
 		yEnemy = N;
-		//setPosition(new Pair<Double, Double>(listEnemyX.get(j), listEnemyY.get(j)));
 		setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
 		//j++;
 		//done = true;
@@ -63,9 +66,11 @@ public class Enemy extends Entity {
 		listEnemyX.clear();
 		listEnemyY.clear();
 		done = true;
+		dir = null;
+		shootGun = 0.0;
 	}
 
-	private boolean busyX(double n2) {
+	/*private boolean busyX(double n2) {
 		for (Double x : listEnemyX) {
 			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure ))
 				return true;
@@ -79,95 +84,125 @@ public class Enemy extends Entity {
 				return true;
 		}
 		return false;
-	}
+	}*/
 
 	/* da perfezionare i proiettili*/
 	@Override
 	public void update() {
 		if (!done)
 			deleteList();
+		shootGun++;
 		Double kingX = playerPosition.getX();
 		Double kingY = playerPosition.getY();
-		//for(Double X : listEnemyX) {
-			//int indexX = listEnemyX.indexOf(X);
-			//Double numberY = listEnemyY.get(indexX);
 			if (xEnemy == kingX) {
 				if (kingY > yEnemy) {
-					//setList(false, indexX, numberY + dim); //UP
-					//setVelocityY(dim);
 					yEnemy += vel;
-					game.getBullets().add(new Bullet(xEnemy, yEnemy + vel,id.BULLET));
-					//saveShoot(X, numberY + (dim*2), DirEnemy.UP);
+					dir = DirEnemy.UP;
+					//game.getShoots().add(new Shoot(xEnemy, yEnemy + vel, dir, game));
+					//game.getBullets().add(new Bullet(xEnemy, yEnemy + vel,id.BULLET));
 				}
 				else {
-					//setList(false, indexX, numberY - dim); //DOWN
-					//setVelocityY(-dim);
 					yEnemy -= vel;
-					game.getBullets().add(new Bullet(xEnemy, yEnemy - vel,id.BULLET));
-					//saveShoot(X, numberY - (dim*2), DirEnemy.DOWN);
+					dir = DirEnemy.DOWN;
+					//game.getShoots().add(new Shoot(xEnemy, yEnemy - vel, dir, game));
+					//game.getBullets().add(new Bullet(xEnemy, yEnemy - vel,id.BULLET));
 				}
 			}
 			else if (yEnemy == kingY) {
 				if (kingX > xEnemy) {
-					//setList(true, indexX, X + dim); //RIGHT
-					//setVelocityX(dim);
 					xEnemy += vel;
-					game.getBullets().add(new Bullet(xEnemy + vel, yEnemy,id.BULLET));
-					//saveShoot(X + (dim*2), numberY, DirEnemy.RIGHT);
+					dir = DirEnemy.RIGHT;
+					//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy, dir, game));
+					//game.getBullets().add(new Bullet(xEnemy + vel, yEnemy,id.BULLET));
 				}
 				else {
-					//setList(true, indexX, X - dim); //LEFT
-					//setVelocityX(-dim);
 					xEnemy -= vel;
-					game.getBullets().add(new Bullet(xEnemy - vel, yEnemy,id.BULLET));
-					//saveShoot(X - (dim*2), numberY, DirEnemy.LEFT);
+					dir = DirEnemy.LEFT;
+					//game.getShoots().add(new Shoot(xEnemy - vel, yEnemy, dir, game));
+					//game.getBullets().add(new Bullet(xEnemy - vel, yEnemy,id.BULLET));
 				}
 			}
 			else {
 				if (kingY > yEnemy) {
-					//setList(false, indexX, numberY + dim);
 					yEnemy += vel;
 					if (kingX > xEnemy) {
-						//setList(true, indexX, X + dim); //U_R
-						//setVelocity(dim, dim);
 						xEnemy += vel;
-						game.getBullets().add(new Bullet(xEnemy + vel, yEnemy + vel,id.BULLET));
-						//saveShoot(X + (dim*2), numberY + (dim*2), DirEnemy.U_R);
+						dir = DirEnemy.U_R;
+						//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy + vel, dir, game));
+						//game.getBullets().add(new Bullet(xEnemy + vel, yEnemy + vel,id.BULLET));
 					}
 					else {
-						//setList(true, indexX, X - dim); //U_L
-						//setVelocity(dim, -dim);
 						xEnemy -= vel;
-						game.getBullets().add(new Bullet(xEnemy - vel, yEnemy + vel,id.BULLET));
-						//saveShoot(X - (dim*2), numberY + (dim*2), DirEnemy.U_L);
+						dir = DirEnemy.U_L;
+						//game.getShoots().add(new Shoot(xEnemy - vel, yEnemy + vel, dir, game));
+						//game.getBullets().add(new Bullet(xEnemy - vel, yEnemy + vel,id.BULLET));
 					}
 				}
 				else {
-					//setList(false, indexX, numberY - dim);
 					yEnemy -= vel;
 					if (kingX > xEnemy) {
-						//setList(true, indexX, X + dim); //D_R
-						//setVelocity(-dim, dim);
 						xEnemy += vel;
-						game.getBullets().add(new Bullet(xEnemy + vel, yEnemy - vel,id.BULLET));
-						//saveShoot(X + (dim*2), numberY - (dim*2), DirEnemy.D_R);
+						dir = DirEnemy.D_R;
+						//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy - vel, dir, game));
+						//game.getBullets().add(new Bullet(xEnemy + vel, yEnemy - vel,id.BULLET));
 					}
 					else {
-						//setList(true, indexX, X - dim); //D_L
-						//setVelocity(-dim, -dim);
 						xEnemy -= vel;
-						game.getBullets().add(new Bullet(xEnemy - vel, yEnemy - vel,id.BULLET));
-						//saveShoot(X - (dim*2), numberY - (dim*2), DirEnemy.D_L);
+						dir = DirEnemy.D_R;
+						//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy - vel, dir, game));
+						//game.getBullets().add(new Bullet(xEnemy - vel, yEnemy - vel,id.BULLET));
 					}
 				}
 			}
+			if (checkShootGun()) 
+				createShoot();
 		}
 
 	@Override
 	public void collide(Entity entity) {
-		// TODO Auto-generated method stub
+		switch(entity.getID()) {
+		/*case PLAYER : case BULLET: case SIM_OBSTACLE: case MOV_OBSTACLE: 
+		case VUL_MOV_OBSTACLE: case VUL_OBSTACLE: case MUL_VUL_MOV_OBSTACLE: 
+		case MUL_VUL_OBSTACLE: case MUL_MOV_OBSTACLE: case MUL_OBSTACLE: game.getEnemies().get().remove(this);
+		break;*/
+		case BASIC_ENEMY: case SHOOT: 
+			break;
+		default : game.getEnemies().get().remove(this);
+			break;
+		}
+	}
+	
+	private void createShoot() {
+		switch(dir) {
+		case UP: game.getShoots().add(new Shoot(xEnemy, yEnemy + vel, dir, game));
+			break;
+		case DOWN: game.getShoots().add(new Shoot(xEnemy, yEnemy - vel, dir, game));;
+			break;
+		case LEFT: game.getShoots().add(new Shoot(xEnemy - vel, yEnemy, dir, game));
+			break;
+		case RIGHT: game.getShoots().add(new Shoot(xEnemy + vel, yEnemy, dir, game));
+			break;
+		case U_R: game.getShoots().add(new Shoot(xEnemy + vel, yEnemy + vel, dir, game));
+			break;
+		case U_L: game.getShoots().add(new Shoot(xEnemy - vel, yEnemy + vel, dir, game));
+			break;
+		case D_R: game.getShoots().add(new Shoot(xEnemy + vel, yEnemy - vel, dir, game));
+			break;
+		case D_L: game.getShoots().add(new Shoot(xEnemy - vel, yEnemy - vel, dir, game));
+			break;
+		default: 
+			break;
+	}
 		
 	}
 
+	private boolean checkShootGun() {
+		if (shootGun % 25 == 0) {
+			shootGun = 0.0;
+			return true;
+		}
+		else
+			return false;
+	}
 
 }

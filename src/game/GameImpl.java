@@ -26,6 +26,7 @@ public final class GameImpl implements Game {
     private final List<SpecialEffect> effects;
     //AGGIUNTA DA SCAIANO
     private InterfaceLevel level;
+    private final List<Shoot> shoots;
     
     private int score;
     //private int level;
@@ -151,6 +152,13 @@ public final class GameImpl implements Game {
      */
     public Optional<List<Enemy>> getEnemies(){
     	return this.enemies;
+    }
+    
+    /**
+     * @return the list of enemies's shoots in the game
+     */
+    public List<Shoot> getShoots(){
+    	return this.shoots;
     }
     
     /*public List<Obstacle> getObstacles(){
