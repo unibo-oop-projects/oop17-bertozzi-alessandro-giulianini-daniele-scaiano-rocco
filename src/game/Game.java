@@ -2,6 +2,8 @@ package game;
 
 import java.util.List;
 
+import controller.KeyInput;
+
 /**
  *
  */
@@ -36,7 +38,19 @@ public interface Game {
      */
     int getScore();
     /**
+     * @return the player/s
+     */
+    List<Player> getPlayer();
+    /**
+     * @return the list of bullets
+     */
+    List<Bullet> getBullets();
+    /**
      * @return whether the player1 won the game
      */
     boolean player1Won();
+    /**
+     * @param input the class able to catch input from keyboard
+     */
+    void setInput(KeyInput input);
 }

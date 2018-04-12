@@ -6,9 +6,12 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
+import controller.KeyInput;
 
 /**
- *
+ * 
  */
 public final class GameImpl implements Game {
 
@@ -24,6 +27,7 @@ public final class GameImpl implements Game {
 //    private final List<Obstacle> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
+    private KeyInput input;
     private int score;
     private int level;
     /**
@@ -31,25 +35,35 @@ public final class GameImpl implements Game {
      */
     public GameImpl(final GameMode mode) {
         this.effects = new ArrayList<>();
+        this.bullets = new ArrayList<>();
         this.mode = mode;
         this.state = GameState.RUNNING;
         this.level = 0;
         this.score = 0;
-        
+        this.player1 = new Player(ID.PLAYER, this);
+        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+            this.player2 = Optional.of(new Player(ID.PLAYER2, this));
+        } else {
+            this.player2 = Optional.empty();
+        }
     }
 
     @Override
     public void update() {
-//        this.player1.update();
-//        if (this.mode.equals(GameMode.MULTIPLAYER)) {
-//            this.player2.get().update();
-//        }
+        if (this.input == null) {
+            System.exit(1);
+        }
+        this.input.update();
+        this.player1.update();
+        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+            this.player2.get().update();
+        }
 //        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
 //            this.enemies.get().forEach(e -> e.update(this.player1.getPosition()));
 //        }
 //        this.asteroids.forEach(a -> a.update());
-//        this.bullets.forEach(b -> b.update(this.bullets));
-        this.effects.forEach(e -> e.update());
+        this.bullets.forEach(b -> b.update());
+//        this.effects.forEach(e -> e.update());
     }
  
     /**
@@ -71,7 +85,14 @@ public final class GameImpl implements Game {
 
     @Override
     public List<GameObject> getEntities() {
-        return new LinkedList<>(this.effects);
+        final List<GameObject> temp = new LinkedList<>();
+        temp.add(this.player1);
+        if (this.player2.isPresent()) {
+            temp.add(this.player2.get());
+        }
+        temp.addAll(this.bullets);
+        temp.addAll(this.effects);
+        return temp;
     }
 
     @Override
@@ -86,29 +107,39 @@ public final class GameImpl implements Game {
 
     @Override
     public void checkCollisions() {
-        //CHECK FOR COLLISIONS 
-//        if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
-//            this.state = GameState.LOST;
-//        } else if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-//            this.nextLevel();
-//        }
-//        else if (this.mode.equals(GameMode.MULTIPLAYER) && (this.player1.isDead() || this.player2.isDead())) {
-//            this.state = GameState.ENDED;
-//        }
+        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+            this.bullets.stream().filter(b -> b.getOwner() != this.player1.getID()).filter(b -> b.getHitbox().intersects(this.player1.getHitbox())).forEach(b -> {
+                b.collide(this.player1);
+                player1.collide(b);
+            });
+            this.bullets.stream().filter(b -> b.getOwner() != this.player2.get().getID()).filter(b -> b.getHitbox().intersects(this.player2.get().getHitbox())).forEach(b -> {
+                b.collide(this.player2.get());
+                player2.get().collide(b);
+            });
+        }
+        if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
+            this.state = GameState.LOST;
+        } else if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+            this.nextLevel();
+        } else if (this.mode.equals(GameMode.MULTIPLAYER) && (this.player1.isDead() || this.player2.get().isDead())) {
+            this.state = GameState.ENDED;
+        }
         this.removeDeadEntities();
     }
 
     private void removeDeadEntities() {
 //        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-//            this.enemies.get().stream()
+//            List<Enemy> deadEnemies = this.enemies.get().stream()
 //            .filter(e -> e.isDead())
 //            .peek(e -> this.score + ENEMY_DEAD * this.level)
 //            .peek(e -> this.explosions.add(new SpecialEffect(ID.EXPLOSION, e.getPosition(), SpecialEffectType.Explosion.getLifetime())))
-//            .forEach(this.enemies.remove(e));
+//            .collect(Collectors.toList());
+//        deadEnemies.forEac(e -> this.enemies.remove(e));
 //        }
-//        this.asteroids.stream().filter(a -> a.isDead()).peek(a -> this.score + ASTEROID_DEAD).forEach(a -> this.asteroids.remove(a));
-//        this.bullets.stream().filter(b -> b.isDead()).forEach(b -> this.bullets.remove(b));
-//        this.effects.stream().filter(e -> e.isDead()).forEach(e -> this.effects.remove(e));
+//        List<Obstacle> deadObstacles = this.obstacle.stream().filter(a -> a.isDead()).peek(a -> this.score + ASTEROID_DEAD).collect(Collectors.toList());
+//        deadObstacles.forEach(o -> this.obstacles.remove(o));
+        this.bullets.removeIf(b -> b.isDead());
+//        this.effects.removeIf(e -> e.isDead());
     }
 
     @Override
@@ -120,9 +151,7 @@ public final class GameImpl implements Game {
     public int getScore() {
         return this.score;
     }
-//    /**
-//     * @return the player/s currently in game
-//     */
+    @Override
     public List<Player> getPlayer() {
         final List<Player> players = new ArrayList<>();
         players.add(this.player1);
@@ -131,15 +160,17 @@ public final class GameImpl implements Game {
         }
         return players;
     }
-    /**
-     * @return the list of bullets in the game
-     */
+    @Override
     public List<Bullet> getBullets() {
         return this.bullets;
     }
     @Override
     public boolean player1Won() {
-//        return !this.player1.isDead();
-        return true;
+        return !this.player1.isDead();
+    }
+
+    @Override
+    public void setInput(KeyInput input) {
+        this.input = input;
     }
 }
