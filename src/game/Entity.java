@@ -1,6 +1,6 @@
 package game;
 
-import java.awt.geom.RectangularShape;
+import java.awt.geom.Rectangle2D;
 
 import utilities.Pair;
 
@@ -9,7 +9,7 @@ import utilities.Pair;
  */
 public abstract class Entity implements GameObject {
     private final Pair<Double, Double> position;
-    private RectangularShape hitbox; 
+    private Rectangle2D hitbox; 
     private final ID id;
     private Pair<Double, Double> velocity;
     private boolean dead;
@@ -37,12 +37,12 @@ public abstract class Entity implements GameObject {
     public abstract void collide(Entity entity);
  
     @Override
-    public final RectangularShape getHitbox() {
+    public final Rectangle2D getHitbox() {
         return this.hitbox;
     }
 
     @Override
-    public Pair<Double, Double> getPosition() {
+    public final Pair<Double, Double> getPosition() {
         return this.position;
     }
 
@@ -52,27 +52,26 @@ public abstract class Entity implements GameObject {
     public final Pair<Double, Double> getVelocity() {
         return this.velocity;
     }
-    
-    /**
-     * sets the velocity on x to velX.
-     * @param velX
-     */
-    public void setVelocityX(Double velX){
-    	this.velocity.setX(velX);
-    }
-    /**
-     * set the velocity on y to velY.
-     * @param velY
-     */
-    public void setVelocityY(Double velY) {
-    	this.velocity.setY(velY);
-    }
-    
+
     @Override
     public final ID getID() {
         return this.id;
     }
 
+    /**
+     * @param velocityX the new x velocity
+     */
+    public void setVelocityX(final double velocityX) {
+        this.velocity.setX(velocityX);
+    }
+
+    /**
+     * @param velocityY the new y velocity
+     */
+    public void setVelocityY(final double velocityY) {
+        this.velocity.setY(velocityY);
+    }
+ 
     /**
      * 
      * @param velocityX velocity X
@@ -85,7 +84,7 @@ public abstract class Entity implements GameObject {
     /**
      * @param hitbox the new hitbox
      */
-    public void setHitbox(final RectangularShape hitbox) {
+    public void setHitbox(final Rectangle2D hitbox) {
         this.hitbox = hitbox;
     }
 
