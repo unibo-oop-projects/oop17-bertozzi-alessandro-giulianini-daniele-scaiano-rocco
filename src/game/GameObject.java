@@ -1,7 +1,7 @@
 package game;
 
 import java.awt.Dimension;
-import java.awt.geom.RectangularShape;
+import java.awt.geom.Rectangle2D;
 
 import utilities.Pair;
 
@@ -20,11 +20,11 @@ public interface GameObject {
     /**
      * @return the hitbox of the entity
      */
-    RectangularShape getHitbox();
+    Rectangle2D getHitbox();
     /**
      * @param hitbox the new hitbox of the entity
      */
-    void setHitbox(RectangularShape hitbox);
+    void setHitbox(Rectangle2D hitbox);
     /**
      * @return the current position of this entity
      */

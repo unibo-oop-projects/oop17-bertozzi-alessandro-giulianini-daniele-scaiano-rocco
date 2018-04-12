@@ -1,6 +1,6 @@
 package game;
 
-import java.awt.geom.RectangularShape;
+import java.awt.geom.Rectangle2D;
 
 import utilities.Pair;
 
@@ -10,7 +10,7 @@ import utilities.Pair;
 public abstract class PassiveEntity implements GameObject {
 
     private final ID id;
-    private RectangularShape hitbox;
+    private Rectangle2D hitbox;
     private final Pair<Double, Double> position;
     private boolean dead;
     /**
@@ -27,7 +27,7 @@ public abstract class PassiveEntity implements GameObject {
     public abstract void update();
  
     @Override
-    public final void setHitbox(final RectangularShape hitbox) {
+    public final void setHitbox(final Rectangle2D hitbox) {
         this.hitbox = hitbox;
     }
 
@@ -46,7 +46,7 @@ public abstract class PassiveEntity implements GameObject {
         return this.id;
     }
     @Override
-    public final RectangularShape getHitbox() {
+    public final Rectangle2D getHitbox() {
         return this.hitbox;
     }
 
