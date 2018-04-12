@@ -1,7 +1,9 @@
 package game;
 
 import java.awt.Rectangle;
+import java.awt.geom.Rectangle2D;
 
+import org.omg.PortableServer.ServantRetentionPolicyOperations;
 
 import utilities.Clamp;
 import utilities.Pair;
@@ -10,72 +12,50 @@ import view.ViewImpl;
 
 public class Player extends Entity{
 	
-	
-	private float x,y;
-	private float sizeX,sizeY;
-	private float velX,velY;
-	private int hps=100;
+	private static final int HEIGHT = 100;
+	private static final int WIDTH = 100;
 	private boolean isDead=false;
 	ID id;
+	private int health = 100;
 	
 	GameImpl game;	
 	
 	public Player(ID id,GameImpl game) {
-		super(new Pair <Double, Double> (ViewImpl.SCREEN_WIDTH/2.0,ViewImpl.SCREEN_HEIGHT/4.0),10,10,id);	
-		this.game=game;
+	    super(new Pair <Double, Double> (ViewImpl.SCREEN_WIDTH/2.0,ViewImpl.SCREEN_HEIGHT/4.0 * 3.0),0,0,id);
+	    if (id == ID.PLAYER2) {
+	        this.getPosition().setX(ViewImpl.SCREEN_WIDTH/2.0);
+	        this.getPosition().setY(ViewImpl.SCREEN_HEIGHT/4.0);
+	    }
+	    this.game=game;
+	    setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), 70, 70));
 	}
 	
 	
 	/**
-	 * updates the position of the player and checks if it's regular + checks if the player is still alive.
+	 * updates the position of the player and checks if it's regular.
 	 */
 	public void update() {
-		x+=velX;
-		y+=velY;
-		x=(float) Clamp.clamp(x, (float)0, (float)ViewImpl.WIDTH-sizeX);
-		if(this.getID()==ID.PLAYER) {
-			y=(float) Clamp.clamp(y,(float)ViewImpl.HEIGHT/2,(float)ViewImpl.HEIGHT );
-		}
-		if(this.getID()==ID.PLAYER2) {
-			y=(float) Clamp.clamp(y, (float)0, (float)ViewImpl.HEIGHT/2);
-		}
-		super.setHitbox(getHitbox());
-		if(this.hps<=0) {
-			this.setDead();
-		}
-		
+	    this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+	    this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+	    this.getPosition().setX(Clamp.clamp(this.getPosition().getX(), WIDTH / 2, (double) ViewImpl.SCREEN_WIDTH - WIDTH / 2));
+	    if (this.getID() == ID.PLAYER) {
+	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), (double) ViewImpl.SCREEN_HEIGHT / 2 + HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
+	    } else {
+	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT / 2 - HEIGHT / 2));
+	    }
+	    this.setHitbox(new Rectangle2D.Double(this.getPosition().getX() - WIDTH / 2, this.getPosition().getY() - HEIGHT / 2, WIDTH, HEIGHT));
 	}
 	
-	
-	/*
-	public Hitbox getHitbox() {
-		//return this.hitbox;
-	}*/
-
-	
-	
-	
-	public Pair<Double,Double> getPosition() {
-		return super.getPosition();
+	public int getHealth() {
+	    return this.health;
 	}
-
 	
-	/**
-	 * takes damage if the player collides with an entity.
-	 */
 	public void collide(Entity entity) {
-			this.hps-=game.getLevel()*5;
-	}
-	
-	/**
-	 * takes less damage if player collides with a bullet.
-	 * @param bullet
-	 */
-	public void collide (Bullet bullet) {
-		if(bullet.getOwner()!=this.getID()) {
-			this.hps-=game.getLevel()*2;
-		}
-	
-		
+	    if(entity.getID().equals(ID.BULLET)) {
+	        this.health -= 10;
+	    }
+	    if (this.health <= 0) {
+	        setDead();
+	    }
 	}
 }

@@ -66,7 +66,7 @@ public abstract class Entity implements GameObject {
      * @return the current position of this entity.
      */
     @Override
-    public final Pair<Double, Double> getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
 
