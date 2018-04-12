@@ -6,7 +6,9 @@ import java.util.Map;
 
 import javax.swing.ImageIcon;
 
+import game.Bullet;
 import game.GameObject;
+import game.ID;
 import view.EndScreen;
 
 /**
@@ -22,7 +24,16 @@ public final class ImageLoader {
      * @return the Image for the entity
      */
     public static Image loadImage(final GameObject entity) {
-        return null;
+        final String path;
+        switch (entity.getID()) {
+        case PLAYER2 : path = "res\\2ndShip.png";
+        break;
+        case BULLET :  path = ((Bullet) entity).getOwner() == ID.PLAYER ? "res\\blueBeam.png" : "res\\redBeam.png";
+        break;
+        default :      path = "res\\fighter-01.png";
+        }
+        addIfNotPresent(path);
+        return IMAGES.get(path);
     }
     /**
      * Loads the Background's Image.
@@ -33,16 +44,16 @@ public final class ImageLoader {
     public static Image loadBackground(final String windowCurrentlyDisplayed) {
         final String path;
         switch (windowCurrentlyDisplayed) {
-            case EndScreen.TITLE : path = "res\\lose.gif";
-                                    break;
-            default :              path = "res\\background.jpg";
+        case EndScreen.TITLE : path = "res\\lose.gif";
+        break;
+        default :              path = "res\\background.jpg";
         }
         addIfNotPresent(path);
         return IMAGES.get(path);
     }
 
     private static void addIfNotPresent(final String path) {
-        if (!IMAGES.keySet().stream().anyMatch(s -> s.equals(path))) {
+        if (!IMAGES.containsKey(path)) {
             final Image image = new ImageIcon(path).getImage();
             IMAGES.put(path, image);
         }

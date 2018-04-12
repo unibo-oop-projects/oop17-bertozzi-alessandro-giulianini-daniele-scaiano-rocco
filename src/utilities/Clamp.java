@@ -13,6 +13,6 @@ public final class Clamp {
      * @return The clamped value
      */
     public static double clamp(final double var, final double min, final double max) {
-        return var <= min ? min : (var >= max ? max : var);
+        return var < min ? min : (var > max ? max : var);
     }
 }
