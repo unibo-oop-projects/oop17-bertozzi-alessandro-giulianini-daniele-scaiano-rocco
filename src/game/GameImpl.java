@@ -41,6 +41,7 @@ public final class GameImpl implements Game {
         this.mode = mode;
         this.state = GameState.RUNNING;
         this.bullets = new ArrayList<>();
+        this.asteroids = new ArrayList<>();
         //this.level = 0;
         this.score = 0;
         this.player1 = new Player(ID.PLAYER, this);

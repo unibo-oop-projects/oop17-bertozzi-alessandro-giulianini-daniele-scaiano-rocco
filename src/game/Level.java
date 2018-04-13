@@ -15,6 +15,7 @@ public class Level implements InterfaceLevel{
 	//private ID id;
 	private ObstacleFactory asteroits;
 	
+	//PREDI IL PLAYER DA SOLO BASTARDO
 	public Level (GameImpl game, Player player) {
 		this.game = game;
 		this.player = player;
