@@ -30,6 +30,8 @@ public final class ImageLoader {
         break;
         case BULLET :  path = ((Bullet) entity).getOwner() == ID.PLAYER ? "res\\blueBeam.png" : "res\\redBeam.png";
         break;
+        case BASIC_ENEMY : path = "res\\enemy.png";
+        break;
         default :      path = "res\\fighter-01.png";
         }
         addIfNotPresent(path);

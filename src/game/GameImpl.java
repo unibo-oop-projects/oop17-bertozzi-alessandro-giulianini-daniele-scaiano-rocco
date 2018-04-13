@@ -101,7 +101,9 @@ public final class GameImpl implements Game {
             temp.add(this.player2.get());
         }
         temp.addAll(this.bullets);
-        temp.addAll(this.effects);
+        if (this.enemies.isPresent()) {
+            temp.addAll(this.enemies.get());
+        }
         return temp;
     }
 
