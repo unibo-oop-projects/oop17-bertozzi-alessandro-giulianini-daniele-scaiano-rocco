@@ -24,12 +24,12 @@ public final class GameImpl implements Game {
     private final Player player1;
     private final Optional<Player> player2;
     private final Optional<List<Enemy>> enemies;
-    private final List<Obstacle> asteroids;
+    private final Optional<List<Obstacle>> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private KeyInput input;
     //AGGIUNTA DA SCAIANO
-    private InterfaceLevel level;
+    private final InterfaceLevel level;
     private final Optional<List<Shoot>> shoots;
     private int score;
     //private int level;
@@ -41,17 +41,20 @@ public final class GameImpl implements Game {
         this.mode = mode;
         this.state = GameState.RUNNING;
         this.bullets = new ArrayList<>();
-        //this.level = 0;
         this.score = 0;
         this.player1 = new Player(ID.PLAYER, this);
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
             this.enemies = Optional.empty();
             this.shoots = Optional.empty();
+            this.level = null;
+            this.asteroids = Optional.empty();
         } else {
+            this.asteroids = Optional.ofNullable(new ArrayList<>());
             this.player2 = Optional.empty();
-            this.enemies = Optional.of(new ArrayList<>());
             this.shoots = Optional.of(new ArrayList<>());
+            this.enemies = Optional.of(new ArrayList<>());
+            this.level = new Level(this, this.player1);
         }
     }
 
@@ -65,9 +68,9 @@ public final class GameImpl implements Game {
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2.get().update();
         }
-//        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-//            this.enemies.get().forEach(e -> e.update(this.player1.getPosition()));
-//        }
+        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+            this.enemies.get().forEach(e -> e.update(this.player1.getPosition()));
+        }
 //        this.asteroids.forEach(a -> a.update());
         this.bullets.forEach(b -> b.update());
 //        this.effects.forEach(e -> e.update());
@@ -201,7 +204,7 @@ public final class GameImpl implements Game {
     }
     
     public List<Obstacle> getObstacles(){
-    	return this.asteroids;
+    	return this.asteroids.get();
     }
      
 }
