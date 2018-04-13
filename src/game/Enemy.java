@@ -18,6 +18,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private static double N = 0.0; // inizializzazione della variabile in cui inserire il numero random
 	private double xEnemy;
 	private double yEnemy;
+	private final static int VSHOOT = 75;
 	private final static ID id = ID.BASIC_ENEMY;
 	private DirEnemy dir = null;
 	private Pair<Double, Double> playerPosition;
@@ -97,7 +98,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	}
 
 	private boolean checkShootGun() {
-		if (shootGun % 25 == 0) {
+		if (shootGun % VSHOOT == 0) {
 			shootGun = 0;
 			return true;
 		}
