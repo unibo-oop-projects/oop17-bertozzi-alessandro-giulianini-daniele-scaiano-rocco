@@ -21,8 +21,7 @@ import game.Player;
 public final class SinglePlayerDisplay extends HeadUpDisplay {
  
     private static final int HEALTH_BAR_MAX_VALUE = 100;
-    private static final int HEALTH_BAR_MIN_VALUE = 0;
-//    private static final Dimension pBar 
+    private static final int HEALTH_BAR_MIN_VALUE = 0; 
     private final JProgressBar pBar;
     private final JTextField score;
     private final JTextField level;
