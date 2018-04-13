@@ -73,7 +73,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	@Override
 	public void collide(Entity entity) {
 		if (entity.getID() != ID.BASIC_ENEMY && entity.getID() != ID.SHOOT) {
-			game.getShoots().remove(this);
+			this.setDead();
 		}
 	}
 

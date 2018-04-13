@@ -172,7 +172,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		break;*/
 		case BASIC_ENEMY: case SHOOT: 
 			break;
-		default : game.getEnemies().get().remove(this);
+		default : this.setDead();
 			break;
 		}
 	}
