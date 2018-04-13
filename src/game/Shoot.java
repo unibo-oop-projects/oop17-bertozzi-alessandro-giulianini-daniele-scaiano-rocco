@@ -67,7 +67,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 		setPosition(new Pair<Double, Double>(posX, posY));
 		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 		if(this.posY >= window.getHeight()||this.posY < 0||this.posX >= window.getWidth()||this.posX < 0) {
-			game.getShoots().remove(this);
+			this.setDead();
 		}
 	}
 
