@@ -14,9 +14,9 @@ public class KeyInput extends KeyAdapter{
 	private boolean [] keyDownPlayer1 = new boolean[5];
 	private boolean [] keyDownPlayer2 = new boolean[5];
 	private boolean p1ShotReady = true;
-        private boolean p2ShotReady = true;
-        private int p1ShotCD = 0;
-        private int p2ShotCD = 0;
+    private boolean p2ShotReady = true;
+    private int p1ShotCD = 0;
+    private int p2ShotCD = 0;
 	private boolean isPaused = false;
 	Game game;
 	Controller controller;
@@ -229,7 +229,7 @@ public class KeyInput extends KeyAdapter{
             if(p1ShotReady) {
                 game.getBullets().add(new Bullet(player1.getPosition().getX(),player1.getPosition().getY() - (player1.getHitbox().getHeight() / 2),player1.getID()));
                 p1ShotReady=false;
-                p1ShotCD = 1;
+                p1ShotCD = 20;
             }
         }
         if (game.getPlayer().size() >= 2) {
@@ -268,6 +268,5 @@ public class KeyInput extends KeyAdapter{
                 p2ShotReady=true;
             }
         }
-//        Player player2 = game.getPlayer().size() > 1 ? game.getPlayer().get(1) : null;
     }
 }
