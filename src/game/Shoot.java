@@ -13,7 +13,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	private Double posY;
 	private Double velX;
 	private Double velY;
-	private static final Double stdVel = 10.0;
+	private static final Double stdVel = 1.0;
 	private Window window;
 	private GameImpl game;
 	private final static int HIT = 10;
@@ -63,7 +63,8 @@ public class Shoot extends Entity implements InterfaceShoot{
 	@Override
 	public void update() {
 		posX += velX;
-		posY += velY;	
+		posY += velY;
+		setPosition(new Pair<Double, Double>(posX, posY));
 		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 		if(this.posY >= window.getHeight()||this.posY < 0||this.posX >= window.getWidth()||this.posX < 0) {
 			game.getShoots().remove(this);
