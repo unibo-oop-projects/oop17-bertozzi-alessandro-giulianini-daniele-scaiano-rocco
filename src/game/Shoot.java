@@ -15,10 +15,10 @@ public class Shoot extends Entity implements InterfaceShoot{
 	private Double velX;
 	private Double velY;
 	private static final Double stdVel = 2.0;
-	private GameImpl game;
+	private final GameImpl game;
 	private final static int HIT = 10;
 
-	public Shoot(Double enemyX, Double enemyY, DirEnemy dir, GameImpl game) {
+	public Shoot(final Double enemyX, final Double enemyY, final DirEnemy dir, final GameImpl game) {
 		super(new Pair<Double,Double>(enemyX, enemyY) , 0, 0, id);
 		this.dir = dir;
 		this.posX = enemyX;
@@ -73,10 +73,8 @@ public class Shoot extends Entity implements InterfaceShoot{
 	}
 
 	@Override
-	public void collide(Entity entity) {
-		if (entity.getID() != ID.BASIC_ENEMY && entity.getID() != ID.SHOOT) {
-			this.setDead();
-		}
+	public void collide(final Entity entity) {
+		this.setDead();
 	}
 
 }

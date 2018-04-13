@@ -4,21 +4,19 @@ import java.util.*;
 
 public class Level implements InterfaceLevel{
 	
-	private GameImpl game;
+	private final GameImpl game;
 	private int level = 1;
-	private Player player;
 	private int nEnemy = 3;
 	private int nObstacle = 4;
 	//private int randomNumber;
 	//private Random random;
 	//private Map<Integer,Boolean> randomMap;
 	//private ID id;
-	private ObstacleFactory asteroits;
+	private final ObstacleFactory asteroits;
 	
 	//PREDI IL PLAYER DA SOLO BASTARDO
-	public Level (GameImpl game, Player player) {
+	public Level (final GameImpl game) {
 		this.game = game;
-		this.player = player;
 		//random = new Random();
 		//randomMap = new HashMap<>();
 		asteroits = new ObstacleFactoryImpl();
@@ -34,15 +32,16 @@ public class Level implements InterfaceLevel{
 		nObstacle += 2;
 		createEnemies(nEnemy);
 		createObstacles(nObstacle);
+		game.getPlayer().get(0).resetPosition();
 	}
 	
-	private void createEnemies(int nEnemies) {
+	private void createEnemies(final int nEnemies) {
 		for (int i = 0; i < nEnemies; i++) {
-			game.getEnemies().get().add(new Enemy(player, game));
+			game.getEnemies().get().add(new Enemy(game));
 		}
 	}
 	
-	private void createObstacles(int nObstacles) {
+	private void createObstacles(final int nObstacles) {
 		for (int i = 0; i < nObstacles; i++) {
 			game.getObstacles().add(asteroits.createAcceleratingBouncingObstacle());
 //			game.getObstacles().add(asteroits.createBouncingObstacle());

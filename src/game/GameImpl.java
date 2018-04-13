@@ -54,7 +54,7 @@ public final class GameImpl implements Game {
             this.player2 = Optional.empty();
             this.shoots = Optional.of(new ArrayList<>());
             this.enemies = Optional.of(new ArrayList<>());
-            this.level = new Level(this, this.player1);
+            this.level = new Level(this);
         }
     }
 
