@@ -1,6 +1,7 @@
 package game;
 
 import java.awt.Toolkit;
+import java.awt.geom.Rectangle2D;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -28,6 +29,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private final static Double vel = 10.0;
 	private GameImpl game;
 	private InterfaceModelEnemy model;
+	private final static int HIT = 50;
 	private boolean done = true;
 	//private final static Double sizePitcure = 12.0;
 	private Double shootGun = 0.0;
@@ -44,6 +46,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		ram = new Random();
 		model = new ModelEnemy();
 		createEnemy();
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
 	}
 	
 	private void createEnemy() {
@@ -155,6 +158,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 					}
 				}
 			}
+			setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
 			if (checkShootGun()) 
 				createShoot();
 		}
