@@ -71,15 +71,12 @@ public abstract class ObstacleDecorator extends Obstacle {
      * Obstacle able to bounce against the player and the edges of the game area.
      */
     public static final class BouncingObstacle extends ObstacleDecorator {
-        private static final int TIME_LIFE = 500;
-        private int timer;
         /**
          * creates a {@link BouncingObstacle} instance.
          * @param obstacle an obstacle
          */
         public BouncingObstacle(final Obstacle obstacle) {
             super(obstacle, ID.BNC_OBSTACLE);
-            this.timer = TIME_LIFE;
         }
         @Override
         public void collide(final Entity entity) {
@@ -99,12 +96,6 @@ public abstract class ObstacleDecorator extends Obstacle {
                   || this.getPosition().getY() - this.getHitbox().getHeight() / 2 <= 0) {
               this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
             }
-          timer--;
-          if (timer <= 0) {
-              this.setDead();
-          }
-          this.getDecorated().updateEntity();
-          
         }
     }
 
@@ -140,7 +131,7 @@ public abstract class ObstacleDecorator extends Obstacle {
      * Class that model obstacles with a limited range of time before being removed from the game area (dying).
      */
     public static final class TimeLimitedObstacle extends ObstacleDecorator {
-        private static final int TIME_LIFE = 20;
+        private static final int TIME_LIFE = 500;
         private int timer;
         /**
          * creates a {@link TimeLimitedObstacle} instance.
