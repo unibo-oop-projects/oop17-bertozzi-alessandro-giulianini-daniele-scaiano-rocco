@@ -69,9 +69,9 @@ public final class GameImpl implements Game {
             this.player2.get().update();
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-            this.enemies.get().forEach(e -> e.update(this.player1.getPosition()));
+            this.enemies.get().forEach(e -> e.update());
         }
-//        this.asteroids.forEach(a -> a.update());
+        this.asteroids.get().forEach(a -> a.update());
         this.bullets.forEach(b -> b.update());
 //        this.effects.forEach(e -> e.update());
     }
