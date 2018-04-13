@@ -27,6 +27,7 @@ public class Level implements InterfaceLevel{
 		createObstacles(nObstacle);
 	}
 	
+	@Override
 	public void nextLevel() {
 		level++;
 		nEnemy += 2;
@@ -65,7 +66,6 @@ public class Level implements InterfaceLevel{
 		nEnemy = 3;
 		nObstacle = 4;
 	}
-	
 	/*private ID randomObstacles(int level) {
 		do {
 			randomNumber = random.nextInt(8 + 1);
