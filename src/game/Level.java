@@ -9,19 +9,21 @@ public class Level implements InterfaceLevel{
 	private Player player;
 	private int nEnemy = 3;
 	private int nObstacle = 4;
-	private int randomNumber;
-	private Random random;
-	private Map<Integer,Boolean> randomMap;
-	private ID id;
+	//private int randomNumber;
+	//private Random random;
+	//private Map<Integer,Boolean> randomMap;
+	//private ID id;
+	private ObstacleFactory asteroits;
 	
 	public Level (GameImpl game, Player player) {
 		this.game = game;
 		this.player = player;
-		random = new Random();
-		randomMap = new HashMap<>();
-		completeMap();
+		//random = new Random();
+		//randomMap = new HashMap<>();
+		asteroits = new ObstacleFactoryImpl();
+		//completeMap();
 		createEnemies(nEnemy);
-		//createObstacles(nObstacles);
+		createObstacles(nObstacle);
 	}
 	
 	public void nextLevel() {
@@ -29,7 +31,7 @@ public class Level implements InterfaceLevel{
 		nEnemy += 2;
 		nObstacle += 2;
 		createEnemies(nEnemy);
-		//createObstacles(nObstacles);
+		createObstacles(nObstacle);
 	}
 	
 	private void createEnemies(int nEnemies) {
@@ -38,11 +40,11 @@ public class Level implements InterfaceLevel{
 		}
 	}
 	
-	/*private void createObstacles(int nObstacles) {
+	private void createObstacles(int nObstacles) {
 		for (int i = 0; i < nObstacles; i++) {
-			game.getObstacles().add(new Obstacles());
+			game.getObstacles().add(asteroits.createAcceleratingBouncingObstacle());
 		}
-	}*/
+	}
 
 	@Override
 	public int getLevel() {
@@ -56,7 +58,7 @@ public class Level implements InterfaceLevel{
 		nObstacle = 4;
 	}
 	
-	private ID randomObstacles(int level) {
+	/*private ID randomObstacles(int level) {
 		do {
 			randomNumber = random.nextInt(8 + 1);
 		} while(randomMap.get(randomNumber));
@@ -83,9 +85,9 @@ public class Level implements InterfaceLevel{
 		}
 		return id;
 		
-	}
+	}*/
 	
-	private void completeMap() {
+	/*private void completeMap() {
 		for (int i = 5; i <= 12; i++) {
 			randomMap.put(i, false);
 		}
@@ -94,4 +96,8 @@ public class Level implements InterfaceLevel{
 	private void doneMap(int i) {
 		randomMap.replace(i, true);
 	}
+	
+	private void resetMap() {
+		randomMap.clear();
+	}*/
 }

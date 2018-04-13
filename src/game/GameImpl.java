@@ -24,7 +24,7 @@ public final class GameImpl implements Game {
     private final Player player1;
     private final Optional<Player> player2;
     private final Optional<List<Enemy>> enemies;
-    //private final List<Obstacle> asteroids;
+    private final List<Obstacle> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private KeyInput input;
@@ -192,8 +192,8 @@ public final class GameImpl implements Game {
     	return this.shoots;
     }
     
-    /*public List<Obstacle> getObstacles(){
+    public List<Obstacle> getObstacles(){
     	return this.asteroids;
-    }*/
+    }
      
 }
