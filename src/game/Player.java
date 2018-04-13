@@ -54,9 +54,13 @@ public class Player extends Entity{
 	}
 	
 	public void collide(Entity entity) {
-	    this.health-=5*game.getLevel();
-	    if(this.health<=0) {
-	    	this.setDead();
-	    }
+		if(game.getMode()==GameMode.SINGLEPLAYER) {
+			this.health-=5*game.getLevel();
+		} else {
+			this.health-=20;
+		}
+		if(this.health<=0) {
+			this.setDead();
+		}
 	}
 }
