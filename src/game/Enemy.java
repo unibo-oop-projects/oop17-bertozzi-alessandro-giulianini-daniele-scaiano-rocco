@@ -158,6 +158,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 					}
 				}
 			}
+			setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
 			setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
 			if (checkShootGun()) 
 				createShoot();
