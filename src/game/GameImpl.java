@@ -186,7 +186,10 @@ public final class GameImpl implements Game {
 
     @Override
     public int getLevel() {
-        return level.getLevel();
+        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+            return level.getLevel();
+        }
+        return 0;
     }
 
     @Override
