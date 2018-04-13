@@ -30,7 +30,7 @@ public final class GameImpl implements Game {
     private KeyInput input;
     //AGGIUNTA DA SCAIANO
     private InterfaceLevel level;
-    private final List<Shoot> shoots;  
+    private final Optional<List<Shoot>> shoots;
     private int score;
     //private int level;
     /**
@@ -38,16 +38,20 @@ public final class GameImpl implements Game {
      */
     public GameImpl(final GameMode mode) {
         this.effects = new ArrayList<>();
-        this.bullets = new ArrayList<>();
         this.mode = mode;
         this.state = GameState.RUNNING;
+        this.bullets = new ArrayList<>();
         //this.level = 0;
         this.score = 0;
         this.player1 = new Player(ID.PLAYER, this);
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
+            this.enemies = Optional.empty();
+            this.shoots = Optional.empty();
         } else {
             this.player2 = Optional.empty();
+            this.enemies = Optional.of(new ArrayList<>());
+            this.shoots = Optional.of(new ArrayList<>());
         }
     }
 
@@ -189,7 +193,11 @@ public final class GameImpl implements Game {
      * @return the list of enemies's shoots in the game
      */
     public List<Shoot> getShoots(){
-    	return this.shoots;
+        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+            return this.shoots.get();
+        } else {
+            return null;
+        }
     }
     
     /*public List<Obstacle> getObstacles(){

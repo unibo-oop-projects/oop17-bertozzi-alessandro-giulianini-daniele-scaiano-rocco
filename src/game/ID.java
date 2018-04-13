@@ -21,7 +21,7 @@ public enum ID {
      */
     BASIC_ENEMY,
     /**
-     * An enemy's shoot
+     * An enemy's shoot.
      */
     SHOOT,
 

@@ -9,7 +9,7 @@ import utilities.Pair;
  */
 public abstract class Entity implements GameObject {
 
-    private final Pair<Double, Double> position;
+    private Pair<Double, Double> position;
     private Rectangle2D hitbox; 
     private final ID id;
     private Pair<Double, Double> velocity;
@@ -58,7 +58,7 @@ public abstract class Entity implements GameObject {
      * return current hitbox.
      */
     @Override
-    public final Rectangle2D getHitbox() {
+    public Rectangle2D getHitbox() {
         return this.hitbox;
     }
 
