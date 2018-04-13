@@ -6,15 +6,14 @@ public class Level implements InterfaceLevel{
 	
 	private final GameImpl game;
 	private int level = 1;
-	private int nEnemy = 3;
-	private int nObstacle = 4;
+	private int nEnemy = 2;
+	private int nObstacle = 1;
 	//private int randomNumber;
 	//private Random random;
 	//private Map<Integer,Boolean> randomMap;
 	//private ID id;
 	private final ObstacleFactory asteroits;
 	
-	//PREDI IL PLAYER DA SOLO BASTARDO
 	public Level (final GameImpl game) {
 		this.game = game;
 		//random = new Random();
@@ -28,8 +27,8 @@ public class Level implements InterfaceLevel{
 	@Override
 	public void nextLevel() {
 		level++;
-		nEnemy += 2;
-		nObstacle += 2;
+		nEnemy ++;
+		nObstacle ++;
 		createEnemies(nEnemy);
 		createObstacles(nObstacle);
 		game.getPlayer().get(0).resetPosition();
