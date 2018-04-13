@@ -5,7 +5,7 @@ import java.util.*;
 public class Level implements InterfaceLevel{
 	
 	private GameImpl game;
-	private int level = 0;
+	private int level = 1;
 	private Player player;
 	private int nEnemy = 3;
 	private int nObstacle = 4;
