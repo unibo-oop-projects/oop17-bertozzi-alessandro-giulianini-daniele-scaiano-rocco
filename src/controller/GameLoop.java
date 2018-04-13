@@ -20,8 +20,6 @@ public final class GameLoop implements Runnable {
     private GameLoopState state;
     private Game game;
     private View view;
-    private int score;
-    private int level;
 
     /**
      * @param game the model of the game
@@ -30,8 +28,6 @@ public final class GameLoop implements Runnable {
     public GameLoop(final Game game, final View view) {
         this.game = game;
         this.view = view;
-        this.score = 0;
-        this.level = 1;
         this.state = GameLoopState.READY;
     }
  
@@ -79,7 +75,7 @@ public final class GameLoop implements Runnable {
             }
             SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
-                    GameLoop.this.view.draw(GameLoop.this.game.getEntities(), GameLoop.this.score, GameLoop.this.level);
+                    GameLoop.this.view.draw(GameLoop.this.game.getEntities(), GameLoop.this.game.getScore(), GameLoop.this.game.getLevel());
                 }
             });
             if (!this.game.getState().equals(GameState.RUNNING)) {
