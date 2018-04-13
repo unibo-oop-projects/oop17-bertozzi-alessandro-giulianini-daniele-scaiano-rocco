@@ -67,8 +67,14 @@ public abstract class Obstacle extends Entity {
                 this.setDead();
             }
         }
+        /**
+         * {@inheritDoc}.
+         */
         @Override
         public void updateEntity() {
+            if (((ObstacleHitBox) (this.getHitbox())).isOutOfGameArea()) {
+                this.setDead();
+            }
         }
     }
 }
