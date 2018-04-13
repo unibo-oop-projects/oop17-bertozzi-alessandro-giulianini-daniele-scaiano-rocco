@@ -10,23 +10,34 @@ import view.ViewImpl;
 
 public class Bullet extends Entity{
 	
-	ID owner;
-	static ID id;
-	float sizeX,sizeY;
-	float x,y;
-	GameImpl game;
+	private ID owner;
+	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 40;
+	private static final int HEIGHT = ViewImpl.SCREEN_HEIGHT /22;
 	
-	public Bullet(Double x,Double y,ID owner) {
-		super(new Pair<Double, Double>(x,y),0,-5,id=ID.BULLET);
+	/**
+	 * basic constructor for the class bullet.
+	 * @param x
+	 * @param y
+	 * @param owner
+	 */
+	public Bullet(final Double x, final Double y, final ID owner) {
+		super(new Pair<Double, Double>(x,y),0,-5,ID.BULLET);
 		if(owner==ID.PLAYER2) {
 			setVelocityY(getVelocity().getY() * -1);
 		}
 		this.owner=owner;
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 20, this.getPosition().getY() - 20, 40, 40));
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 20, this.getPosition().getY() - 20, WIDTH, HEIGHT));
 	}
-	
-	public Bullet(Double x,Double y, float velX, float velY, ID owner){
-		super(new Pair<Double, Double>(x,y),velX,velY,id=ID.BULLET);
+	/**
+	 * alternative constructor.
+	 * @param x
+	 * @param y
+	 * @param velX
+	 * @param velY
+	 * @param owner
+	 */
+	public Bullet(final Double x, final Double y, final float velX, final float velY, final ID owner){
+		super(new Pair<Double, Double>(x,y), velX, velY, ID.BULLET);
 		this.owner=owner;
 	}
 	
@@ -41,31 +52,36 @@ public class Bullet extends Entity{
 	
 	
 	/**
-	 * updates the bullet object.
+	 * updates the bullet object. if it gets out of the window is set to dead.
 	 */
 	public void update() {
         getPosition().setX(getPosition().getX() + getVelocity().getX());
         getPosition().setY(getPosition().getY() + getVelocity().getY());
         setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 10, this.getPosition().getY() - 10, 20, 20));	
-        if(this.getPosition().getY()==ViewImpl.SCREEN_HEIGHT||this.getPosition().getY()<0) {
+        if(this.getPosition().getY() == ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0) {
         	this.setDead();
         }
 	
 }
-	@Override
+	/**
+	 * returns the current position of the bullet.
+	 */
 	public Pair<Double, Double> getPosition() {
 		return super.getPosition();
 	}
 
 
 	/**
-	 * 
+	 *sets the bullet to dead when it collides.
 	 */
 	public void collide(Entity entity) {
 		this.setDead();
 		
 	}
-	
+	/**
+	 * returns the owner of the bullet.
+	 * @return
+	 */
 	public ID getOwner() {
 		return this.owner;
 	}
