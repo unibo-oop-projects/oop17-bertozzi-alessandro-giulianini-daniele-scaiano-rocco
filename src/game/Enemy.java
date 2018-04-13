@@ -87,10 +87,10 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	}*/
 
 	/* da perfezionare i proiettili*/
-	@Override
-	public void update() {
+	public void update(Pair<Double,Double> posPlayer) {
 		if (!done)
 			deleteList();
+		playerPosition = posPlayer;
 		shootGun++;
 		Double kingX = playerPosition.getX();
 		Double kingY = playerPosition.getY();
