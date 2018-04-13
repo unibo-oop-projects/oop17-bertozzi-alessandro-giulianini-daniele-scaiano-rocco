@@ -35,23 +35,24 @@ public class Level implements InterfaceLevel{
 	}
 	
 	private void createEnemies(final int nEnemies) {
-		//for (int i = 0; i < nEnemies; i++) {
+		for (int i = 0; i < nEnemies; i++) {
 			game.getEnemies().get().add(new Enemy(game));
-		//}
+		}
 	}
 	
 	private void createObstacles(final int nObstacles) {
-		//for (int i = 0; i < nObstacles; i++) {
-//			game.getObstacles().add(asteroits.createAcceleratingBouncingObstacle());
-//			game.getObstacles().add(asteroits.createBouncingObstacle());
+		for (int i = 0; i < nObstacles; i++) {
+			game.getObstacles().add(asteroits.createAcceleratingBouncingObstacle());
+			game.getObstacles().addAll(this.asteroits.createObstaclesShower());
+			game.getObstacles().add(asteroits.createBouncingObstacle());
 //			game.getObstacles().add(asteroits.createBouncingObstacle());
 //			game.getObstacles().add(asteroits.createSimpleObstacle());
 //			game.getObstacles().add(asteroits.createAcceleratingObstacle());
 //			game.getObstacles().add(asteroits.createTimeLimitedAcceleratingBouncingObstacle());
 //			game.getObstacles().add(asteroits.createTimeLimitedObstacle());
-			game.getObstacles().add(asteroits.createTimeLimitedBouncingObstacle());
+//			game.getObstacles().add(asteroits.createTimeLimitedBouncingObstacle());
 //			game.getObstacles().add(asteroits.createTimeLimitedAcceleratingObstacle());
-		//}
+		}
 	}
 
 	@Override
