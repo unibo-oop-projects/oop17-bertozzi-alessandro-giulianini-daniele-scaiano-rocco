@@ -14,7 +14,6 @@ public class Player extends Entity{
 	
 	private static final int HEIGHT = 100;
 	private static final int WIDTH = 100;
-	private boolean isDead=false;
 	ID id;
 	private int health = 100;
 	
@@ -38,10 +37,14 @@ public class Player extends Entity{
 	    this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
 	    this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
 	    this.getPosition().setX(Clamp.clamp(this.getPosition().getX(), WIDTH / 2, (double) ViewImpl.SCREEN_WIDTH - WIDTH / 2));
-	    if (this.getID() == ID.PLAYER) {
-	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), (double) ViewImpl.SCREEN_HEIGHT / 2 + HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
+	    if(game.getMode()==GameMode.MULTIPLAYER) {
+	    	if (this.getID() == ID.PLAYER) {
+		        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), (double) ViewImpl.SCREEN_HEIGHT / 2 + HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
+		    } else {
+		        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT / 2 - HEIGHT / 2));
+		    }
 	    } else {
-	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT / 2 - HEIGHT / 2));
+	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
 	    }
 	    this.setHitbox(new Rectangle2D.Double(this.getPosition().getX() - WIDTH / 2, this.getPosition().getY() - HEIGHT / 2, WIDTH, HEIGHT));
 	}
@@ -51,9 +54,9 @@ public class Player extends Entity{
 	}
 	
 	public void collide(Entity entity) {
-	    this.health -= 10;
-	    if (this.health <= 0) {
-	        setDead();
+	    this.health-=5*game.getLevel();
+	    if(this.health<=0) {
+	    	this.setDead();
 	    }
 	}
 }

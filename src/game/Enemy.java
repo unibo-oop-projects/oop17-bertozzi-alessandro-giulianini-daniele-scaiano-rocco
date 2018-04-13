@@ -26,7 +26,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private DirEnemy dir = null;
 	private Player player;
 	private Pair<Double, Double> playerPosition;
-	private final static Double vel = 0.5;
+	private final static Double vel = 1.5;
 	private GameImpl game;
 	private InterfaceModelEnemy model;
 	private final static int HIT = 50;

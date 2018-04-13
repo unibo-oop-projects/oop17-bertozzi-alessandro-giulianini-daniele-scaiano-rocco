@@ -14,7 +14,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	private Double posY;
 	private Double velX;
 	private Double velY;
-	private static final Double stdVel = 1.0;
+	private static final Double stdVel = 2.0;
 	private GameImpl game;
 	private final static int HIT = 10;
 
@@ -24,9 +24,9 @@ public class Shoot extends Entity implements InterfaceShoot{
 		this.posX = enemyX;
 		this.posY = enemyY;
 		this.game = game;
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 		whichVelocity();
 		setVelocity(velX, velY);
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 	
 	private void whichVelocity() {
@@ -62,6 +62,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 
 	@Override
 	public void update() {
+		whichVelocity();
 		posX += velX;
 		posY += velY;
 		setPosition(new Pair<Double, Double>(posX, posY));
