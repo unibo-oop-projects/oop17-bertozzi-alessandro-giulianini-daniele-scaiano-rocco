@@ -83,8 +83,8 @@ public final class SwingMenu extends JPanel {
                 + "the arrow keys." 
                 + "\nPlayer 2 will be able to move by pressing" 
                 + "the W,A,S,D keys."
-                + "In singlePlayer press \"-\" to make the player shoot."
-                + "In MultiPlayer by pressing spacetab.");
+                + "\nIn singlePlayer press \"-\" to make the player shoot."
+                + "\nIn MultiPlayer it shoots by pressing spacetab.");
     }
 
     private JButton prepareButton(final String title, final JPanel panel) { //solo qui indicherò il font e l'allineamento/contiene: testo del bottone, layout position, font e aggiunta al pannello
