@@ -32,6 +32,8 @@ public final class ImageLoader {
         break;
         case BASIC_ENEMY : path = "res\\enemy.png";
         break;
+        case BNC_OBSTACLE : path = "res\\asteroids.png";
+        break;
         default :      path = "res\\fighter-01.png";
         }
         addIfNotPresent(path);
