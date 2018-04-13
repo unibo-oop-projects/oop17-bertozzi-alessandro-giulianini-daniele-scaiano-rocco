@@ -2,6 +2,7 @@ package game;
 
 import java.awt.Rectangle;
 import utilities.Pair;
+import view.ViewImpl;
 
 /**
  * Class used to find collisions between obstacles and other instances of {@link Entity}.
@@ -25,5 +26,13 @@ public class ObstacleHitBox extends Rectangle {
      */
     public void updateHitBox(final Pair<java.lang.Double, java.lang.Double> position) {
         this.setLocation(position.getX().intValue() - this.sideLength / 2, position.getY().intValue() - this.sideLength / 2);
+    }
+
+    /**
+     * @return whether the HitBox is out of the gameArea. The limits are the ones specified in {@link view.ViewImpl} : {@link view.ViewImpl#SCREEN_WIDTH}, {@link view.ViewImpl#SCREEN_HEIGHT}.
+     */
+    public boolean isOutOfGameArea() {
+        final Rectangle gameArea = new Rectangle(0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT);
+        return gameArea.contains(this);
     }
 }
