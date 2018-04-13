@@ -1,6 +1,7 @@
 package game;
 
 import java.awt.Window;
+import java.awt.geom.Rectangle2D;
 
 import utilities.Pair;
 
@@ -15,6 +16,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	private static final Double stdVel = 10.0;
 	private Window window;
 	private GameImpl game;
+	private final static int HIT = 10;
 
 	public Shoot(Double enemyX, Double enemyY, DirEnemy dir, GameImpl game) {
 		super(new Pair<Double,Double>(enemyX, enemyY) , 0, 0, id);
@@ -22,6 +24,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 		this.posX = enemyX;
 		this.posY = enemyY;
 		this.game = game;
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
 		whichVelocity();
 		setVelocity(velX, velY);
 	}
@@ -61,6 +64,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	public void update() {
 		posX += velX;
 		posY += velY;	
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
 		if(this.posY >= window.getHeight()||this.posY < 0||this.posX >= window.getWidth()||this.posX < 0) {
 			game.getShoots().remove(this);
 		}
