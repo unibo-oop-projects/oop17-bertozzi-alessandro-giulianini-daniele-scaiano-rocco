@@ -1,6 +1,7 @@
 package game;
 
 import java.awt.geom.Rectangle2D;
+import java.util.Random;
 
 import utilities.Pair;
 import view.ViewImpl;
@@ -66,7 +67,6 @@ public abstract class ObstacleDecorator extends Obstacle {
         return this.decorated;
     }
 
-
     /**
      * Obstacle able to bounce against the player and the edges of the game area.
      */
@@ -103,24 +103,23 @@ public abstract class ObstacleDecorator extends Obstacle {
      * Obstacle that changes its velocity applying an acceleration that constantly changes.
      */
     public static final class AcceleratingObstacle extends ObstacleDecorator {
-        private static final int ACCELLERATION_CORRECTION_FACTOR = 5000;
-        private double x;
+        private static final double MAX_ACCELERATION = 0.5;
+        private static final int MAX_VELOCITY = 8;
+        private final Random rd = new Random(100);
         /**
          * creates a {@link AcceleratingObstacle} instance.
          * @param obstacle an obstacle
          */
         public AcceleratingObstacle(final Obstacle obstacle) {
             super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_OBSTACLE : ID.ACC_BNC_OBSTACLE);
-            x = 0;
         }
+
         @Override
-        public void update() {
-            x++;
-            this.setVelocity(this.getVelocity().getX() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR / 2/**dt*/, this.getVelocity().getY() + Math.tan(x) / ACCELLERATION_CORRECTION_FACTOR/**dt*/);
-            this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/); //to improve
-            this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY()/**dt*/);
-            ((ObstacleHitBox) (this.getHitbox())).updateHitBox(this.getPosition());
-            this.updateEntity();
+        public void updateEntity() {
+            final double accelerationX = rd.nextDouble() % MAX_ACCELERATION -  MAX_ACCELERATION / 2;
+            final double accelerationY = rd.nextDouble() % MAX_ACCELERATION -  MAX_ACCELERATION / 2;
+            this.setVelocity((this.getVelocity().getX() + accelerationX) % MAX_VELOCITY, (this.getVelocity().getY() + accelerationY) % MAX_VELOCITY);
+            this.getDecorated().updateEntity();
         }
         @Override
         public void collide(final Entity entity) {
