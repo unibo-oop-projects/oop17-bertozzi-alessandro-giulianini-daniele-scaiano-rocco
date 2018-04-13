@@ -81,17 +81,16 @@ public final class GameImpl implements Game {
      * Passing from a level to another.
      */
     public void nextLevel() {
-//        if(this.enemies.isEmpty()) {
-//            this.level++;
-//            this.clearEntitiesLeft();
-//            //SPAWN NEW ENTITIES
-//        }
+        if (this.enemies.get().isEmpty()) {
+            this.clearEntitiesLeft();
+        }
     }
 
     private void clearEntitiesLeft() {
-//        this.asteroids.clear();
-//        this.bullets.clear();
-//        this.explosions.clear();
+        this.asteroids.get().clear();
+        this.bullets.clear();
+        this.shoots.get().clear();
+        this.enemies.get().clear();
     }
 
     @Override
@@ -153,6 +152,10 @@ public final class GameImpl implements Game {
                     }
                 }
             }
+            this.shoots.get().stream().filter(s -> s.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
+                e.collide(this.player1);
+                player1.collide(e);
+            });
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;
@@ -182,7 +185,6 @@ public final class GameImpl implements Game {
 
     @Override
     public int getLevel() {
-        //return this.level;
         return level.getLevel();
     }
 
@@ -190,6 +192,7 @@ public final class GameImpl implements Game {
     public int getScore() {
         return this.score;
     }
+
     @Override
     public List<Player> getPlayer() {
         final List<Player> players = new ArrayList<>();
