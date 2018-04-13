@@ -46,7 +46,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		ram = new Random();
 		model = new ModelEnemy();
 		createEnemy();
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 	
 	private void createEnemy() {
@@ -158,7 +158,8 @@ public class Enemy extends Entity implements InterfaceEnemy{
 					}
 				}
 			}
-			setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
+			setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
+			setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 			if (checkShootGun()) 
 				createShoot();
 		}
@@ -172,7 +173,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		break;*/
 		case BASIC_ENEMY: case SHOOT: 
 			break;
-		default : game.getEnemies().get().remove(this);
+		default : this.setDead();
 			break;
 		}
 	}

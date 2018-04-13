@@ -24,7 +24,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 		this.posX = enemyX;
 		this.posY = enemyY;
 		this.game = game;
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 		whichVelocity();
 		setVelocity(velX, velY);
 	}
@@ -64,7 +64,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	public void update() {
 		posX += velX;
 		posY += velY;	
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), HIT, HIT));
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 		if(this.posY >= window.getHeight()||this.posY < 0||this.posX >= window.getWidth()||this.posX < 0) {
 			game.getShoots().remove(this);
 		}
@@ -73,7 +73,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	@Override
 	public void collide(Entity entity) {
 		if (entity.getID() != ID.BASIC_ENEMY && entity.getID() != ID.SHOOT) {
-			game.getShoots().remove(this);
+			this.setDead();
 		}
 	}
 
