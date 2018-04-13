@@ -14,7 +14,6 @@ public class Player extends Entity{
 	
 	private static final int HEIGHT = 100;
 	private static final int WIDTH = 100;
-	private boolean isDead=false;
 	ID id;
 	private int health = 100;
 	
