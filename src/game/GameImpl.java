@@ -15,7 +15,7 @@ import controller.KeyInput;
  */
 public final class GameImpl implements Game {
 
-//    private static final int ASTEROID_DEAD = 10;
+    private static final int ASTEROID_DEAD = 10;
     private static final int ENEMY_DEAD = 100;
 //    private static final int POWER_UP_GOT = 150;
 
@@ -105,6 +105,12 @@ public final class GameImpl implements Game {
         if (this.enemies.isPresent()) {
             temp.addAll(this.enemies.get());
         }
+        if (this.asteroids.isPresent()) {
+            temp.addAll(this.asteroids.get());
+        }
+        if (this.shoots.isPresent()) {
+            temp.addAll(this.shoots.get());
+        }
         return temp;
     }
 
@@ -135,7 +141,18 @@ public final class GameImpl implements Game {
                 e.collide(this.player1);
                 player1.collide(e);
             });
-
+            this.asteroids.get().stream().filter(e -> e.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
+                e.collide(this.player1);
+                player1.collide(e);
+            });
+            for (int i = 0; i < this.enemies.get().size(); i++) {
+                for (int j = 0; j < this.bullets.size(); j++) {
+                    if (this.enemies.get().get(i).getHitbox().intersects(this.bullets.get(j).getHitbox())) {
+                        this.enemies.get().get(i).collide(this.bullets.get(j));
+                        this.bullets.get(j).collide(this.enemies.get().get(i));
+                    }
+                }
+            }
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;
@@ -154,10 +171,11 @@ public final class GameImpl implements Game {
             .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
 //            .peek(e -> this.explosions.add(new SpecialEffect(ID.EXPLOSION, e.getPosition(), SpecialEffectType.Explosion.getLifetime())))
             .collect(Collectors.toList());
-        deadEnemies.forEach(e -> this.enemies.get().remove(e));
+            deadEnemies.forEach(e -> this.enemies.get().remove(e));
+            List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).peek(a -> this.score += ASTEROID_DEAD).collect(Collectors.toList());
+            deadObstacles.forEach(o -> this.asteroids.get().remove(o));
+            this.shoots.get().removeIf(s -> s.isDead());
         }
-//        List<Obstacle> deadObstacles = this.obstacle.stream().filter(a -> a.isDead()).peek(a -> this.score + ASTEROID_DEAD).collect(Collectors.toList());
-//        deadObstacles.forEach(o -> this.obstacles.remove(o));
         this.bullets.removeIf(b -> b.isDead());
 //        this.effects.removeIf(e -> e.isDead());
     }
@@ -165,7 +183,7 @@ public final class GameImpl implements Game {
     @Override
     public int getLevel() {
         //return this.level;
-    	return level.getLevel();
+        return level.getLevel();
     }
 
     @Override
