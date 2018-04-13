@@ -1,6 +1,8 @@
 package game;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Random;
 
 import utilities.Pair;
@@ -116,6 +118,23 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
                                                                                         this.getRandomRadius()))));
     }
 
+    /** {@inheritDoc} */
+    public List<Obstacle> createObstaclesShower() {
+        final int distanceCoefficient = 5;
+        final List<Obstacle> list = new ArrayList<>();
+        final double vx = this.getRandomVelocity();
+        final double vy = this.getRandomVelocity();
+        final int radius = this.getRandomRadius();
+        final Pair<Double, Double> position = this.getRandomGameSpaceLocation();
+        final int distance = distanceCoefficient * radius;
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX(), position.getY()), vx, vy, radius)));      //centro
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX(), position.getY() + distance), vx, vy, radius)));     //sopra
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX() - distance, position.getY()), vx, vy, radius)));     //sx
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX() + distance, position.getY()), vx, vy, radius)));     //dx
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX(), position.getY() - distance), vx, vy, radius)));     //sotto
+        return list;
+    }
+
     private Double getRandomVelocity() {
         return this.velocities.next();
     }
@@ -124,7 +143,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         return this.radius.next();
     }
 
-    private Pair<Double, Double> getRandomGameSpaceLocation() { //to improve
+    private Pair<Double, Double> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
         return new Pair<Double, Double>(new Double(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_RADIUS) + 2 * MAX_RADIUS), Double.valueOf(2 * MAX_RADIUS));
     }
 }
