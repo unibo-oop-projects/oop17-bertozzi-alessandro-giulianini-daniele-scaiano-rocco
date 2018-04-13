@@ -50,7 +50,7 @@ public final class GameImpl implements Game {
             this.level = null;
             this.asteroids = Optional.empty();
         } else {
-            this.asteroids = Optional.ofNullable(new ArrayList<>());
+            this.asteroids = Optional.of(new ArrayList<>());
             this.player2 = Optional.empty();
             this.shoots = Optional.of(new ArrayList<>());
             this.enemies = Optional.of(new ArrayList<>());
@@ -70,8 +70,8 @@ public final class GameImpl implements Game {
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
             this.enemies.get().forEach(e -> e.update());
+            this.asteroids.get().forEach(a -> a.update());
         }
-        this.asteroids.get().forEach(a -> a.update());
         this.bullets.forEach(b -> b.update());
 //        this.effects.forEach(e -> e.update());
     }
@@ -126,6 +126,13 @@ public final class GameImpl implements Game {
                 b.collide(this.player2.get());
                 player2.get().collide(b);
             });
+        }
+        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+            this.enemies.get().stream().filter(e -> e.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
+                e.collide(this.player1);
+                player1.collide(e);
+            });
+
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;

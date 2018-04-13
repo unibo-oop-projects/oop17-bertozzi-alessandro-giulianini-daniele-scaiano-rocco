@@ -22,7 +22,7 @@ public class Bullet extends Entity{
 			setVelocityY(getVelocity().getY() * -1);
 		}
 		this.owner=owner;
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 20, this.getPosition().getY() - 20, 40, 40));
+		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 20, this.getPosition().getY() - 20, 20, 20));
 	}
 	
 	public Bullet(Double x,Double y, float velX, float velY, ID owner){
@@ -44,14 +44,14 @@ public class Bullet extends Entity{
 	 * updates the bullet object.
 	 */
 	public void update() {
-        getPosition().setX(getPosition().getX() + getVelocity().getX());
-        getPosition().setY(getPosition().getY() + getVelocity().getY());
-        setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 10, this.getPosition().getY() - 10, 20, 20));	
-        if(this.getPosition().getY()==ViewImpl.SCREEN_HEIGHT||this.getPosition().getY()<0) {
-        	game.getBullets().remove(this);
-        }
-	
-}
+	    getPosition().setX(getPosition().getX() + getVelocity().getX());
+	    getPosition().setY(getPosition().getY() + getVelocity().getY());
+	    setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 10, this.getPosition().getY() - 10, 20, 20));	
+	    if(this.getPosition().getY()==ViewImpl.SCREEN_HEIGHT||this.getPosition().getY()<0) {
+	        this.setDead();
+//	        game.getBullets().remove(this);
+	    }
+	}
 	@Override
 	public Pair<Double, Double> getPosition() {
 		return super.getPosition();
