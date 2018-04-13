@@ -21,6 +21,11 @@ public class KeyInput extends KeyAdapter{
 	Game game;
 	Controller controller;
 	
+	/**
+	 * standard constructor for the KeyInput.
+	 * @param game
+	 * @param controller
+	 */
 	public KeyInput(Game game, Controller controller) {
 		this.game=game;
 		this.controller=controller;
@@ -30,7 +35,7 @@ public class KeyInput extends KeyAdapter{
 		}
 	}
 	/**
-	 * checks if player 1 presses any key.
+	 * checks if any player presses any key and saves it in the appropriate slot in the boolean array.
 	 */
 	public void keyPressed(KeyEvent e) {
 	    int key=e.getKeyCode();
@@ -68,72 +73,10 @@ public class KeyInput extends KeyAdapter{
 	        case KeyEvent.VK_ESCAPE : System.exit(0);
 	        }
 	}
-//	        //key events for player 1.
-//	        if(key == KeyEvent.VK_UP) {
-//	            keyDownPlayer1[0]=true;
-//	        }
-//	        if(key == KeyEvent.VK_DOWN) {
-//	            tempObject.setVelocityY(8.0);
-//	            keyDownPlayer1[1]=true;
-//	        }
-//	        if(key == KeyEvent.VK_LEFT) {
-//	            tempObject.setVelocityX(-8.0);
-//	            keyDownPlayer1[2]=true;
-//	        }
-//	        if(key == KeyEvent.VK_RIGHT) {
-//	            tempObject.setVelocityX(8.0);
-//	            keyDownPlayer1[3]=true;
-//	        }
-//	        if(key== KeyEvent.VK_MINUS) {
-//	            game.getBullets().add(new Bullet(tempObject.getPosition().getX(),tempObject.getPosition().getY() - (tempObject.getHitbox().getHeight() / 2),tempObject.getID()));
-//	        }
-//
-//	    }
-//	    /**
-//			 * checks if player 2 presses any key.
-//			 */
-//			if(tempObject.getID()==ID.PLAYER2) {
-//				//key events for player 1.
-//				if(key == KeyEvent.VK_W) {
-//					tempObject.setVelocityY(-8.0);
-//					keyDownPlayer2[0]=true;
-//				}
-//				if(key == KeyEvent.VK_S) {
-//					tempObject.setVelocityY(8.0);
-//					keyDownPlayer2[1]=true;
-//				}
-//				if(key == KeyEvent.VK_A) {
-//					tempObject.setVelocityX(-8.0);
-//					keyDownPlayer2[2]=true;
-//				}
-//				if(key == KeyEvent.VK_D) {
-//					tempObject.setVelocityX(8.0);
-//					keyDownPlayer2[3]=true;
-//				}
-//				if(key== KeyEvent.VK_SPACE) {
-//					game.getBullets().add(new Bullet(tempObject.getPosition().getX(),tempObject.getPosition().getY() + (tempObject.getHitbox().getHeight() / 2),tempObject.getID()));
-//				}
-//			
-//			}
-//			if(key==KeyEvent.VK_P) {
-//				if(!isPaused) {
-//					controller.pauseGameLoop();
-//					this.isPaused = true;
-//				}
-//				else {
-//				    controller.resumeGameLoop();
-//				    this.isPaused = false;
-//				}
-//			}
-//			
-//		}
-//		
-//		if(key == KeyEvent.VK_ESCAPE) {
-//			System.exit(1);
-//		}
-//	}
+
 	/**
 	 * checks if any key is released.
+	 * @param e
 	 */
 	public void keyReleased(KeyEvent e) {
 	    int key=e.getKeyCode();
@@ -158,57 +101,12 @@ public class KeyInput extends KeyAdapter{
             break;
             case KeyEvent.VK_SPACE : keyDownPlayer2[4] = false;
             }
-//		int key=e.getKeyCode();
-//		for(int i=0;i<game.getPlayer().size();i++) {
-//			Entity tempObject=game.getPlayer().get(i);
-//			if(tempObject.getID()==ID.PLAYER) {
-//				//key events for player 1.
-//				if(key == KeyEvent.VK_UP) {
-//					keyDownPlayer1[0]=false;
-//				}
-//				if(key == KeyEvent.VK_DOWN) {
-//					keyDownPlayer1[1]=false;
-//				}
-//				if(key == KeyEvent.VK_LEFT) {
-//					keyDownPlayer1[2]=false;
-//				}
-//				if(key == KeyEvent.VK_RIGHT) {
-//					keyDownPlayer1[3]=false;
-//				}
-//				if(!keyDownPlayer1[0]&&!keyDownPlayer1[1]) {
-//					tempObject.setVelocityY(0.0);
-//				}
-//				if(!keyDownPlayer1[2]&&!keyDownPlayer1[3]) {
-//					tempObject.setVelocityX(0.0);
-//				}
-//			
-//			}
-//			
-//			if(tempObject.getID()==ID.PLAYER2) {
-//				//key events for player 1.
-//				if(key == KeyEvent.VK_W) {
-//					keyDownPlayer2[0]=false;
-//				}
-//				if(key == KeyEvent.VK_S) {
-//					keyDownPlayer2[1]=false;
-//				}
-//				if(key == KeyEvent.VK_A) {
-//					keyDownPlayer2[2]=false;
-//				}
-//				if(key == KeyEvent.VK_D) {
-//					keyDownPlayer2[3]=false;
-//				}
-//				if(!keyDownPlayer2[0]&&!keyDownPlayer2[1]) {
-//					tempObject.setVelocityY(0.0);
-//				}
-//				if(!keyDownPlayer2[2]&&!keyDownPlayer2[3]) {
-//					tempObject.setVelocityX(0.0);
-//				}
-//				
-//			}
-//			
-//		}
 	}
+	
+	
+	/**
+	 * updates players' input based on what is pressed.
+	 */
     public void update() {
         final Player player1 = game.getPlayer().get(0);
         if ((this.keyDownPlayer1[0] && this.keyDownPlayer1[1]) || (!this.keyDownPlayer1[0] && !this.keyDownPlayer1[1])) {
