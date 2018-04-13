@@ -11,8 +11,6 @@ import utilities.Pair;
 import view.ViewImpl;
 import game.Player;
 
-
-//prendere da view
 public class Enemy extends Entity implements InterfaceEnemy{
 	private final static int WIDTH_X = ViewImpl.SCREEN_WIDTH; // numero minimo da estrarre
 	private final static int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT; // numero massimo da estrarre
@@ -20,21 +18,20 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private static double N = 0.0; // inizializzazione della variabile in cui inserire il numero random
 	private List<Double> listEnemyX;
 	private List<Double> listEnemyY;
-	private Double xEnemy;
-	private Double yEnemy;
+	private double xEnemy;
+	private double yEnemy;
 	private final static ID id = ID.BASIC_ENEMY;
 	private DirEnemy dir = null;
 	private Player player;
 	private Pair<Double, Double> playerPosition;
-	private final static Double vel = 1.5;
+	private final static int vel = 1;
 	private GameImpl game;
 	private InterfaceModelEnemy model;
 	private final static int HIT = 50;
 	private boolean done = true;
-	//private final static Double sizePitcure = 12.0;
 	private Double shootGun = 0.0;
 	
-	public Enemy(/*int nEnemy,*/ Player player, GameImpl game) {
+	public Enemy(Player player, GameImpl game) {
 		super(null, vel, vel, id);
 		if (done) 
 			done = false;
@@ -61,8 +58,6 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		listEnemyY.add(N);
 		yEnemy = N;
 		setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
-		//j++;
-		//done = true;
 	}
 
 	private void deleteList() {
@@ -73,104 +68,18 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		shootGun = 0.0;
 	}
 
-	/*private boolean busyX(double n2) {
-		for (Double x : listEnemyX) {
-			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure ))
-				return true;
-		}
-		return false;
-	}
-	
-	private boolean busyY(Double n2) {
-		for (Double x : listEnemyX) {
-			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure ))
-				return true;
-		}
-		return false;
-	}*/
-
-	/* da perfezionare i proiettili*/
 	@Override
 	public void update() {
 		if (!done)
 			deleteList();
-		playerPosition = player.getPosition();
-		shootGun++;
-		Double kingX = playerPosition.getX();
-		Double kingY = playerPosition.getY();
-			if (xEnemy == kingX) {
-				if (kingY > yEnemy) {
-					yEnemy += vel;
-					dir = DirEnemy.UP;
-					//game.getShoots().add(new Shoot(xEnemy, yEnemy + vel, dir, game));
-					//game.getBullets().add(new Bullet(xEnemy, yEnemy + vel,id.BULLET));
-				}
-				else {
-					yEnemy -= vel;
-					dir = DirEnemy.DOWN;
-					//game.getShoots().add(new Shoot(xEnemy, yEnemy - vel, dir, game));
-					//game.getBullets().add(new Bullet(xEnemy, yEnemy - vel,id.BULLET));
-				}
-			}
-			else if (yEnemy == kingY) {
-				if (kingX > xEnemy) {
-					xEnemy += vel;
-					dir = DirEnemy.RIGHT;
-					//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy, dir, game));
-					//game.getBullets().add(new Bullet(xEnemy + vel, yEnemy,id.BULLET));
-				}
-				else {
-					xEnemy -= vel;
-					dir = DirEnemy.LEFT;
-					//game.getShoots().add(new Shoot(xEnemy - vel, yEnemy, dir, game));
-					//game.getBullets().add(new Bullet(xEnemy - vel, yEnemy,id.BULLET));
-				}
-			}
-			else {
-				if (kingY > yEnemy) {
-					yEnemy += vel;
-					if (kingX > xEnemy) {
-						xEnemy += vel;
-						dir = DirEnemy.U_R;
-						//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy + vel, dir, game));
-						//game.getBullets().add(new Bullet(xEnemy + vel, yEnemy + vel,id.BULLET));
-					}
-					else {
-						xEnemy -= vel;
-						dir = DirEnemy.U_L;
-						//game.getShoots().add(new Shoot(xEnemy - vel, yEnemy + vel, dir, game));
-						//game.getBullets().add(new Bullet(xEnemy - vel, yEnemy + vel,id.BULLET));
-					}
-				}
-				else {
-					yEnemy -= vel;
-					if (kingX > xEnemy) {
-						xEnemy += vel;
-						dir = DirEnemy.D_R;
-						//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy - vel, dir, game));
-						//game.getBullets().add(new Bullet(xEnemy + vel, yEnemy - vel,id.BULLET));
-					}
-					else {
-						xEnemy -= vel;
-						dir = DirEnemy.D_R;
-						//game.getShoots().add(new Shoot(xEnemy + vel, yEnemy - vel, dir, game));
-						//game.getBullets().add(new Bullet(xEnemy - vel, yEnemy - vel,id.BULLET));
-					}
-				}
-			}
-			setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
-			setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
-			if (checkShootGun()) 
-				createShoot();
+		followPlayer();
+		if (checkShootGun()) 
+			createShoot();
 		}
 
 	@Override
 	public void collide(Entity entity) {
 		switch(entity.getID()) {
-		/*case PLAYER : case BULLET: case SIM_OBSTACLE: case MOV_OBSTACLE: 
-		case VUL_MOV_OBSTACLE: case VUL_OBSTACLE: case MUL_VUL_MOV_OBSTACLE: 
-		case MUL_VUL_OBSTACLE: case MUL_MOV_OBSTACLE: case MUL_OBSTACLE: game.getEnemies().get().remove(this);
-		break;*/
 		case BASIC_ENEMY: case SHOOT: 
 			break;
 		default : this.setDead();
@@ -209,6 +118,62 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		}
 		else
 			return false;
+	}
+	
+	private void followPlayer() {
+		dir = null;
+		playerPosition = player.getPosition();
+		shootGun++;
+		int kingX = playerPosition.getX().intValue();
+		int kingY = playerPosition.getY().intValue();
+			//if ((int)xEnemy + 40 <= kingX && (int)xEnemy - 40 >= kingX) {
+		if ((int)xEnemy == kingX) {
+				if (kingY >= yEnemy) {
+					yEnemy += vel;
+					dir = DirEnemy.UP;
+				}
+				else {
+					yEnemy -= vel;
+					dir = DirEnemy.DOWN;
+				}
+			}
+			//else if ((int)yEnemy + 40 <= kingY && (int)yEnemy - 40 >= kingY) {
+		else if ((int)yEnemy == kingY) {
+				if (kingX > xEnemy) {
+					xEnemy += vel;
+					dir = DirEnemy.RIGHT;
+				}
+				else {
+					xEnemy -= vel;
+					dir = DirEnemy.LEFT;
+				}
+			}
+			else {
+				if (kingY > yEnemy) {
+					yEnemy += vel;
+					if (kingX > xEnemy) {
+						xEnemy += vel;
+						dir = DirEnemy.U_R;
+					}
+					else {
+						xEnemy -= vel;
+						dir = DirEnemy.U_L;
+					}
+				}
+				else {
+					yEnemy -= vel;
+					if (kingX > xEnemy) {
+						xEnemy += vel;
+						dir = DirEnemy.D_R;
+					}
+					else {
+						xEnemy -= vel;
+						dir = DirEnemy.D_R;
+					}
+				}
+			}
+			setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
+			setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 
 }
