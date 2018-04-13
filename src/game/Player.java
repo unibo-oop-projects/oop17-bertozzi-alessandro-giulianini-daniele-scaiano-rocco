@@ -51,9 +51,7 @@ public class Player extends Entity{
 	}
 	
 	public void collide(Entity entity) {
-	    if(entity.getID().equals(ID.BULLET)) {
-	        this.health -= 10;
-	    }
+	    this.health -= 10;
 	    if (this.health <= 0) {
 	        setDead();
 	    }

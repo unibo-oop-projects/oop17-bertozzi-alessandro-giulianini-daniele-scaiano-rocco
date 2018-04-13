@@ -16,7 +16,7 @@ import controller.KeyInput;
 public final class GameImpl implements Game {
 
 //    private static final int ASTEROID_DEAD = 10;
-//    private static final int ENEMY_DEAD = 100;
+    private static final int ENEMY_DEAD = 100;
 //    private static final int POWER_UP_GOT = 150;
 
     private GameState state;
@@ -147,14 +147,14 @@ public final class GameImpl implements Game {
     }
 
     private void removeDeadEntities() {
-//        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-//            List<Enemy> deadEnemies = this.enemies.get().stream()
-//            .filter(e -> e.isDead())
-//            .peek(e -> this.score + ENEMY_DEAD * this.level)
+        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+            List<Enemy> deadEnemies = this.enemies.get().stream()
+            .filter(e -> e.isDead())
+            .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
 //            .peek(e -> this.explosions.add(new SpecialEffect(ID.EXPLOSION, e.getPosition(), SpecialEffectType.Explosion.getLifetime())))
-//            .collect(Collectors.toList());
-//        deadEnemies.forEac(e -> this.enemies.remove(e));
-//        }
+            .collect(Collectors.toList());
+        deadEnemies.forEach(e -> this.enemies.get().remove(e));
+        }
 //        List<Obstacle> deadObstacles = this.obstacle.stream().filter(a -> a.isDead()).peek(a -> this.score + ASTEROID_DEAD).collect(Collectors.toList());
 //        deadObstacles.forEach(o -> this.obstacles.remove(o));
         this.bullets.removeIf(b -> b.isDead());
