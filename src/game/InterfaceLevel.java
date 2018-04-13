@@ -2,10 +2,10 @@ package game;
 
 public interface InterfaceLevel {
 	
-	public int getLevel();
+	int getLevel();
 	
-	public void resetLevel();
+	void resetLevel();
 	
-	public void nextLevel();
+	void nextLevel();
 
 }

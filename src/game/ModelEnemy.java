@@ -14,7 +14,7 @@ public class ModelEnemy implements InterfaceModelEnemy{
 	}
 
 	@Override
-	public boolean busyX(Double n2) {
+	public boolean busyX(final Double n2) {
 		for (Double x : listEnemyX) {
 			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure ))
 				return true;
@@ -23,12 +23,18 @@ public class ModelEnemy implements InterfaceModelEnemy{
 	}
 
 	@Override
-	public boolean busyY(Double n2) {
+	public boolean busyY(final Double n2) {
 		for (Double x : listEnemyX) {
 			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure ))
 				return true;
 		}
 		return false;
+	}
+
+	@Override
+	public void deleteList() {
+		listEnemyX.clear();
+		listEnemyY.clear();
 	}
 
 }
