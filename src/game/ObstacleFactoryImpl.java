@@ -10,10 +10,10 @@ import view.ViewImpl;
  */
 public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Random rd = new Random(100);
-    private static final int MIN_RADIUS = 10; //ViewImpl.SCREEN_WIDTH / 100;
+    private static final int MIN_RADIUS = 20; //ViewImpl.SCREEN_WIDTH / 100;
 
     private static final double MAX_VELOCITY_SIMPLE_OBSTACLE = 0.1;      //da aggiustare con il gameLoop
-    private static final int MAX_SIMPLE_OBSTACLE_RADIUS = 20; //2 * MIN_RADIUS;
+    private static final int MAX_SIMPLE_OBSTACLE_RADIUS = 10; //MIN_RADIUS /2;
 
     private static final double MAX_VELOCITY_BOUNCING_OBSTACLE = 0.3;
     private static final int MAX_BOUNCING_OBSTACLE_RADIUS = 10; //MIN_RADIUS /2;
@@ -71,7 +71,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                         this.rd.nextDouble() % MAX_VELOCITY_ACCELERATING_OBSTACLE, 
                                                                                         this.rd.nextDouble() % MAX_VELOCITY_ACCELERATING_OBSTACLE, 
-                                                                                        this.rd.nextInt(MAX_ACCELERATING_OBSTACLE_RADIUS + MIN_RADIUS))));
+                                                                                        this.rd.nextInt(MAX_ACCELERATING_OBSTACLE_RADIUS) + MIN_RADIUS)));
     }
 
     /** {@inheritDoc}*/
@@ -82,7 +82,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
                             new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                             this.rd.nextDouble() % MAX_VELOCITY_TIMELIMITED_OBSTACLE, 
                                                                                             this.rd.nextDouble() % MAX_VELOCITY_TIMELIMITED_OBSTACLE, 
-                                                                                            this.rd.nextInt(MAX_TIMELIMITED_OBSTACLE_RADIUS + MIN_RADIUS))));
+                                                                                            this.rd.nextInt(MAX_TIMELIMITED_OBSTACLE_RADIUS) + MIN_RADIUS)));
     }
 
     /** {@inheritDoc}*/
@@ -93,7 +93,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                         this.rd.nextDouble() % MAX_VELOCITY_TIMELIMITED_OBSTACLE, 
                                                                                         this.rd.nextDouble() % MAX_VELOCITY_TIMELIMITED_OBSTACLE, 
-                                                                                        this.rd.nextInt(MAX_TIMELIMITED_OBSTACLE_RADIUS + MIN_RADIUS))));
+                                                                                        this.rd.nextInt(MAX_TIMELIMITED_OBSTACLE_RADIUS) + MIN_RADIUS)));
     }
 
     /** {@inheritDoc}*/
@@ -105,10 +105,10 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
                                 new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                         this.rd.nextDouble() % MAX_VELOCITY_TIMELIMITED_OBSTACLE, 
                                                                                         this.rd.nextDouble() % MAX_VELOCITY_TIMELIMITED_OBSTACLE, 
-                                                                                        this.rd.nextInt(MAX_TIMELIMITED_OBSTACLE_RADIUS + MIN_RADIUS)))));
+                                                                                        this.rd.nextInt(MAX_TIMELIMITED_OBSTACLE_RADIUS) + MIN_RADIUS))));
     }
 
     private Pair<Double, Double> getRandomGameSpaceLocation() { //to improve
-        return new Pair<Double, Double>(new Double(this.rd.nextInt(ViewImpl.SCREEN_WIDTH)), new Double(this.rd.nextInt(ViewImpl.SCREEN_HEIGHT)));
+        return new Pair<Double, Double>(new Double(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_SIMPLE_OBSTACLE_RADIUS) + 2 * MAX_SIMPLE_OBSTACLE_RADIUS), Double.valueOf(2 * MAX_SIMPLE_OBSTACLE_RADIUS));
     }
 }
