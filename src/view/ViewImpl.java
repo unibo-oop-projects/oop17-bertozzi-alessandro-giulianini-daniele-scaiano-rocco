@@ -14,13 +14,9 @@ import controller.Controller;
 import game.GameObject;
 
 /**
- *
+ * The implementation of the view. We chose to use swing.
  */
 public final class ViewImpl extends JFrame implements View {
-    /**
-     * 
-     */
-    private static final long serialVersionUID = 4682353300719766083L;
     /**
      * The width of the main window. 
      */
@@ -30,7 +26,7 @@ public final class ViewImpl extends JFrame implements View {
      */
     public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height / 6 * 5;
     private static final int AVERAGE_TITLE_RELATIVE_SIZE = 25;
-    private static final int AVERAGE_SIDE_BORDERS_RELATIVE_SIZE = 110;
+    private static final int AVERAGE_SIDE_BORDERS_RELATIVE_SIZE = 200;
     private final Controller controller;
     private final JPanel mainPanel;
     private final CardLayout cards = new CardLayout();
@@ -44,7 +40,7 @@ public final class ViewImpl extends JFrame implements View {
         this.setTitle("SpaceWar 2.0");
         this.controller = controller;
         this.currentCards = new ArrayList<>();
-        this.setMinimumSize(new Dimension(SCREEN_WIDTH + SCREEN_HEIGHT / AVERAGE_SIDE_BORDERS_RELATIVE_SIZE, 
+        this.setMinimumSize(new Dimension(SCREEN_WIDTH + SCREEN_WIDTH / AVERAGE_SIDE_BORDERS_RELATIVE_SIZE, 
                                             SCREEN_HEIGHT + SCREEN_HEIGHT / AVERAGE_TITLE_RELATIVE_SIZE));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);

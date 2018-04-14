@@ -1,7 +1,7 @@
 package game;
 
 /**
- * Every entity in the game has its id to be distinguishable from others.
+ * Every object in the game has its id to be distinguishable from others.
  */
 public enum ID {
     /**
@@ -21,7 +21,7 @@ public enum ID {
      */
     BASIC_ENEMY,
     /**
-     * An enemy's shoot.
+     * An enemy's shot.
      */
     SHOOT,
 
@@ -45,7 +45,7 @@ public enum ID {
  
 
     /**
-     * What's left after an enemy or player dies.
+     * What's left after an enemy dies.
      */
     EXPLOSION;
 
