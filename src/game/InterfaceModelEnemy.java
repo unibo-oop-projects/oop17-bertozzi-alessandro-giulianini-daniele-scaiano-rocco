@@ -2,9 +2,11 @@ package game;
 
 public interface InterfaceModelEnemy {
 	
-	boolean busyX(final Double n2);
+	boolean busyX(final int n2);
 	
-	boolean busyY(final Double n2);
+	boolean busyY(final int n2);
 	
 	void deleteList();
+	
+	void addNumber(final boolean list, final int n);
 }

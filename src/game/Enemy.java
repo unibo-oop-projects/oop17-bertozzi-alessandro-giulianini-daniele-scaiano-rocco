@@ -16,10 +16,10 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private final static int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT; // numero massimo da estrarre
 	private final Random ram; // variabile per numeri random
 	private static double N = 0.0; // inizializzazione della variabile in cui inserire il numero random
-	private double xEnemy;
-	private double yEnemy;
 	private final static int VSHOOT = 75;
 	private final static ID id = ID.BASIC_ENEMY;
+	private int xEnemy;
+	private int yEnemy;
 	private DirEnemy dir = null;
 	private Pair<Double, Double> playerPosition;
 	private final static int VEL = 1;
@@ -43,13 +43,14 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private void createEnemy() {
 		do {
 			N = ThreadLocalRandom.current().nextDouble(0, WIDTH_X);
-		} while ((N > WIDTH_X /3 && N < (WIDTH_X * 2) /3) || model.busyX(N) );	
-		xEnemy = N;
+		} while ((N > WIDTH_X /3 && N < (WIDTH_X * 2) /3) || model.busyX((int)N) );	
+		model.addNumber(true, (int)N);
+		xEnemy = (int)N;
 		do {
 			N = ThreadLocalRandom.current().nextDouble(0, HEIGHT_Y);
-		} while ((N > HEIGHT_Y/4 && N < (HEIGHT_Y * 3) /4) || model.busyY(N) );	
-		yEnemy = N;
-		setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
+		} while ((N > HEIGHT_Y/4 && N < (HEIGHT_Y * 3) /4) || model.busyY((int)N) );	
+		yEnemy = (int)N;
+		setPosition(new Pair<Integer, Integer>(xEnemy, yEnemy));
 	}
 
 	private void deleteList() {
@@ -112,8 +113,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		shootGun++;
 		int kingX = playerPosition.getX().intValue();
 		int kingY = playerPosition.getY().intValue();
-			//if ((int)xEnemy + 40 <= kingX && (int)xEnemy - 40 >= kingX) {
-		if ((int)xEnemy == kingX) {
+		if (xEnemy == kingX) {
 				if (kingY >= yEnemy) {
 					yEnemy += VEL;
 					dir = DirEnemy.UP;
@@ -123,8 +123,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 					dir = DirEnemy.DOWN;
 				}
 			}
-			//else if ((int)yEnemy + 40 <= kingY && (int)yEnemy - 40 >= kingY) {
-		else if ((int)yEnemy == kingY) {
+		else if (yEnemy == kingY) {
 				if (kingX > xEnemy) {
 					xEnemy += VEL;
 					dir = DirEnemy.RIGHT;
@@ -158,7 +157,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 					}
 				}
 			}
-			setPosition(new Pair<Double, Double>(xEnemy, yEnemy));
+			setPosition(new Pair<Integer, Integer>(xEnemy, yEnemy));
 			setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 
