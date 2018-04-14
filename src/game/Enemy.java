@@ -1,16 +1,18 @@
 package game;
 
+import java.awt.Rectangle;
 import java.awt.Toolkit;
-import java.awt.geom.Rectangle2D;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
-
 import game.ID;
-import game.Position;
 import utilities.Pair;
 import view.ViewImpl;
-import game.Player;
 
+/**
+ * 
+ * @author Rocco Alessandro Scaiano
+ *
+ */
 public class Enemy extends Entity implements InterfaceEnemy{
 
 	private final static int WIDTH_X = ViewImpl.SCREEN_WIDTH; 
@@ -26,6 +28,10 @@ public class Enemy extends Entity implements InterfaceEnemy{
 	private boolean done = true;
 	private int shootGun = 0;
 	
+	/**
+	 * Classic constructor for Enemy Class. {@link Enemy}
+	 * @param game
+	 */
 	public Enemy(final GameImpl game) {
 		super(null, VEL, VEL, id);
 		if (done) 
@@ -33,9 +39,12 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		this.game = game;
 		model = new ModelEnemy();
 		createEnemy();
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
+		setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 	
+	/**
+	 * Method to create the enemi's coordinate X and Y.
+	 */
 	private void createEnemy() {
 		do {
 			N = ThreadLocalRandom.current().nextDouble(0, WIDTH_X);
@@ -48,6 +57,9 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		this.getPosition().setY((int)N);
 	}
 
+	/**
+	 * Method to delete the list in {@link ModelEnemy} and to reset the private variables.
+	 */
 	private void deleteList() {
 		model.deleteList();
 		done = true;
@@ -55,6 +67,9 @@ public class Enemy extends Entity implements InterfaceEnemy{
 		shootGun = 0;
 	}
 
+	/**
+	 * Method for update the enemi's position.
+	 */
 	@Override
 	public void update() {
 		if (!done)
@@ -64,11 +79,17 @@ public class Enemy extends Entity implements InterfaceEnemy{
 			createShoot();
 		}
 
+	/**
+	 * Method to set dead the enemies if they are on the another entity's position.
+	 */
 	@Override
 	public void collide(final Entity entity) {
 		this.setDead();
 	}
 	
+	/**
+	 * Method to create the enemi's shots with {@link Shoot}.
+	 */
 	private void createShoot() {
 		switch(dir) {
 		case UP: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + VEL, dir, game));
@@ -89,10 +110,13 @@ public class Enemy extends Entity implements InterfaceEnemy{
 			break;
 		default: 
 			break;
-	}
-		
+		}
 	}
 
+	/**
+	 * Method to check the variable shootGun.
+	 * @return boolean: true if the shot {@link Shoot} can be create, false otherwise.
+	 */
 	private boolean checkShootGun() {
 		if (shootGun % VSHOOT == 0) {
 			shootGun = 0;
@@ -102,6 +126,9 @@ public class Enemy extends Entity implements InterfaceEnemy{
 			return false;
 	}
 	
+	/**
+	 * Method to follow the player {@link Player}.
+	 */
 	private void followPlayer() {
 		dir = null;
 		shootGun++;
@@ -151,7 +178,7 @@ public class Enemy extends Entity implements InterfaceEnemy{
 					}
 				}
 			}
-			setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
+			setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 
 }

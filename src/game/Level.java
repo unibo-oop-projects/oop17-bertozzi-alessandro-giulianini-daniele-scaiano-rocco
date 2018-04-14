@@ -2,6 +2,11 @@ package game;
 
 import java.util.*;
 
+/**
+ * 
+ * @author Rocco Alessandro Scaiano
+ *
+ */
 public class Level implements InterfaceLevel{
 	
 	private final GameImpl game;
@@ -10,6 +15,10 @@ public class Level implements InterfaceLevel{
 	private int nObstacle = 1;
 	private final ObstacleFactory asteroits;
 	
+	/**
+	 * Classic constructor for Level Class. {@link Level}
+	 * @param game GameImpl
+	 */
 	public Level (final GameImpl game) {
 		this.game = game;
 		asteroits = new ObstacleFactoryImpl();
@@ -17,6 +26,9 @@ public class Level implements InterfaceLevel{
 		createObstacles(nObstacle);
 	}
 	
+	/**
+	 * Override of the InterfaceLevel's method.
+	 */
 	@Override
 	public void nextLevel() {
 		level++;
@@ -27,12 +39,20 @@ public class Level implements InterfaceLevel{
 		game.getPlayer().get(0).resetPosition();
 	}
 	
+	/**
+	 * Method for create a number of {@link Enemy} and add to the enemies's list in {@link GameImpl}.
+	 * @param nEnemies int: Number of enemies to create.
+	 */
 	private void createEnemies(final int nEnemies) {
 		for (int i = 0; i < nEnemies; i++) {
 			game.getEnemies().get().add(new Enemy(game));
 		}
 	}
 	
+	/**
+	 * Method for create a number of {@link Obstacles} and add to the obstacles's list in {@link GameImpl}.
+	 * @param nEnemies int: Number of obsacles to create.
+	 */
 	private void createObstacles(final int nObstacles) {
 		for (int i = 0; i < nObstacles; i++) {
 			game.getObstacles().add(asteroits.createAcceleratingBouncingObstacle());
@@ -48,11 +68,17 @@ public class Level implements InterfaceLevel{
 		}
 	}
 
+	/**
+	 * Override of the InterfaceLevel's method.
+	 */
 	@Override
 	public int getLevel() {
 		return level;
 	}
 
+	/**
+	 * Override of the InterfaceLevel's method.
+	 */
 	@Override
 	public void resetLevel() {
 		level = 0;

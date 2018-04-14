@@ -8,19 +8,17 @@ package game;
  */
 public interface InterfaceLevel {
 	/**
-	 * 
+	 * Method to get the current level.
 	 * @return level current of the {@link Level}.
 	 */
 	int getLevel();
 	/**
-	 * 	
+	 * Method to reset the level.
 	 */
 	void resetLevel();
 	/**
-	 * 
+	 * Method to go to the next level.
 	 */
 	void nextLevel();
-	/**
-	 * 
-	 */
+	
 }
