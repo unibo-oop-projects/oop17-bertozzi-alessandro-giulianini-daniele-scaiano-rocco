@@ -110,22 +110,22 @@ public class KeyInput extends KeyAdapter{
     public void update() {
         final Player player1 = game.getPlayer().get(0);
         if ((this.keyDownPlayer1[0] && this.keyDownPlayer1[1]) || (!this.keyDownPlayer1[0] && !this.keyDownPlayer1[1])) {
-            player1.setVelocityY(0.0);
+            player1.setVelocity(0, 0);
         } else if (this.keyDownPlayer1[1]) {
-            player1.setVelocityY(8.0);
+            player1.setVelocity(0, 8);
         } else {
-            player1.setVelocityY(-8.0);
+            player1.setVelocity(0, -8);
         }
         if ((this.keyDownPlayer1[2] && this.keyDownPlayer1[3]) || (!this.keyDownPlayer1[2] && !this.keyDownPlayer1[3])) {
-            player1.setVelocityX(0.0);
+            player1.setVelocity(0, player1.getVelocity().getY());
         } else if (this.keyDownPlayer1[3]) {
-            player1.setVelocityX(8.0);
+            player1.setVelocity(8, player1.getVelocity().getY());
         } else {
-            player1.setVelocityX(-8.0);
+            player1.setVelocity(-8, player1.getVelocity().getY());
         }
         if (this.keyDownPlayer1[4]) {
             if(p1ShotReady) {
-                game.getBullets().add(new Bullet(player1.getPosition().getX(),player1.getPosition().getY() - (player1.getHitbox().getHeight() / 2),player1.getID()));
+                game.getBullets().add(new Bullet(player1.getPosition().getX(),player1.getPosition().getY() - (player1.getHitbox().height / 2),player1.getID()));
                 p1ShotReady=false;
                 p1ShotCD = 20;
             }
@@ -133,22 +133,22 @@ public class KeyInput extends KeyAdapter{
         if (game.getPlayer().size() >= 2) {
             final Player player2 = game.getPlayer().get(1);
             if ((this.keyDownPlayer2[0] && this.keyDownPlayer2[1]) || (!this.keyDownPlayer2[0] && !this.keyDownPlayer2[1])) {
-                player2.setVelocityY(0.0);
+                player2.setVelocity(0, 0);
             } else if (this.keyDownPlayer2[1]) {
-                player2.setVelocityY(8.0);
+                player2.setVelocity(0, 8);
             } else {
-                player2.setVelocityY(-8.0);
+                player2.setVelocity(0, -8);
             }
             if ((this.keyDownPlayer2[2] && this.keyDownPlayer2[3]) || (!this.keyDownPlayer2[2] && !this.keyDownPlayer2[3])) {
-                player2.setVelocityX(0.0);
+                player2.setVelocity(0, player2.getVelocity().getY());
             } else if (this.keyDownPlayer2[3]) {
-                player2.setVelocityX(8.0);
+                player2.setVelocity(8, player2.getVelocity().getY());
             } else {
-                player2.setVelocityX(-8.0);
+                player2.setVelocity(-8, player2.getVelocity().getY());
             }
             if (this.keyDownPlayer2[4]) {
                 if(p2ShotReady) {
-                    game.getBullets().add(new Bullet(player2.getPosition().getX(),player2.getPosition().getY() + (player2.getHitbox().getHeight() / 2),player2.getID()));                    
+                    game.getBullets().add(new Bullet(player2.getPosition().getX(),player2.getPosition().getY() + (player2.getHitbox().height / 2),player2.getID()));                    
                     p2ShotReady=false;
                     p2ShotCD = 20;
                 }
