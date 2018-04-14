@@ -37,7 +37,7 @@ public final class SpecialEffect extends Entity {
      * @param lifetime how much this entity will last for
      */
     public SpecialEffect(final ID id, final Pair<Integer, Integer> position, final int lifetime) {
-        super(id, position);
+        super(position, 0, 0, id);
         this.lifetime = lifetime;
     }
 
