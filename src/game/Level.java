@@ -8,18 +8,11 @@ public class Level implements InterfaceLevel{
 	private int level = 1;
 	private int nEnemy = 2;
 	private int nObstacle = 1;
-	//private int randomNumber;
-	//private Random random;
-	//private Map<Integer,Boolean> randomMap;
-	//private ID id;
 	private final ObstacleFactory asteroits;
 	
 	public Level (final GameImpl game) {
 		this.game = game;
-		//random = new Random();
-		//randomMap = new HashMap<>();
 		asteroits = new ObstacleFactoryImpl();
-		//completeMap();
 		createEnemies(nEnemy);
 		createObstacles(nObstacle);
 	}
@@ -27,8 +20,8 @@ public class Level implements InterfaceLevel{
 	@Override
 	public void nextLevel() {
 		level++;
-		nEnemy ++;
-		nObstacle ++;
+		nEnemy++;
+		nObstacle++;
 		createEnemies(nEnemy);
 		createObstacles(nObstacle);
 		game.getPlayer().get(0).resetPosition();
@@ -66,46 +59,4 @@ public class Level implements InterfaceLevel{
 		nEnemy = 3;
 		nObstacle = 4;
 	}
-	/*private ID randomObstacles(int level) {
-		do {
-			randomNumber = random.nextInt(8 + 1);
-		} while(randomMap.get(randomNumber));
-		doneMap(randomNumber);
-		switch(randomNumber) {
-		case 1: id = ID.SIM_OBSTACLE;
-			break;
-		case 2: id = ID.MOV_OBSTACLE;
-			break;
-		case 3: id = ID.VUL_OBSTACLE;
-			break;
-		case 4: id = ID.MUL_OBSTACLE;
-			break;
-		case 5: id = ID.MUL_VUL_OBSTACLE;
-			break;
-		case 6: id = ID.VUL_MOV_OBSTACLE;
-			break;
-		case 7: id = ID.MUL_MOV_OBSTACLE;
-			break;
-		case 8: id = ID.MUL_VUL_MOV_OBSTACLE;
-			break;
-		default: 
-			break;
-		}
-		return id;
-		
-	}*/
-	
-	/*private void completeMap() {
-		for (int i = 5; i <= 12; i++) {
-			randomMap.put(i, false);
-		}
-	}
-	
-	private void doneMap(int i) {
-		randomMap.replace(i, true);
-	}
-	
-	private void resetMap() {
-		randomMap.clear();
-	}*/
 }

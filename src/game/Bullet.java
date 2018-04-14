@@ -1,8 +1,6 @@
 package game;
 
 import java.awt.Rectangle;
-import java.awt.Window;
-import java.awt.geom.Rectangle2D;
 
 import utilities.Pair;
 import view.ViewImpl;
@@ -20,13 +18,13 @@ public class Bullet extends Entity{
 	 * @param y
 	 * @param owner
 	 */
-	public Bullet(final Double x, final Double y, final ID owner) {
-		super(new Pair<Double, Double>(x,y),0,-5,ID.BULLET);
+	public Bullet(final Integer x, final Integer y, final ID owner) {
+		super(new Pair<Integer, Integer>(x,y),0,-5,ID.BULLET);
 		if(owner==ID.PLAYER2) {
-			setVelocityY(getVelocity().getY() * -1);
+			setVelocity(getVelocity().getX(), getVelocity().getY() * -1);
 		}
 		this.owner=owner;
-		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 20, this.getPosition().getY() - 20, WIDTH, HEIGHT));
+		setHitbox(new Rectangle(this.getPosition().getX() - 20, this.getPosition().getY() - 20, WIDTH, HEIGHT));
 	}
 	/**
 	 * alternative constructor.
@@ -36,8 +34,8 @@ public class Bullet extends Entity{
 	 * @param velY
 	 * @param owner
 	 */
-	public Bullet(final Double x, final Double y, final float velX, final float velY, final ID owner){
-		super(new Pair<Double, Double>(x,y), velX, velY, ID.BULLET);
+	public Bullet(final Integer x, final Integer y, final int velX, final int velY, final ID owner){
+		super(new Pair<Integer, Integer>(x,y), velX, velY, ID.BULLET);
 		this.owner=owner;
 	}
 	
@@ -57,19 +55,12 @@ public class Bullet extends Entity{
 	public void update() {
         getPosition().setX(getPosition().getX() + getVelocity().getX());
         getPosition().setY(getPosition().getY() + getVelocity().getY());
-        setHitbox(new Rectangle2D.Double(this.getPosition().getX() - 10, this.getPosition().getY() - 10, 20, 20));	
+        setHitbox(new Rectangle(this.getPosition().getX() - 10, this.getPosition().getY() - 10, 20, 20));	
         if(this.getPosition().getY() == ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0) {
         	this.setDead();
         }
 	
 }
-	/**
-	 * returns the current position of the bullet.
-	 */
-	public Pair<Double, Double> getPosition() {
-		return super.getPosition();
-	}
-
 
 	/**
 	 *sets the bullet to dead when it collides.

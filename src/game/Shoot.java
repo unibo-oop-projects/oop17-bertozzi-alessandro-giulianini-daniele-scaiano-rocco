@@ -8,52 +8,47 @@ import view.ViewImpl;
 
 public class Shoot extends Entity implements InterfaceShoot{
 	
-	private static final ID id = ID.SHOOT;
+	private final static ID id = ID.SHOOT;
 	private DirEnemy dir;
-	private Double posX;
-	private Double posY;
-	private Double velX;
-	private Double velY;
-	private static final Double stdVel = 2.0;
+	private Pair<Integer, Integer> vel;
+	private final int stdVel = 2;
 	private final GameImpl game;
-	private final static int HIT = 10;
+	private final int HIT = 10;
 
-	public Shoot(final Double enemyX, final Double enemyY, final DirEnemy dir, final GameImpl game) {
-		super(new Pair<Double,Double>(enemyX, enemyY) , 0, 0, id);
+	public Shoot(final Integer enemyX, final Integer enemyY, final DirEnemy dir, final GameImpl game) {
+		super(new Pair<Integer, Integer>(enemyX, enemyY) , 0, 0, id);
 		this.dir = dir;
-		this.posX = enemyX;
-		this.posY = enemyY;
 		this.game = game;
 		whichVelocity();
-		setVelocity(velX, velY);
+		setVelocity(vel.getX(), vel.getY());
 		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
 	}
 	
 	private void whichVelocity() {
 		switch(dir) {
-			case UP: velX = 0.0;
-			velY = stdVel;
+			case UP: vel.setX(0);
+			vel.setY(stdVel);
 				break;
-			case DOWN: velX = 0.0;
-			velY = - stdVel;
+			case DOWN: vel.setX(0);
+			vel.setY(- stdVel);
 				break;
-			case LEFT: velX = - stdVel;
-			velY = 0.0;
+			case LEFT: vel.setX(- stdVel);
+			vel.setY(0);
 				break;
-			case RIGHT: velX = stdVel;
-			velY = 0.0;
+			case RIGHT: vel.setX(stdVel);
+			vel.setY(0);
 				break;
-			case U_R: velX = stdVel;
-			velY = stdVel;
+			case U_R: vel.setX(stdVel);
+			vel.setY(stdVel);
 				break;
-			case U_L: velX = - stdVel;
-			velY = stdVel;
+			case U_L: vel.setX(- stdVel);
+			vel.setY(stdVel);
 				break;
-			case D_R: velX = stdVel;
-			velY = - stdVel;
+			case D_R: vel.setX(stdVel);
+			vel.setY(- stdVel);
 				break;
-			case D_L: velX = - stdVel;
-			velY = - stdVel;
+			case D_L: vel.setX(- stdVel);
+			vel.setY(- stdVel);
 				break;
 			default: 
 				break;
@@ -63,11 +58,9 @@ public class Shoot extends Entity implements InterfaceShoot{
 	@Override
 	public void update() {
 		whichVelocity();
-		posX += velX;
-		posY += velY;
-		setPosition(new Pair<Double, Double>(posX, posY));
+		this.setPosition(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY());
 		setHitbox(new Rectangle2D.Double(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
-		if(this.posY >= ViewImpl.SCREEN_HEIGHT||this.posY < 0||this.posX >= ViewImpl.SCREEN_WIDTH||this.posX < 0) {
+		if(this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT||this.getPosition().getY() < 0||this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH||this.getPosition().getX() < 0) {
 			this.setDead();
 		}
 	}
