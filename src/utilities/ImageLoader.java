@@ -52,9 +52,12 @@ public final class ImageLoader {
     public static Image loadBackground(final String windowCurrentlyDisplayed) {
         final String path;
         switch (windowCurrentlyDisplayed) {
-        case EndScreen.TITLE : path = "res\\lose.gif";
+        case EndScreen.TITLE : path = "res\\supernova.gif";
         break;
         default :              path = "res\\background.jpg";
+        }
+        if (path.endsWith("gif")) {
+            return new ImageIcon(path).getImage();
         }
         addIfNotPresent(path);
         return IMAGES.get(path);
