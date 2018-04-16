@@ -11,7 +11,7 @@ import view.ViewImpl;
  * @author Cicciopalla
  *
  */
-public class Player extends Entity{
+public class Player extends Entity {
 	
 	private static final int DAMAGEMULTIPLIER = 5;
 	private static final int SHOTDAMAGE = 5;
