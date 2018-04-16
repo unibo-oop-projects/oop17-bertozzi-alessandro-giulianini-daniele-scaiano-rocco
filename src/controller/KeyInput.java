@@ -15,8 +15,6 @@ public class KeyInput extends KeyAdapter{
 	private boolean [] keyDownPlayer2 = new boolean[5];
 	private boolean p1ShotReady = true;
     private boolean p2ShotReady = true;
-    private int p1ShotCD = 0;
-    private int p2ShotCD = 0;
 	private boolean isPaused = false;
 	Game game;
 	Controller controller;
@@ -127,7 +125,7 @@ public class KeyInput extends KeyAdapter{
             if(p1ShotReady) {
                 game.getBullets().add(new Bullet(player1.getPosition().getX(),player1.getPosition().getY() - (player1.getHitbox().height / 2),player1.getID()));
                 p1ShotReady=false;
-                p1ShotCD = 20;
+                player1.setShotCD(20);
             }
         }
         if (game.getPlayer().size() >= 2) {
@@ -150,20 +148,20 @@ public class KeyInput extends KeyAdapter{
                 if(p2ShotReady) {
                     game.getBullets().add(new Bullet(player2.getPosition().getX(),player2.getPosition().getY() + (player2.getHitbox().height / 2),player2.getID()));                    
                     p2ShotReady=false;
-                    p2ShotCD = 20;
+                    player2.setShotCD(20);
+                }
+            }
+            if(!p2ShotReady) {
+            	player2.setShotCD(player2.getShotCD()-1);  
+                if(player2.getShotCD()<=0) {
+                    p2ShotReady=true;
                 }
             }
         }
         if(!p1ShotReady) {
-            p1ShotCD--;
-            if(p1ShotCD<=0) {
+            player1.setShotCD(player1.getShotCD()-1);
+            if(player1.getShotCD()<=0) {
                 p1ShotReady=true;
-            }
-        }
-        if(!p2ShotReady) {
-            p2ShotCD--;     
-            if(p2ShotCD<=0) {
-                p2ShotReady=true;
             }
         }
     }

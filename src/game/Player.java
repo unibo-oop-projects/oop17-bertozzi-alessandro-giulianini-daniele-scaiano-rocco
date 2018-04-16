@@ -10,6 +10,8 @@ public class Player extends Entity{
 	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 10;
 	private static final int HEIGHT = WIDTH;
 	private int health = 100;
+	private int shootCD;
+	private int shield=0;
 	
 	private final GameImpl game;	
 	
@@ -59,7 +61,16 @@ public class Player extends Entity{
 	
 	public void collide(final Entity entity) {
 		if(game.getMode() == GameMode.SINGLEPLAYER) {
-			this.health -= 5 * game.getLevel();
+			if(this.shield==0) {
+				this.health -= 5 * game.getLevel();
+			} else if(this.shield>0&&this.shield<5*game.getLevel()) {
+				int tempDamageOverShieldValue=5*game.getLevel()-this.shield;
+				this.health-=tempDamageOverShieldValue;
+				this.shield=0;
+			} else {
+				this.shield-=5*game.getLevel();
+			}
+			
 		} else {
 			this.health -= 20;
 		}
@@ -74,4 +85,38 @@ public class Player extends Entity{
 	public void resetPosition() {
 		this.setPosition(new Pair<Integer, Integer>(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 2));
 	}
+	
+	/**
+	 * setter for the health value.
+	 * @param hps
+	 */
+	public void setHealth(int hps) {
+		this.health=hps;
+	}
+	
+	/**
+	 * setter for the shooting cd.
+	 * @param cd
+	 */
+	public void setShotCD(int cd) {
+		this.shootCD=cd;
+	}
+	
+	/**
+	 * getter for the shooting cd.
+	 * @return
+	 */
+	public int getShotCD() {
+		return this.shootCD;
+	}
+	
+	/**
+	 * setter for the shield.
+	 * @param shieldAmount
+	 */
+	public void setShield(int shieldAmount) {
+		this.shield=shieldAmount;
+	}
+	
+	
 }
