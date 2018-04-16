@@ -128,5 +128,13 @@ public class Player extends Entity {
 		this.shield = shieldAmount;
 	}
 	
+	/**
+	 * getter for the shield.
+	 * @return shield.
+	 */
+	public int getShield() {
+		return this.shield;
+	}
+	
 	
 }
