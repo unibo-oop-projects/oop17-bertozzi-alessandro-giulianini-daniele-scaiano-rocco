@@ -1,14 +1,14 @@
 package game;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
+import game.buffs.GlobalPowerUp;
+import game.buffs.PlayerPowerUp;
 
 /**
  * 
@@ -28,11 +28,13 @@ public final class GameImpl implements Game {
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private KeyInput input;
-    //AGGIUNTA DA SCAIANO
     private final InterfaceLevel level;
     private final Optional<List<Shoot>> shoots;
+    private final List<PlayerPowerUp> playerPowerUps;
+    private Optional<GlobalPowerUp> globalPowerUp;
     private int score;
-    //private int level;
+    private boolean freeze;
+
     /**
      * @param mode the gamemode chosen
      */
@@ -42,7 +44,10 @@ public final class GameImpl implements Game {
         this.state = GameState.RUNNING;
         this.bullets = new ArrayList<>();
         this.score = 0;
+        this.freeze = false;
         this.player1 = new Player(ID.PLAYER, this);
+        this.playerPowerUps = new ArrayList<>();
+        this.globalPowerUp = Optional.empty();
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
             this.enemies = Optional.empty();
@@ -60,21 +65,22 @@ public final class GameImpl implements Game {
 
     @Override
     public void update() {
-        if (this.input == null) {
-            System.exit(1);
-        }
         this.input.update();
         this.player1.update();
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2.get().update();
         }
-        if (this.mode.equals(GameMode.SINGLEPLAYER)) {
+        if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
             this.enemies.get().forEach(e -> e.update());
             this.asteroids.get().forEach(a -> a.update());
             this.shoots.get().forEach(s -> s.update());
         }
+        if (this.mode.equals(GameMode.SINGLEPLAYER) && this.globalPowerUp.isPresent()) {
+            this.globalPowerUp.get().update();
+        }
         this.bullets.forEach(b -> b.update());
-//        this.effects.forEach(e -> e.update());
+        this.effects.forEach(e -> e.update());
+        this.playerPowerUps.forEach(pu -> pu.update());
     }
  
     /**
@@ -92,6 +98,12 @@ public final class GameImpl implements Game {
         this.bullets.clear();
         this.shoots.get().clear();
         this.enemies.get().clear();
+        this.playerPowerUps.stream().filter(pu -> pu.isActivated()).forEach(pu -> pu.reset());
+        this.playerPowerUps.clear();
+        if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isActivated()) {
+            this.globalPowerUp.get().reset();
+        }
+        this.globalPowerUp = Optional.empty();
     }
 
     @Override
@@ -110,6 +122,10 @@ public final class GameImpl implements Game {
         }
         if (this.shoots.isPresent()) {
             temp.addAll(this.shoots.get());
+        }
+        temp.addAll(this.playerPowerUps);
+        if (this.globalPowerUp.isPresent()) {
+            temp.add(globalPowerUp.get());
         }
         return temp;
     }
@@ -135,6 +151,10 @@ public final class GameImpl implements Game {
                 b.collide(this.player2.get());
                 player2.get().collide(b);
             });
+            this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player2.get().getHitbox())).forEach(pu -> {
+                pu.collide(this.player2.get());
+                player2.get().collide(pu);
+            });
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
             this.enemies.get().stream().filter(e -> e.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
@@ -145,19 +165,27 @@ public final class GameImpl implements Game {
                 e.collide(this.player1);
                 player1.collide(e);
             });
-            for (int i = 0; i < this.enemies.get().size(); i++) {
-                for (int j = 0; j < this.bullets.size(); j++) {
-                    if (this.enemies.get().get(i).getHitbox().intersects(this.bullets.get(j).getHitbox())) {
-                        this.enemies.get().get(i).collide(this.bullets.get(j));
-                        this.bullets.get(j).collide(this.enemies.get().get(i));
-                    }
-                }
-            }
+            this.enemies.get().forEach(e -> this.bullets.stream()
+                    .filter(b -> b.getHitbox().intersects(e.getHitbox()))
+                    .forEach(b -> {
+                        b.collide(e);
+                        e.collide(b);
+                    }));
             this.shoots.get().stream().filter(s -> s.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
                 e.collide(this.player1);
                 player1.collide(e);
             });
+            if (this.globalPowerUp.isPresent()) {
+                if (this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
+                    this.globalPowerUp.get().collide(this.player1);
+                    this.globalPowerUp.get().setGame(this);
+                }
+            }
         }
+        this.playerPowerUps.stream().filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
+            pu.collide(this.player1);
+            player1.collide(pu);
+        });
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;
         } else if (this.mode.equals(GameMode.SINGLEPLAYER)) {
@@ -206,40 +234,65 @@ public final class GameImpl implements Game {
         }
         return players;
     }
+
     @Override
     public List<Bullet> getBullets() {
         return this.bullets;
     }
+
     @Override
     public boolean player1Won() {
         return !this.player1.isDead();
     }
 
-    @Override
-    public void setInput(KeyInput input) {
-        this.input = input;
-    }
-    
     /**
      * @return the list of enemies in the game
      */
-    public Optional<List<Enemy>> getEnemies(){
-    	return this.enemies;
+    public Optional<List<Enemy>> getEnemies() {
+        return this.enemies;
     }
-    
+
     /**
      * @return the list of enemies's shoots in the game
      */
-    public List<Shoot> getShoots(){
+    public List<Shoot> getShoots() {
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
             return this.shoots.get();
         } else {
             return null;
         }
     }
-    
-    public List<Obstacle> getObstacles(){
-    	return this.asteroids.get();
+
+    /**
+     * @return the list of obstacles currently in game
+     */
+    public List<Obstacle> getObstacles() {
+        return this.asteroids.get();
     }
-     
+
+    /**
+     * @return the list of playerPowerUps
+     */
+    public List<PlayerPowerUp> getPlayerPowerUps() {
+        return this.playerPowerUps;
+    }
+
+    /**
+     * @param globalPowerUp the powerUp that has spawned
+     */
+    public void setGlobalPowerUp(final GlobalPowerUp globalPowerUp) {
+        this.globalPowerUp = Optional.ofNullable(globalPowerUp);
+    }
+
+    /**
+     * Sets or unsets freeze.
+     */
+    public void setFreeze() {
+        this.freeze = !this.freeze;
+    }
+
+    @Override
+    public void setInput(final KeyInput input) {
+        this.input = input;
+    }
 }

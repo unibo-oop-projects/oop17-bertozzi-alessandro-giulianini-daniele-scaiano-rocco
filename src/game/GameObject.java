@@ -1,44 +1,53 @@
 package game;
 
-import java.awt.Dimension;
-import java.awt.geom.Rectangle2D;
+import java.awt.Rectangle;
 
 import utilities.Pair;
 
 /**
- *
+ * The interface for every object present in the game.
  */
 public interface GameObject {
+
     /**
-     * The default hitbox for an entity.
-     */
-    Dimension DEFAULT_HITBOX = new Dimension(10, 10);
-    /**
-     * The method that updates the status of the entity.
+     * The method that updates the status of the object.
      */
     void update();
+
     /**
-     * @return the hitbox of the entity
+     * @return the hitbox of the object
      */
-    Rectangle2D getHitbox();
+    Rectangle getHitbox();
+ 
     /**
-     * @param hitbox the new hitbox of the entity
-     */
-    void setHitbox(Rectangle2D hitbox);
-    /**
-     * @return the current position of this entity
-     */
-    Pair<Double, Double> getPosition();
-    /**
-     * @return whether this entity is dead
+     * @return whether this object is dead
      */
     boolean isDead();
+ 
     /**
-     * Sets this entity as dead.
+     * @return the current position of this object
      */
-    void setDead();
+    Pair<Integer, Integer> getPosition();
+
     /**
-     * @return the id of the entity
+     * @return the id of the object
      */
     ID getID();
+
+    /**
+     * Sets the hitbox of this object.
+     * @param hitbox the new hitbox of the object
+     */
+    void setHitbox(Rectangle hitbox);
+
+    /**
+     * Sets this object as dead.
+     */
+    void setDead();
+
+    /**
+     * Sets the position of this object.
+     * @param position the new position of the object
+     */
+    void setPosition(Pair<Integer, Integer> position);
 }

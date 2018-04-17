@@ -42,6 +42,7 @@ public final class GameWindow extends JPanel {
     public GameWindow(final GameMode mode, final KeyInput input) {
         this.objects = Collections.synchronizedList(new LinkedList<>());
         this.setFocusable(true);
+        this.setDoubleBuffered(true);
         this.hud = mode.equals(GameMode.SINGLEPLAYER) ? new SinglePlayerDisplay() : new MultiPlayerDisplay();
         this.setPreferredSize(new Dimension(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
         this.add(this.hud);

@@ -5,7 +5,7 @@ import utilities.Pair;
 /**
  *
  */
-public final class SpecialEffect extends PassiveEntity {
+public final class SpecialEffect extends Entity {
 
     /**
      * This enum identifies the different types of Explosions in the game.
@@ -36,8 +36,8 @@ public final class SpecialEffect extends PassiveEntity {
      * @param position 
      * @param lifetime how much this entity will last for
      */
-    public SpecialEffect(final ID id, final Pair<Double, Double> position, final int lifetime) {
-        super(id, position);
+    public SpecialEffect(final ID id, final Pair<Integer, Integer> position, final int lifetime) {
+        super(position, 0, 0, id);
         this.lifetime = lifetime;
     }
 
@@ -47,5 +47,9 @@ public final class SpecialEffect extends PassiveEntity {
         if (this.lifetime <= 0) {
             this.setDead();
         }
+    }
+
+    @Override
+    public void collide(final Entity entity) {
     }
 }

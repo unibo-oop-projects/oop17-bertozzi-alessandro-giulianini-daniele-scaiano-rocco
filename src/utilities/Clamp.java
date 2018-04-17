@@ -12,7 +12,7 @@ public final class Clamp {
      * @param max The maximum value
      * @return The clamped value
      */
-    public static double clamp(final double var, final double min, final double max) {
+    public static int clamp(final int var, final int min, final int max) {
         return var < min ? min : (var > max ? max : var);
     }
 }

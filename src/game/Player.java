@@ -1,33 +1,41 @@
+
 package game;
 
 import java.awt.Rectangle;
-import java.awt.geom.Rectangle2D;
 import utilities.Clamp;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class Player extends Entity{
+/**
+ * creation of the player class extending entity.
+ * @author Cicciopalla
+ *
+ */
+public class Player extends Entity {
 	
+	private static final int DAMAGEMULTIPLIER = 5;
+	private static final int SHOTDAMAGE = 5;
 	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 10;
 	private static final int HEIGHT = WIDTH;
 	private int health = 100;
+	private int shootCD;
+	private int shield = 0;
 	
 	private final GameImpl game;	
 	
-	
 	/**
-	 * standard constructor for the class player.
+	 * standard constructor for player class.
 	 * @param id
 	 * @param game
 	 */
 	public Player(final ID id, final GameImpl game) {
-	    super(new Pair <Double, Double> (ViewImpl.SCREEN_WIDTH / 2.0, ViewImpl.SCREEN_HEIGHT / 4.0 * 3.0), 0, 0, id);
+	    super(new Pair<Integer, Integer>(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 4 * 3), 0, 0, id);
 	    if (id == ID.PLAYER2) {
-	        this.getPosition().setX(ViewImpl.SCREEN_WIDTH / 2.0);
-	        this.getPosition().setY(ViewImpl.SCREEN_HEIGHT / 4.0);
+	        this.getPosition().setX(ViewImpl.SCREEN_WIDTH / 2);
+	        this.getPosition().setY(ViewImpl.SCREEN_HEIGHT / 4);
 	    }
 	    this.game = game;
-	    setHitbox(new Rectangle2D.Double(this.getPosition().getX(), this.getPosition().getY(), WIDTH, HEIGHT));
+	    setHitbox(new Rectangle(this.getPosition().getX(), this.getPosition().getY(), WIDTH, HEIGHT));
 	}
 	
 	
@@ -37,34 +45,46 @@ public class Player extends Entity{
 	public void update() {
 	    this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
 	    this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
-	    this.getPosition().setX(Clamp.clamp(this.getPosition().getX(), WIDTH / 2, (double) ViewImpl.SCREEN_WIDTH - WIDTH / 2));
-	    if(game.getMode() == GameMode.MULTIPLAYER) {
+	    this.getPosition().setX(Clamp.clamp(this.getPosition().getX(), WIDTH / 2, ViewImpl.SCREEN_WIDTH - WIDTH / 2));
+	    if (game.getMode() == GameMode.MULTIPLAYER) {
 	    	if (this.getID() == ID.PLAYER) {
-		        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), (double) ViewImpl.SCREEN_HEIGHT / 2 + HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
+		        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), ViewImpl.SCREEN_HEIGHT / 2 + HEIGHT / 2, ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
 		    } else {
-		        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT / 2 - HEIGHT / 2));
+		        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, ViewImpl.SCREEN_HEIGHT / 2 - HEIGHT / 2));
 		    }
 	    } else {
-	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, (double) ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
+	        this.getPosition().setY(Clamp.clamp(this.getPosition().getY(), HEIGHT / 2, ViewImpl.SCREEN_HEIGHT - HEIGHT / 2));
 	    }
-	    this.setHitbox(new Rectangle2D.Double(this.getPosition().getX() - WIDTH / 2, this.getPosition().getY() - HEIGHT / 2, WIDTH, HEIGHT));
+	    this.setHitbox(new Rectangle(this.getPosition().getX() - WIDTH / 2, this.getPosition().getY() - HEIGHT / 2, WIDTH, HEIGHT));
 	}
 	
 	/**
 	 * returns the hps of the current player.
-	 * @return
+	 * @return health
 	 */
 	public int getHealth() {
 	    return this.health;
 	}
 	
+	/**
+	 * does stuffs if the collide metod is invoked.
+	 * @param entity
+	 */
 	public void collide(final Entity entity) {
-		if(game.getMode() == GameMode.SINGLEPLAYER) {
-			this.health -= 5*game.getLevel();
+		if (game.getMode() == GameMode.SINGLEPLAYER) {
+			if (this.shield == 0) {
+				this.health -= DAMAGEMULTIPLIER * game.getLevel();
+			} else if (this.shield > 0 && this.shield < DAMAGEMULTIPLIER * game.getLevel()) {
+				int tempDamageOverShieldValue = DAMAGEMULTIPLIER * game.getLevel() - this.shield;
+				this.health -= tempDamageOverShieldValue;
+				this.shield = 0;
+			} else {
+				this.shield -= DAMAGEMULTIPLIER * game.getLevel();
+			}
 		} else {
-			this.health -= 20;
+			this.health -= SHOTDAMAGE;
 		}
-		if(this.health <= 0) {
+		if (this.health <= 0) {
 			this.setDead();
 		}
 	}
@@ -73,6 +93,48 @@ public class Player extends Entity{
 	 * resets the position of the player when a the level is changed.
 	 */
 	public void resetPosition() {
-		this.setPosition(new Pair<Double, Double>(ViewImpl.SCREEN_WIDTH / 2.0, ViewImpl.SCREEN_HEIGHT / 2.0));
+		this.setPosition(new Pair<Integer, Integer>(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 2));
 	}
+	
+	/**
+	 * setter for the health value.
+	 * @param hps
+	 */
+	public void setHealth(final int hps) {
+		this.health = hps;
+	}
+	
+	/**
+	 * setter for the shooting cd.
+	 * @param cd
+	 */
+	public void setShotCD(final int cd) {
+		this.shootCD = cd;
+	}
+	
+	/**
+	 * getter for the shooting cd.
+	 * @return shootCD
+	 */
+	public int getShotCD() {
+		return this.shootCD;
+	}
+	
+	/**
+	 * setter for the shield.
+	 * @param shieldAmount
+	 */
+	public void setShield(int shieldAmount) {
+		this.shield = shieldAmount;
+	}
+	
+	/**
+	 * getter for the shield.
+	 * @return shield.
+	 */
+	public int getShield() {
+		return this.shield;
+	}
+	
+	
 }
