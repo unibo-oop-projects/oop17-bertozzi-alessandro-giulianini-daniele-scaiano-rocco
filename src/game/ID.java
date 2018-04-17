@@ -31,13 +31,13 @@ public enum ID {
     /**{@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
     BNC_OBSTACLE,
     /**{@link ObstacleDecorator.InflatingObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
-    ACC_BNC_OBSTACLE,
+    INF_BNC_OBSTACLE,
     /**{@link ObstacleDecorator.InflatingObstacle}} {@link Obstacle.SimpleObstacle}.*/
     INF_OBSTACLE,
     /**{@link ObstacleDecorator.TimeLimitedDamageObstacle} {@link ObstacleDecorator.InflatingObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
     TML_INF_BNC_OBSTACLE,
     /**{@link ObstacleDecorator.TimeLimitedDamageObstacle} {@link ObstacleDecorator.InflatingObstacle} {@link Obstacle.SimpleObstacle}.*/
-    TML_ACC_OBSTACLE,
+    TML_INF_OBSTACLE,
     /**{@link ObstacleDecorator.TimeLimitedObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
     TML_BNC_OBSTACLE,
     /**{@link ObstacleDecorator.TimeLimitedObstacle} {@link Obstacle.SimpleObstacle}.*/
