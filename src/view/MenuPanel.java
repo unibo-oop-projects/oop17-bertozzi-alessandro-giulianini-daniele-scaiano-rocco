@@ -53,7 +53,7 @@ public class MenuPanel extends GamePanel {
         this.prepareButton("Close", this).addActionListener(e -> {
             if (this.type == MenuType.Pause) {
                 System.out.println("no pmd");
-                //this.view.getController().abortGameLoop();
+                this.getView().getController().abortGameLoop();
                 //new EndScreen().display();
             }
             Runtime.getRuntime().exit(0);        //System.exit(0);
@@ -62,10 +62,10 @@ public class MenuPanel extends GamePanel {
 
     private void displayInstructionPanel() {
         //this.view.getController().getInstructions() ??
-        JOptionPane.showMessageDialog(this, "Player 1 will be able to move by pressing " + 
-                "the arrow keys." + 
-                "\nPlayer 2 will be able to move by pressing" + 
-                "the W,A,S,D keys.");
+        JOptionPane.showMessageDialog(this, "Player 1 will be able to move by pressing " 
+                + "the arrow keys." 
+                + "\nPlayer 2 will be able to move by pressing" 
+                + "the W,A,S,D keys.");
     }
 
 }
