@@ -127,8 +127,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         final int radius = this.getRandomRadius();
         final Pair<Integer, Integer> position = this.getRandomGameSpaceLocation();
         final int distance = distanceCoefficient * radius;
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX().intValue(), position.getY().intValue()), vx, vy, radius)));      //centro
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX().intValue(), (position.getY() + distance).intValue()), vx, vy, radius)));     //sopra
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, radius)));      //centro
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() + distance), vx, vy, radius)));     //sopra
         list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() - distance, position.getY()), vx, vy, radius)));     //sx
         list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() + distance, position.getY()), vx, vy, radius)));     //dx
         list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() - distance), vx, vy, radius)));     //sotto
