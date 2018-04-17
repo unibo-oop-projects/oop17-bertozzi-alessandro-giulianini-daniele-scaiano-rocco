@@ -54,7 +54,7 @@ public abstract class Obstacle extends Entity {
          * @param velocityY velocityY of the Obstacle instance.
          * @param sideLength length of the side of the hitBox of the obstacle to be created.
          */
-        public SimpleObstacle(final Pair<Double, Double> position, final double velocityX, final double velocityY, final int sideLength) {
+        public SimpleObstacle(final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final int sideLength) {
             super(position, velocityX, velocityY, sideLength, ID.SMP_OBSTACLE);
         }
         /**
