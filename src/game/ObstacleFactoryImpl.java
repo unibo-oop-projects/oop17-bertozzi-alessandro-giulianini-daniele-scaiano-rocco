@@ -122,20 +122,20 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     public List<Obstacle> createObstaclesShower() {
         final int distanceCoefficient = 5;
         final List<Obstacle> list = new ArrayList<>();
-        final double vx = this.getRandomVelocity();
-        final double vy = this.getRandomVelocity();
+        final int vx = this.getRandomVelocity();
+        final int vy = this.getRandomVelocity();
         final int radius = this.getRandomRadius();
         final Pair<Double, Double> position = this.getRandomGameSpaceLocation();
         final int distance = distanceCoefficient * radius;
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX(), position.getY()), vx, vy, radius)));      //centro
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX(), position.getY() + distance), vx, vy, radius)));     //sopra
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX() - distance, position.getY()), vx, vy, radius)));     //sx
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX() + distance, position.getY()), vx, vy, radius)));     //dx
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Double, Double>(position.getX(), position.getY() - distance), vx, vy, radius)));     //sotto
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, radius)));      //centro
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() + distance), vx, vy, radius)));     //sopra
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() - distance, position.getY()), vx, vy, radius)));     //sx
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() + distance, position.getY()), vx, vy, radius)));     //dx
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() - distance), vx, vy, radius)));     //sotto
         return list;
     }
 
-    private Double getRandomVelocity() {
+    private Integer getRandomVelocity() {
         return this.velocities.next();
     }
 
