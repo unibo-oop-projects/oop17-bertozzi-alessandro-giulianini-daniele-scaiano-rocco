@@ -57,7 +57,7 @@ abstract public class GamePanel extends JPanel {
 
     private void loadBackGround() {
         try {
-            this.background = ImageIO.read(new File("res/space-1728314_1920.jpg"));
+            this.background = ImageIO.read(new File("res/menuBackGround.jpg"));
         } catch (IOException e1) {
             JOptionPane.showMessageDialog(this, "error in loading image");
         }
