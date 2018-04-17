@@ -19,7 +19,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     private static final double MIN_VELOCITY = -8.0;
     private static final double MAX_VELOCITY = 8.0;
 
-    private final Iterator<Integer> radius = rd.ints(MIN_RADIUS, MAX_RADIUS).iterator();        //non so se perdo la deterministicità
+    private final Iterator<Integer> radius = rd.ints(MIN_RADIUS, MAX_RADIUS).iterator();
     private final Iterator<Double> velocities = rd.doubles(MIN_VELOCITY, MAX_VELOCITY).iterator();
 
 //    private static final double MAX_VELOCITY_SIMPLE_OBSTACLE = 0.9;      //da aggiustare con il gameLoop
@@ -56,7 +56,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     /** {@inheritDoc}*/
     @Override
     public Obstacle createAcceleratingObstacle() {
-            return new ObstacleDecorator.AcceleratingObstacle(
+            return new ObstacleDecorator.InflatingObstacle(
                     new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                 this.getRandomVelocity(),
                                                                                 this.getRandomVelocity(),
@@ -76,11 +76,11 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     /** {@inheritDoc}*/
     @Override
     public Obstacle createAcceleratingBouncingObstacle() {
-        return new ObstacleDecorator.AcceleratingObstacle(
+        return new ObstacleDecorator.InflatingObstacle(
                 new ObstacleDecorator.BouncingObstacle(
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomVelocity(),
+                                                                                /*this.getRandomVelocity()*/30.0,
+                                                                               /* this.getRandomVelocity()*/10.0,
                                                                                 this.getRandomRadius())));
     }
 
@@ -88,7 +88,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     @Override
     public Obstacle createTimeLimitedAcceleratingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                        new ObstacleDecorator.AcceleratingObstacle(
+                        new ObstacleDecorator.InflatingObstacle(
                             new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                             this.getRandomVelocity(),
                                                                                             this.getRandomVelocity(),
@@ -110,7 +110,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     @Override
     public Obstacle createTimeLimitedAcceleratingBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                new ObstacleDecorator.AcceleratingObstacle(
+                new ObstacleDecorator.InflatingObstacle(
                         new ObstacleDecorator.BouncingObstacle(
                                 new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                         this.getRandomVelocity(),
