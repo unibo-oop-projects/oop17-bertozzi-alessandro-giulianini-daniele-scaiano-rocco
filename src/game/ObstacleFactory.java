@@ -18,7 +18,7 @@ public interface ObstacleFactory {
     Obstacle createBouncingObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.AcceleratingObstacle} instance.
+     * @return a {@link ObstacleDecorator.InflatingObstacle} instance.
      */
     Obstacle createAcceleratingObstacle();
     /**
@@ -28,12 +28,12 @@ public interface ObstacleFactory {
     Obstacle createTimeLimitedObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.AcceleratingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
+     * @return a {@link ObstacleDecorator.InflatingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
     Obstacle createAcceleratingBouncingObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.AcceleratingObstacle} instance.
+     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.InflatingObstacle} instance.
      */
     Obstacle createTimeLimitedAcceleratingObstacle();
     /**
@@ -43,7 +43,7 @@ public interface ObstacleFactory {
     Obstacle createTimeLimitedBouncingObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.AcceleratingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
+     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.InflatingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
     Obstacle createTimeLimitedAcceleratingBouncingObstacle();
 
