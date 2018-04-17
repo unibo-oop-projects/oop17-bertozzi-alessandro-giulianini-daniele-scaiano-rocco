@@ -47,7 +47,7 @@ public enum ID {
     /**
      * What's left after an enemy dies.
      */
-    EXPLOSION, 
+    EFFECT, 
     /**
      * A powerUp.
      */
