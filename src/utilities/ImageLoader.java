@@ -32,7 +32,7 @@ public final class ImageLoader {
         break;
         case BASIC_ENEMY : path = "res\\enemy.png";
         break;
-        case ACC_BNC_OBSTACLE : path = "res\\asteroid01.png";
+        case ENL_BNC_OBSTACLE : path = "res\\asteroid01.png";
         break;
         case PLAYER : path = "res\\1stShip.png";
         break;
