@@ -20,7 +20,7 @@ public interface ObstacleFactory {
      * 
      * @return a {@link ObstacleDecorator.InflatingObstacle} instance.
      */
-    Obstacle createAcceleratingObstacle();
+    Obstacle createInflatingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle} instance.
@@ -30,12 +30,12 @@ public interface ObstacleFactory {
      * 
      * @return a {@link ObstacleDecorator.InflatingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createAcceleratingBouncingObstacle();
+    Obstacle createInflatingBouncingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.InflatingObstacle} instance.
      */
-    Obstacle createTimeLimitedAcceleratingObstacle();
+    Obstacle createTimeLimitedInflatingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
@@ -45,7 +45,7 @@ public interface ObstacleFactory {
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.InflatingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createTimeLimitedAcceleratingBouncingObstacle();
+    Obstacle createTimeLimitedInflatingBouncingObstacle();
 
     /**
      * @return a list filled with {@link Obstacle} with same velocity, size and type.
