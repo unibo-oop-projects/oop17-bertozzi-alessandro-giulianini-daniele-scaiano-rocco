@@ -1,4 +1,4 @@
-package game.buffs;
+package game;
 
 /**
  * A class used to count time synchronously with the gameLoop.

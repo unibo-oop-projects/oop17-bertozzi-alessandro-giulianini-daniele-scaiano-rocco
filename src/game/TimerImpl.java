@@ -1,4 +1,4 @@
-package game.buffs;
+package game;
 
 /**
  *
