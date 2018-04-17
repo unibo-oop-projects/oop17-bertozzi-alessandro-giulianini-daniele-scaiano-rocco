@@ -25,7 +25,7 @@ abstract public class GamePanel extends JPanel {
     //package private should be better
     public static final Dimension BUTTON_SIZE = new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 7);
 
-    public GamePanel(final ViewImpl view, final String title) {
+    public GamePanel(final View view, final String title) {
         super();
         this.view = view;
         this.title = title;
