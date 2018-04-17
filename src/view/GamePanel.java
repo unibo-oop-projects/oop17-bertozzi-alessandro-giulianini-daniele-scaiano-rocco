@@ -13,9 +13,6 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-//classe che contiene tutti gli aspetti comuni fra i vari screen:
-//stili dei caratteri, background e dimensioni
-
 abstract public class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
     private final View view;      //DA CAMBIARE a View (interfaccia)
