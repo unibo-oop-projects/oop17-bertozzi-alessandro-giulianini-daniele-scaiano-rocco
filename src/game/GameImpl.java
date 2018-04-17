@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
+import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
 
@@ -94,50 +95,18 @@ public final class GameImpl implements Game {
     }
 
     private void clearEntitiesLeft() {
-        this.asteroids.get().clear();
-        this.bullets.clear();
-        this.shoots.get().clear();
-        this.enemies.get().clear();
+        this.asteroids.get().forEach(a -> a.setDead());
+        this.bullets.forEach(b -> b.setDead());
+        this.shoots.get().forEach(s -> s.setDead());
+        this.enemies.get().forEach(e -> e.setDead());
+        this.effects.forEach(e -> e.setDead());
         this.playerPowerUps.stream().filter(pu -> pu.isActivated()).forEach(pu -> pu.reset());
-        this.playerPowerUps.clear();
+        this.playerPowerUps.forEach(pu -> pu.setDead());
         if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isActivated()) {
             this.globalPowerUp.get().reset();
+            this.globalPowerUp.get().setDead();
         }
-        this.globalPowerUp = Optional.empty();
-    }
-
-    @Override
-    public List<GameObject> getEntities() {
-        final List<GameObject> temp = new LinkedList<>();
-        temp.add(this.player1);
-        if (this.player2.isPresent()) {
-            temp.add(this.player2.get());
-        }
-        temp.addAll(this.bullets);
-        if (this.enemies.isPresent()) {
-            temp.addAll(this.enemies.get());
-        }
-        if (this.asteroids.isPresent()) {
-            temp.addAll(this.asteroids.get());
-        }
-        if (this.shoots.isPresent()) {
-            temp.addAll(this.shoots.get());
-        }
-        temp.addAll(this.playerPowerUps);
-        if (this.globalPowerUp.isPresent()) {
-            temp.add(globalPowerUp.get());
-        }
-        return temp;
-    }
-
-    @Override
-    public GameMode getMode() {
-        return this.mode;
-    }
-
-    @Override
-    public GameState getState() {
-        return this.state;
+        this.removeDeadEntities();
     }
 
     @Override
@@ -198,18 +167,57 @@ public final class GameImpl implements Game {
 
     private void removeDeadEntities() {
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-            List<Enemy> deadEnemies = this.enemies.get().stream()
-            .filter(e -> e.isDead())
-            .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
-//            .peek(e -> this.explosions.add(new SpecialEffect(ID.EXPLOSION, e.getPosition(), SpecialEffectType.Explosion.getLifetime())))
-            .collect(Collectors.toList());
+            final List<Enemy> deadEnemies = this.enemies.get().stream()
+                    .filter(e -> e.isDead())
+                    .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
+                    .peek(e -> this.effects.add(new SpecialEffect(ID.EFFECT, e.getPosition(), e.getHitbox(), SpecialEffectType.EXPLOSION)))
+                    .collect(Collectors.toList());
             deadEnemies.forEach(e -> this.enemies.get().remove(e));
-            List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).peek(a -> this.score += ASTEROID_DEAD).collect(Collectors.toList());
+            final List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).peek(a -> this.score += ASTEROID_DEAD).collect(Collectors.toList());
             deadObstacles.forEach(o -> this.asteroids.get().remove(o));
             this.shoots.get().removeIf(s -> s.isDead());
+            if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isDead()) {
+                this.globalPowerUp = Optional.empty();
+            }
         }
         this.bullets.removeIf(b -> b.isDead());
-//        this.effects.removeIf(e -> e.isDead());
+        this.playerPowerUps.removeIf(pu -> pu.isDead());
+        this.effects.removeIf(e -> e.isDead());
+    }
+
+    @Override
+    public List<Entity> getEntities() {
+        final List<Entity> temp = new LinkedList<>();
+        temp.add(this.player1);
+        if (this.player2.isPresent()) {
+            temp.add(this.player2.get());
+        }
+        temp.addAll(this.bullets);
+        if (this.enemies.isPresent()) {
+            temp.addAll(this.enemies.get());
+        }
+        if (this.asteroids.isPresent()) {
+            temp.addAll(this.asteroids.get());
+        }
+        if (this.shoots.isPresent()) {
+            temp.addAll(this.shoots.get());
+        }
+        temp.addAll(this.playerPowerUps);
+        if (this.globalPowerUp.isPresent()) {
+            temp.add(globalPowerUp.get());
+        }
+        temp.addAll(this.effects);
+        return temp;
+    }
+
+    @Override
+    public GameMode getMode() {
+        return this.mode;
+    }
+
+    @Override
+    public GameState getState() {
+        return this.state;
     }
 
     @Override
