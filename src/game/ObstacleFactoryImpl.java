@@ -55,7 +55,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createAcceleratingObstacle() {
+    public Obstacle createInflatingObstacle() {
             return new ObstacleDecorator.InflatingObstacle(
                     new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                 this.getRandomVelocity(),
@@ -75,7 +75,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createAcceleratingBouncingObstacle() {
+    public Obstacle createInflatingBouncingObstacle() {
         return new ObstacleDecorator.InflatingObstacle(
                 new ObstacleDecorator.BouncingObstacle(
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
@@ -86,7 +86,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedAcceleratingObstacle() {
+    public Obstacle createTimeLimitedInflatingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
                         new ObstacleDecorator.InflatingObstacle(
                             new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
@@ -108,7 +108,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedAcceleratingBouncingObstacle() {
+    public Obstacle createTimeLimitedInflatingBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
                 new ObstacleDecorator.InflatingObstacle(
                         new ObstacleDecorator.BouncingObstacle(
