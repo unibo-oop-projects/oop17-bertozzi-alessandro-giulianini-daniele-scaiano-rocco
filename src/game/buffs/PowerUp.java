@@ -2,21 +2,23 @@ package game.buffs;
 
 import java.awt.Rectangle;
 
+import controller.GameLoop;
 import game.Entity;
 import game.ID;
 import game.Player;
+import game.TimedEntity;
 import utilities.Pair;
 import view.ViewImpl;
 
 /**
  *
  */
-public abstract class PowerUp extends Entity {
+public abstract class PowerUp extends TimedEntity {
 
     /**
      * The standard lifetime of a powerUp.
      */
-    public static final int POWER_UP_LIFETIME = 600;
+    public static final int POWER_UP_LIFETIME = GameLoop.FPS * 10;
     /**
      * Width of a powerUp.
      */
@@ -27,7 +29,6 @@ public abstract class PowerUp extends Entity {
     public static final int HEIGHT = 50;
 
     private final PowerUpType type;
-    private Timer timer;
     private boolean activated;
     private Player player;
 
@@ -40,10 +41,9 @@ public abstract class PowerUp extends Entity {
 
      */
     public PowerUp(final ID id, final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final PowerUpType type) {
-        super(position, velocityX, velocityY, id);
+        super(position, velocityX, velocityY, id, POWER_UP_LIFETIME);
         this.type = type;
         this.activated = false;
-        this.timer = new TimerImpl(0);
     }
 
     @Override
@@ -55,8 +55,8 @@ public abstract class PowerUp extends Entity {
             this.bounce();
         } else {
             this.setState();
-            if (!this.timer.isEnded()) {
-                timer.tick();
+            if (!this.isEnded()) {
+                this.tick();
                 this.applyBuff();
             } else {
                 this.reset();
@@ -108,24 +108,10 @@ public abstract class PowerUp extends Entity {
         if (entity instanceof Player) {
             this.player = (Player) entity;
             this.activated = true;
-            this.timer = new TimerImpl(POWER_UP_LIFETIME);
+          
             this.setPosition(entity.getPosition());
             this.setHitbox(entity.getHitbox());
         }
-    }
-
-    /**
-     * Makes the timer tick. Must be called once every gameLoop cycle.
-     */
-    public final void tick() {
-        this.timer.tick();
-    }
-
-    /**
-     * @return whether the timer is ended
-     */
-    public final boolean isEnded() {
-        return this.timer.isEnded();
     }
 
     /**
@@ -140,13 +126,6 @@ public abstract class PowerUp extends Entity {
      */
     public final Player getEntityToBuff() {
         return this.player;
-    }
-
-    /**
-     * @return the time left until this powerUp expires
-     */
-    public final int getTimeLeft() {
-        return this.timer.getTimeLeft();
     }
 
     /**

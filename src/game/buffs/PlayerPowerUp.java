@@ -36,9 +36,13 @@ public final class PlayerPowerUp extends PowerUp {
         } else if (this.getType().equals(PowerUpType.SPEED_BOOST)) {
             player.setVelocity(player.getVelocity().getX() * this.strategy.multiplyEffect(STANDARD_SPEED_BOOST), player.getVelocity().getY() * this.strategy.multiplyEffect(STANDARD_SPEED_BOOST));
         } else if (this.getType().equals(PowerUpType.FIRE_RATE_BOOST)) {
-            player.setShotCooldown(player.getShotCooldown() - this.strategy.multiplyEffect(STANDARD_FIRE_RATE_BOOST));
+            player.setShotCD(player.getShotCD() - this.strategy.multiplyEffect(STANDARD_FIRE_RATE_BOOST));
         } else {
-            player.setShield(this.strategy.multiplyEffect(STANDARD_SHIELD));
+            if (!this.isActivated()) {
+                player.setShield(this.strategy.multiplyEffect(STANDARD_SHIELD));
+            } else if (player.getShield() == 0) {
+                this.setDead();
+            }
         }
     }
 
@@ -46,7 +50,7 @@ public final class PlayerPowerUp extends PowerUp {
     public void reset() {
         final Player player = this.getEntityToBuff();
         if (this.getType().equals(PowerUpType.FIRE_RATE_BOOST)) {
-            player.setShotCooldown(player.getShotCooldown() + this.strategy.multiplyEffect(STANDARD_FIRE_RATE_BOOST));
+            player.setShotCD(player.getShotCD() + this.strategy.multiplyEffect(STANDARD_FIRE_RATE_BOOST));
         } else if (this.getType().equals(PowerUpType.SHIELD)) {
             player.setShield(0);
         }

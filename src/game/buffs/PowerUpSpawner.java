@@ -40,7 +40,7 @@ public final class PowerUpSpawner {
         PowerUpType type;
         int numberOfPowerUpsToSpawn = random.nextInt(3) + 1;
         while (numberOfPowerUpsToSpawn > 0) {
-            randomNumber = random.nextInt(800);
+            randomNumber = random.nextInt(4);
             switch (randomNumber) {
             case 0 : type = PowerUpType.HEALTH_RECOVERY;
             break;
