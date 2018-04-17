@@ -1,6 +1,6 @@
 package game;
 
-import java.awt.geom.Rectangle2D;
+import java.awt.Rectangle;
 
 import utilities.Pair;
 import view.ViewImpl;
@@ -38,12 +38,12 @@ public abstract class ObstacleDecorator extends Obstacle {
     }
     /**{@link game.Entity#setHitbox()}. */
     @Override
-    public void setHitbox(final Rectangle2D hb) {
+    public void setHitbox(final Rectangle hb) {
         this.decorated.setHitbox(hb);        //strategy
     }
     /**{@link game.Entity#getHitbox()}. */
     @Override
-    public Rectangle2D getHitbox() {
+    public Rectangle getHitbox() {
         return this.decorated.getHitbox();      //strategy
     }
     /**{@link game.Entity#isDead()}. */
