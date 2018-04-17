@@ -101,34 +101,6 @@ public abstract class ObstacleDecorator extends Obstacle {
     }
 
     /**
-     * Obstacle that gets bigger and bigger (inflating obstacle) as long time passes.
-     */
-    public static final class InflatingObstacle extends ObstacleDecorator {
-        private static final int TIME_RATE = 10;
-        private int timer;
-        /**
-         * creates a {@link InflatingObstacle} instance.
-         * @param obstacle a obstacle
-         */
-        public InflatingObstacle(final Obstacle obstacle) {
-            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_OBSTACLE : ID.TML_ACC_OBSTACLE);
-            timer = 0;
-        }
-        @Override
-        public void updateEntity() {
-            this.getDecorated().updateEntity();
-            timer++;
-            if (timer % TIME_RATE == 0) {
-                this.setHitbox(new ObstacleHitBox(this.getPosition(), /*to avoid cast*/(int) this.getHitbox().getHeight() + 1)); 
-            }
-        }
-        @Override
-        public void collide(final Entity entity) {
-            this.getDecorated().collide(entity);
-        }
-    }
-
-    /**
      * Class that model obstacles with a limited range of time before being removed from the game area (dying).
      */
     public static final class TimeLimitedObstacle extends ObstacleDecorator {
