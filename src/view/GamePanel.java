@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 
 abstract public class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
-    private final View view;      //DA CAMBIARE a View (interfaccia)
+    private final View view;
     private final String title;
     private BufferedImage background;
 
@@ -61,7 +61,7 @@ abstract public class GamePanel extends JPanel {
     }
 
     //package private
-    protected View getView() {    //to change ViewImpl in View
+    protected View getView() {
         return this.view;
     }
 
