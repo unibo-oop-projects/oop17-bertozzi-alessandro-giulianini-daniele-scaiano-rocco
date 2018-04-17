@@ -18,9 +18,9 @@ public interface ObstacleFactory {
     Obstacle createBouncingObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.InflatingObstacle} instance.
+     * @return a {@link ObstacleDecorator.EnlargingObstacle} instance.
      */
-    Obstacle createInflatingObstacle();
+    Obstacle createEnlargingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle} instance.
@@ -28,14 +28,14 @@ public interface ObstacleFactory {
     Obstacle createTimeLimitedObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.InflatingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
+     * @return a {@link ObstacleDecorator.EnlargingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createInflatingBouncingObstacle();
+    Obstacle createEnlargingBouncingObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.InflatingObstacle} instance.
+     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.EnlargingObstacle} instance.
      */
-    Obstacle createTimeLimitedInflatingObstacle();
+    Obstacle createTimeLimitedEnlargingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
@@ -43,9 +43,9 @@ public interface ObstacleFactory {
     Obstacle createTimeLimitedBouncingObstacle();
     /**
      * 
-     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.InflatingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
+     * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.EnlargingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createTimeLimitedInflatingBouncingObstacle();
+    Obstacle createTimeLimitedEnlargingBouncingObstacle();
 
     /**
      * @return a list filled with {@link Obstacle} with same velocity, size and type.

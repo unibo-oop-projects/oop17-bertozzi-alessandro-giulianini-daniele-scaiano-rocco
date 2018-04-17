@@ -100,17 +100,17 @@ public abstract class ObstacleDecorator extends Obstacle {
     }
 
     /**
-     * Obstacle that gets bigger and bigger (inflating obstacle) as long time passes.
+     * Obstacle that gets bigger and bigger (inflating obstacle) as long as time passes.
      */
-    public static final class InflatingObstacle extends ObstacleDecorator {
+    public static final class EnlargingObstacle extends ObstacleDecorator {
         private static final int TIME_RATE = 10;
         private int timer;
         /**
-         * creates a {@link InflatingObstacle} instance.
+         * creates a {@link ObstacleDecorator.EnlargingObstacle} instance.
          * @param obstacle a obstacle
          */
-        public InflatingObstacle(final Obstacle obstacle) {
-            super(obstacle, obstacle instanceof SimpleObstacle ? ID.INF_OBSTACLE : ID.TML_INF_OBSTACLE);
+        public EnlargingObstacle(final Obstacle obstacle) {
+            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ENL_OBSTACLE : ID.TML_ENL_OBSTACLE);
             timer = 0;
         }
         @Override
@@ -141,7 +141,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             super(obstacle, 
                     obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
                             :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
-                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_INF_BNC_OBSTACLE : ID.TML_INF_OBSTACLE);
+                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_ENL_BNC_OBSTACLE : ID.TML_ENL_OBSTACLE);
             this.timer = TIME_LIFE;
         }
         @Override

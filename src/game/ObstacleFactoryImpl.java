@@ -55,8 +55,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createInflatingObstacle() {
-            return new ObstacleDecorator.InflatingObstacle(
+    public Obstacle createEnlargingObstacle() {
+            return new ObstacleDecorator.EnlargingObstacle(
                     new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                 this.getRandomVelocity(),
                                                                                 this.getRandomVelocity(),
@@ -75,8 +75,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createInflatingBouncingObstacle() {
-        return new ObstacleDecorator.InflatingObstacle(
+    public Obstacle createEnlargingBouncingObstacle() {
+        return new ObstacleDecorator.EnlargingObstacle(
                 new ObstacleDecorator.BouncingObstacle(
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                 this.getRandomVelocity(),
@@ -86,9 +86,9 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedInflatingObstacle() {
+    public Obstacle createTimeLimitedEnlargingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                        new ObstacleDecorator.InflatingObstacle(
+                        new ObstacleDecorator.EnlargingObstacle(
                             new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                             this.getRandomVelocity(),
                                                                                             this.getRandomVelocity(),
@@ -108,9 +108,9 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedInflatingBouncingObstacle() {
+    public Obstacle createTimeLimitedEnlargingBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                new ObstacleDecorator.InflatingObstacle(
+                new ObstacleDecorator.EnlargingObstacle(
                         new ObstacleDecorator.BouncingObstacle(
                                 new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                         this.getRandomVelocity(),
