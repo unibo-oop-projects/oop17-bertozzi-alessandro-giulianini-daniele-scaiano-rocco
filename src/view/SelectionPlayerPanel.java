@@ -16,7 +16,7 @@ public class SelectionPlayerPanel extends GamePanel {
 
     private static final long serialVersionUID = 1L;
 
-    public SelectionPlayerPanel(final ViewImpl view) {
+    public SelectionPlayerPanel(final View view) {
         super(view, "SelectionPlayerPanel");
 
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
