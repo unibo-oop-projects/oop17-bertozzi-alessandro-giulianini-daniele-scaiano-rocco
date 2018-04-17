@@ -71,6 +71,7 @@ public abstract class ObstacleDecorator extends Obstacle {
      * Obstacle able to bounce against the player and the edges of the game area.
      */
     public static final class BouncingObstacle extends ObstacleDecorator {
+        private static final int MAX_VELOCITY = 10;
         /**
          * creates a {@link BouncingObstacle} instance.
          * @param obstacle an obstacle
@@ -81,8 +82,8 @@ public abstract class ObstacleDecorator extends Obstacle {
         @Override
         public void collide(final Entity entity) {
             if (entity instanceof Player) {   //to try, eventually to remove
-              this.setVelocity(-this.getVelocity().getX() + 2 * entity.getVelocity().getX(),
-                               -this.getVelocity().getY() + 2 * entity.getVelocity().getY()); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
+              this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
+                               (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
           }
         }
         @Override
@@ -100,26 +101,26 @@ public abstract class ObstacleDecorator extends Obstacle {
     }
 
     /**
-     * Obstacle that changes its velocity applying an acceleration that constantly changes.
+     * Obstacle that gets bigger and bigger (inflating obstacle) as long time passes.
      */
-    public static final class AcceleratingObstacle extends ObstacleDecorator {
-        private static final double MAX_ACCELERATION = 0.5;
-        private static final int MAX_VELOCITY = 8;
-        private final Random rd = new Random(100);
+    public static final class InflatingObstacle extends ObstacleDecorator {
+        private static final int TIME_RATE = 10;
+        private int timer;
         /**
-         * creates a {@link AcceleratingObstacle} instance.
-         * @param obstacle an obstacle
+         * creates a {@link InflatingObstacle} instance.
+         * @param obstacle a obstacle
          */
-        public AcceleratingObstacle(final Obstacle obstacle) {
-            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_OBSTACLE : ID.ACC_BNC_OBSTACLE);
+        public InflatingObstacle(final Obstacle obstacle) {
+            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_OBSTACLE : ID.TML_ACC_OBSTACLE);
+            timer = 0;
         }
-
         @Override
         public void updateEntity() {
-            final double accelerationX = rd.nextDouble() % MAX_ACCELERATION -  MAX_ACCELERATION / 2;
-            final double accelerationY = rd.nextDouble() % MAX_ACCELERATION -  MAX_ACCELERATION / 2;
-            this.setVelocity((this.getVelocity().getX() + accelerationX) % MAX_VELOCITY, (this.getVelocity().getY() + accelerationY) % MAX_VELOCITY);
             this.getDecorated().updateEntity();
+            timer++;
+            if (timer % TIME_RATE == 0) {
+                this.setHitbox(new ObstacleHitBox(this.getPosition(), /*to avoid cast*/(int) this.getHitbox().getHeight() + 1)); 
+            }
         }
         @Override
         public void collide(final Entity entity) {
@@ -159,6 +160,31 @@ public abstract class ObstacleDecorator extends Obstacle {
             }
         }
     }
+
+//
+//    public static final class CircularMovingVel extends ObstacleDecorator { //per fargli cambiare v bisogna assegnarlo solo ad un simble che non cambia la vlocità
+//        private double x=0;
+//        Pair<Double, Double> decoratedInitialVelocity;
+//        /**
+//         * creates a {@link CircularMoving} instance.
+//         * @param obstacle a obstacle
+//         */
+//        public CircularMovingVel(final Obstacle obstacle) {
+//            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_BNC_OBSTACLE : ID.ACC_BNC_OBSTACLE/*ID.SMP_OBSTACLE : ID.TML_OBSTACLE*/);
+//            this.decoratedInitialVelocity = new Pair<Double, Double>(obstacle.getVelocity().getX(),obstacle.getVelocity().getY());
+//        }
+//        @Override
+//        public void collide(Entity entity) {
+//            this.getDecorated().collide(entity);
+//        }
+//        @Override
+//        public void updateEntity() {
+//            System.out.println("velocity:" + this.getVelocity());
+//            x+=0.1;
+//            this.setVelocity(/*Math.round*/Math.round(5*Math.cos(x) ) + this.decoratedInitialVelocity.getX(), /*Math.round*/Math.round(5*Math.sin(x)) + this.decoratedInitialVelocity.getY());
+//            this.getDecorated().updateEntity();
+//        }
+//    }
 
 //    to eventually add..
 //    /**
