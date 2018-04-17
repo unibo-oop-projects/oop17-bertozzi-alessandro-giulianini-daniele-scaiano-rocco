@@ -16,7 +16,7 @@ public abstract class Obstacle extends Entity {
      * @param sideLength of the side of the hitBox of the obstacle to be created.
      * @param id the id identifying what this entity is
      */
-    public Obstacle(final Pair<Double, Double> position, final double velocityX, final double velocityY, final int sideLength, final ID id) {     //costruttore per simpleObstacle
+    public Obstacle(final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final int sideLength, final ID id) {     //costruttore per simpleObstacle
         super(position, velocityX, velocityY, id);
         this.setHitbox(new ObstacleHitBox(position, sideLength));
     }
