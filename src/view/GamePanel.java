@@ -44,18 +44,18 @@ abstract public class GamePanel extends JPanel {
         //button.setPreferredSize(new Dimension(BUTTON_SIZE.width,BUTTON_SIZE.height/2) );        //serve per flow layout
                             //button.setIcon(new ImageIcon(this.loadImage(pathToImage).getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
                             //button.setIcon(new ImageIcon(this.ii.getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
-        button.setFont(new Font("BankGothic Md BT", Font.HANGING_BASELINE, BUTTON_SIZE.height/3)); 
+        button.setFont(new Font("BankGothic Md BT", Font.HANGING_BASELINE, BUTTON_SIZE.height/3));
         button.setBackground(Color.WHITE);
-        button.setAlignmentX(CENTER_ALIGNMENT);             
+        button.setAlignmentX(CENTER_ALIGNMENT);
         panel.add(button);
         return button;
     }
-    
+
     @Override
     protected void paintComponent(final Graphics g) { //to draw backGround
         g.drawImage(this.background, 0, 0, this.getWidth(), this.getHeight(), this);
     }
-    
+
     private void loadBackGround() {
         try {
             this.background = ImageIO.read(new File("res/space-1728314_1920.jpg"));
@@ -63,10 +63,10 @@ abstract public class GamePanel extends JPanel {
             JOptionPane.showMessageDialog(this, "error in loading image");
         }
     }
-    
+
     //package private
     protected ViewImpl getView() {    //to change ViewImpl in View
         return this.view;
     }
-    
+
 }
