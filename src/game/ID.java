@@ -28,19 +28,19 @@ public enum ID {
 
     /** {@link Obstacle.SimpleObstacle}.*/
     SMP_OBSTACLE,
-    /**{@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
     BNC_OBSTACLE,
-    /**{@link AcceleratingObstacle} {@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
-    ACC_BNC_OBSTACLE,
-    /**{@link AcceleratingObstacle} {@link Obstacle.SimpleObstacle}.*/
-    ACC_OBSTACLE,
-    /**{@link TimeLimitedDamageObstacle} {@link AcceleratingObstacle} {@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
-    TML_ACC_BNC_OBSTACLE,
-    /**{@link TimeLimitedDamageObstacle} {@link AcceleratingObstacle} {@link Obstacle.SimpleObstacle}.*/
-    TML_ACC_OBSTACLE,
-    /**{@link TimeLimitedObstacle} {@link BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link ObstacleDecorator.EnlargingObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    ENL_BNC_OBSTACLE,
+    /**{@link ObstacleDecorator.EnlargingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    ENL_OBSTACLE,
+    /**{@link ObstacleDecorator.TimeLimitedDamageObstacle} {@link ObstacleDecorator.EnlargingObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    TML_ENL_BNC_OBSTACLE,
+    /**{@link ObstacleDecorator.TimeLimitedDamageObstacle} {@link ObstacleDecorator.EnlargingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    TML_ENL_OBSTACLE,
+    /**{@link ObstacleDecorator.TimeLimitedObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
     TML_BNC_OBSTACLE,
-    /**{@link TimeLimitedObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link ObstacleDecorator.TimeLimitedObstacle} {@link Obstacle.SimpleObstacle}.*/
     TML_OBSTACLE,
  
 
