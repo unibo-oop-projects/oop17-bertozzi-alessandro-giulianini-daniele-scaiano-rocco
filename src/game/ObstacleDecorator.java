@@ -110,7 +110,7 @@ public abstract class ObstacleDecorator extends Obstacle {
          * @param obstacle a obstacle
          */
         public InflatingObstacle(final Obstacle obstacle) {
-            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_OBSTACLE : ID.TML_ACC_OBSTACLE);
+            super(obstacle, obstacle instanceof SimpleObstacle ? ID.INF_OBSTACLE : ID.TML_INF_OBSTACLE);
             timer = 0;
         }
         @Override
@@ -141,7 +141,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             super(obstacle, 
                     obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
                             :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
-                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_ACC_BNC_OBSTACLE : ID.TML_ACC_OBSTACLE);
+                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_INF_BNC_OBSTACLE : ID.TML_INF_OBSTACLE);
             this.timer = TIME_LIFE;
         }
         @Override
@@ -161,7 +161,7 @@ public abstract class ObstacleDecorator extends Obstacle {
     }
 
 //
-//    public static final class CircularMovingVel extends ObstacleDecorator { //per fargli cambiare v bisogna assegnarlo solo ad un simble che non cambia la vlocità
+//    public static final class CircularMovingVel extends ObstacleDecorator { //per fargli cambiare v bisogna assegnarlo solo ad un simple che non cambia la vlocità
 //        private double x=0;
 //        Pair<Double, Double> decoratedInitialVelocity;
 //        /**
