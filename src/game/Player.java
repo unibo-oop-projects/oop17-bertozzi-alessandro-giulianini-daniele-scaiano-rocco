@@ -8,7 +8,6 @@ import view.ViewImpl;
 
 /**
  * creation of the player class extending entity.
- * @author Cicciopalla
  *
  */
 public class Player extends Entity {

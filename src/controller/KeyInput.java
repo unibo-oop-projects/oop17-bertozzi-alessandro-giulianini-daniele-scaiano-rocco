@@ -10,7 +10,6 @@ import view.ViewImpl;
 
 /**
  * creating the class that manages the keyInput.
- * @author Cicciopalla
  *
  */
 public class KeyInput extends KeyAdapter {
