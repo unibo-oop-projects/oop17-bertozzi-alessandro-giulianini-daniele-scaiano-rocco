@@ -48,7 +48,6 @@ public final class ViewImpl extends JFrame implements View {
         this.setLocationRelativeTo(null);
         this.mainPanel = new JPanel(cards);
         this.add(mainPanel);
-//        this.mainPanel.add(new SwingMenu(this), SwingMenu.TITLE);
         this.mainPanel.add(new MenuPanel(this, MenuType.Start),  "Menu");
         this.currentCards.add(SwingMenu.TITLE);
     }
