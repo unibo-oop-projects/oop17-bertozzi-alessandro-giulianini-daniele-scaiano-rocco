@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -39,7 +40,7 @@ public class SelectionPlayerPanel extends GamePanel {
         this.add(modes);
 
         final ActionListener al = e -> {
-            //this.getView().getController().startGameLoop(GameMode.valueOf(GameMode.class, ((JButton)(e.getSource())).getText()));
+            this.getView().getController().startGame(GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()));
         };
         this.prepareButton(GameMode.SINGLEPLAYER.name(), modes).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), modes).addActionListener(al);
