@@ -2,6 +2,8 @@ package game;
 
 import java.util.*;
 
+import utilities.Pair;
+
 /**
  * 
  * @author Rocco Alessandro Scaiano
@@ -55,16 +57,10 @@ public class Level implements InterfaceLevel{
 	 */
 	private void createObstacles(final int nObstacles) {
 		for (int i = 0; i < nObstacles; i++) {
-			game.getObstacles().add(asteroits.createAcceleratingBouncingObstacle());
-			game.getObstacles().addAll(this.asteroits.createObstaclesShower());
 			game.getObstacles().add(asteroits.createBouncingObstacle());
 //			game.getObstacles().add(asteroits.createBouncingObstacle());
 //			game.getObstacles().add(asteroits.createSimpleObstacle());
-//			game.getObstacles().add(asteroits.createAcceleratingObstacle());
-//			game.getObstacles().add(asteroits.createTimeLimitedAcceleratingBouncingObstacle());
 //			game.getObstacles().add(asteroits.createTimeLimitedObstacle());
-//			game.getObstacles().add(asteroits.createTimeLimitedBouncingObstacle());
-//			game.getObstacles().add(asteroits.createTimeLimitedAcceleratingObstacle());
 		}
 	}
 

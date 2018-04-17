@@ -74,7 +74,7 @@ public final class ImageLoader {
                 break;
                 case "res\\asteroid01.png" : id = Optional.of(ID.BNC_OBSTACLE);
                 break;
-                case "res\\asteroid02.png" : id = Optional.of(ID.ACC_OBSTACLE);
+                case "res\\asteroid02.png" : id = Optional.of(ID.ENL_OBSTACLE);
                 break;
                 case "res\\enemyBeam.png" : id = Optional.of(ID.SHOOT);
                 break;

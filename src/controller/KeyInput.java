@@ -1,42 +1,57 @@
+
 package controller;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import game.Bullet;
-import game.Entity;
 import game.Game;
-import game.GameImpl;
-import game.ID;
 import game.Player;
+import view.ViewImpl;
 
-public class KeyInput extends KeyAdapter{
+/**
+ * creating the class that manages the keyInput.
+ *
+ */
+public class KeyInput extends KeyAdapter {
 	
-	private boolean [] keyDownPlayer1 = new boolean[5];
-	private boolean [] keyDownPlayer2 = new boolean[5];
+	private static final int NUMBEROFKEYEACHPLAYERCANPRESS = 5; 
+	private static final int SHOTCD = 20;
+	private boolean [] keyDownPlayer1 = new boolean[NUMBEROFKEYEACHPLAYERCANPRESS];
+	private boolean [] keyDownPlayer2 = new boolean[NUMBEROFKEYEACHPLAYERCANPRESS];
 	private boolean p1ShotReady = true;
     private boolean p2ShotReady = true;
+    private int velocity;
 	private boolean isPaused = false;
-	Game game;
-	Controller controller;
+	private Game game;
+	private Controller controller;
 	
 	/**
 	 * standard constructor for the KeyInput.
 	 * @param game
 	 * @param controller
 	 */
-	public KeyInput(Game game, Controller controller) {
-		this.game=game;
-		this.controller=controller;
-		for(int i=0;i<4;i++) {
-			keyDownPlayer1[i]=false;
-			keyDownPlayer2[i]=false;
+	public KeyInput(final Game game, final Controller controller) {
+		this.game = game;
+		this.controller = controller;
+		for (int i = 0; i < 4; i++) {
+			keyDownPlayer1[i] = false;
+			keyDownPlayer2[i] = false;
 		}
+		calcVelocity();
 	}
+	
+	private void calcVelocity() {
+		velocity=ViewImpl.SCREEN_WIDTH/300;
+	}
+	
+	
+	
 	/**
 	 * checks if any player presses any key and saves it in the appropriate slot in the boolean array.
+	 * @param e
 	 */
-	public void keyPressed(KeyEvent e) {
-	    int key=e.getKeyCode();
+	public void keyPressed(final KeyEvent e) {
+	    int key = e.getKeyCode();
 	        switch (key) {
 	        case KeyEvent.VK_UP : keyDownPlayer1[0] = true;
 	        break;
@@ -59,16 +74,18 @@ public class KeyInput extends KeyAdapter{
 	        case KeyEvent.VK_SPACE : keyDownPlayer2[4] = true;
 	        break;
 	        case KeyEvent.VK_P : 
-	            if(!isPaused) {
+	            if (!isPaused) {
 	                controller.pauseGameLoop();
-	                this.isPaused = true;
-	            }
+	                this.isPaused = true; 
+	                }
 	            else {
 	                controller.resumeGameLoop();
 	                this.isPaused = false;
 	            }
 	            break;
 	        case KeyEvent.VK_ESCAPE : System.exit(0);
+			default:
+				break;
 	        }
 	}
 
@@ -76,8 +93,8 @@ public class KeyInput extends KeyAdapter{
 	 * checks if any key is released.
 	 * @param e
 	 */
-	public void keyReleased(KeyEvent e) {
-	    int key=e.getKeyCode();
+	public void keyReleased(final KeyEvent e) {
+	    int key = e.getKeyCode();
             switch (key) {
             case KeyEvent.VK_UP : keyDownPlayer1[0] = false;
             break;
@@ -98,6 +115,8 @@ public class KeyInput extends KeyAdapter{
             case KeyEvent.VK_D : keyDownPlayer2[3] = false;
             break;
             case KeyEvent.VK_SPACE : keyDownPlayer2[4] = false;
+			default:
+				break;
             }
 	}
 	
@@ -110,22 +129,22 @@ public class KeyInput extends KeyAdapter{
         if ((this.keyDownPlayer1[0] && this.keyDownPlayer1[1]) || (!this.keyDownPlayer1[0] && !this.keyDownPlayer1[1])) {
             player1.setVelocity(0, 0);
         } else if (this.keyDownPlayer1[1]) {
-            player1.setVelocity(0, 8);
+            player1.setVelocity(0, velocity);
         } else {
-            player1.setVelocity(0, -8);
+            player1.setVelocity(0, -velocity);
         }
         if ((this.keyDownPlayer1[2] && this.keyDownPlayer1[3]) || (!this.keyDownPlayer1[2] && !this.keyDownPlayer1[3])) {
             player1.setVelocity(0, player1.getVelocity().getY());
         } else if (this.keyDownPlayer1[3]) {
-            player1.setVelocity(8, player1.getVelocity().getY());
+            player1.setVelocity(velocity, player1.getVelocity().getY());
         } else {
-            player1.setVelocity(-8, player1.getVelocity().getY());
+            player1.setVelocity(-velocity, player1.getVelocity().getY());
         }
         if (this.keyDownPlayer1[4]) {
-            if(p1ShotReady) {
-                game.getBullets().add(new Bullet(player1.getPosition().getX(),player1.getPosition().getY() - (player1.getHitbox().height / 2),player1.getID()));
-                p1ShotReady=false;
-                player1.setShotCD(20);
+            if (p1ShotReady) {
+                game.getBullets().add(new Bullet(player1.getPosition().getX(), player1.getPosition().getY() - (player1.getHitbox().height / 2), player1.getID()));
+                p1ShotReady = false;
+                player1.setShotCD(SHOTCD);
             }
         }
         if (game.getPlayer().size() >= 2) {
@@ -133,35 +152,35 @@ public class KeyInput extends KeyAdapter{
             if ((this.keyDownPlayer2[0] && this.keyDownPlayer2[1]) || (!this.keyDownPlayer2[0] && !this.keyDownPlayer2[1])) {
                 player2.setVelocity(0, 0);
             } else if (this.keyDownPlayer2[1]) {
-                player2.setVelocity(0, 8);
+                player2.setVelocity(0, velocity);
             } else {
-                player2.setVelocity(0, -8);
+                player2.setVelocity(0, -velocity);
             }
             if ((this.keyDownPlayer2[2] && this.keyDownPlayer2[3]) || (!this.keyDownPlayer2[2] && !this.keyDownPlayer2[3])) {
                 player2.setVelocity(0, player2.getVelocity().getY());
             } else if (this.keyDownPlayer2[3]) {
-                player2.setVelocity(8, player2.getVelocity().getY());
+                player2.setVelocity(velocity, player2.getVelocity().getY());
             } else {
-                player2.setVelocity(-8, player2.getVelocity().getY());
+                player2.setVelocity(-velocity, player2.getVelocity().getY());
             }
             if (this.keyDownPlayer2[4]) {
-                if(p2ShotReady) {
-                    game.getBullets().add(new Bullet(player2.getPosition().getX(),player2.getPosition().getY() + (player2.getHitbox().height / 2),player2.getID()));                    
-                    p2ShotReady=false;
-                    player2.setShotCD(20);
+                if (p2ShotReady) {
+                	game.getBullets().add(new Bullet(player2.getPosition().getX(), player2.getPosition().getY() + (player2.getHitbox().height / 2), player2.getID()));                    
+                    p2ShotReady = false;
+                    player2.setShotCD(SHOTCD);
                 }
             }
-            if(!p2ShotReady) {
-            	player2.setShotCD(player2.getShotCD()-1);  
-                if(player2.getShotCD()<=0) {
-                    p2ShotReady=true;
+            if (!p2ShotReady) {
+            	player2.setShotCD(player2.getShotCD() - 1);  
+                if (player2.getShotCD() <= 0) {
+                    p2ShotReady = true;
                 }
             }
         }
-        if(!p1ShotReady) {
-            player1.setShotCD(player1.getShotCD()-1);
-            if(player1.getShotCD()<=0) {
-                p1ShotReady=true;
+        if (!p1ShotReady) {
+            player1.setShotCD(player1.getShotCD() - 1);
+            if (player1.getShotCD() <= 0) {
+                p1ShotReady = true;
             }
         }
     }

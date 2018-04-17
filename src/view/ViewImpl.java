@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import game.Entity;
+import view.MenuPanel.MenuType;
 
 /**
  * The implementation of the view. We chose to use swing.
@@ -47,7 +48,7 @@ public final class ViewImpl extends JFrame implements View {
         this.setLocationRelativeTo(null);
         this.mainPanel = new JPanel(cards);
         this.add(mainPanel);
-        this.mainPanel.add(new SwingMenu(this), SwingMenu.TITLE);
+        this.mainPanel.add(new MenuPanel(this, MenuType.Start),  "Menu");
         this.currentCards.add(SwingMenu.TITLE);
     }
 
