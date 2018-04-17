@@ -69,7 +69,7 @@ public final class GameLoop implements Runnable {
             delta += (now - lastTime) / timePerFrame;
             lastTime = now;
             while (delta >= 1) {
-                this.game.update();          //qui servirebbero più thread per questi due metodi
+                this.game.update();
                 this.game.checkCollisions();
                 delta -= 1;
             }
