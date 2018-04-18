@@ -67,6 +67,7 @@ public final class GameImpl implements Game {
     @Override
     public void update() {
         this.input.update();
+        this.playerPowerUps.forEach(pu -> pu.update());
         this.player1.update();
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2.get().update();
@@ -81,7 +82,6 @@ public final class GameImpl implements Game {
         }
         this.bullets.forEach(b -> b.update());
         this.effects.forEach(e -> e.update());
-        this.playerPowerUps.forEach(pu -> pu.update());
     }
  
     /**
@@ -135,6 +135,7 @@ public final class GameImpl implements Game {
                 player1.collide(e);
             });
             this.enemies.get().forEach(e -> this.bullets.stream()
+                    .filter(b -> !b.isDead())
                     .filter(b -> b.getHitbox().intersects(e.getHitbox()))
                     .forEach(b -> {
                         b.collide(e);
@@ -153,7 +154,6 @@ public final class GameImpl implements Game {
         }
         this.playerPowerUps.stream().filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
             pu.collide(this.player1);
-            player1.collide(pu);
         });
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;
