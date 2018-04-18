@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
+import game.enemy.Shoot;
 
 /**
  * 
@@ -29,6 +30,7 @@ public final class GameImpl implements Game {
     private final List<SpecialEffect> effects;
     private KeyInput input;
     //AGGIUNTA DA SCAIANO
+  //private final Optional<List<AbstractEnemy>> enemies;
     private final InterfaceLevel level;
     private final Optional<List<Shoot>> shoots;
     private int score;

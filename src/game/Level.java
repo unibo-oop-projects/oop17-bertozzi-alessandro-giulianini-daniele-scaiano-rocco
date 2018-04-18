@@ -2,9 +2,10 @@ package game;
 
 import java.util.*;
 
+import game.enemy.*;
+
 /**
  * 
- * @author Rocco Alessandro Scaiano
  *
  */
 public class Level implements InterfaceLevel{
@@ -14,6 +15,10 @@ public class Level implements InterfaceLevel{
 	private int nEnemy = 2;
 	private int nObstacle = 1;
 	private final ObstacleFactory asteroits;
+	private final InterfaceBasicEnemy basicEnemy;
+	private final InterfaceSmartEnemy smartEnemy;
+	private final InterfaceBigEnemy bigEnemy;
+	private final InterfaceFastEnemy fastEnemy;
 	
 	/**
 	 * Classic constructor for Level Class. {@link Level}
@@ -22,6 +27,10 @@ public class Level implements InterfaceLevel{
 	public Level (final GameImpl game) {
 		this.game = game;
 		asteroits = new ObstacleFactoryImpl();
+		basicEnemy = new BasicEnemy(game);
+		smartEnemy = new SmartEnemy(game);
+		bigEnemy = new BigEnemy(game);
+		fastEnemy = new FastEnemy(game);
 		createEnemies(nEnemy);
 		createObstacles(nObstacle);
 	}
@@ -44,8 +53,8 @@ public class Level implements InterfaceLevel{
 	 * @param nEnemies int: Number of enemies to create.
 	 */
 	private void createEnemies(final int nEnemies) {
-		for (int i = 0; i < nEnemies; i++) {
-			game.getEnemies().get().add(new Enemy(game));
+		switch(level) {
+		case 1: 
 		}
 	}
 	
@@ -85,4 +94,10 @@ public class Level implements InterfaceLevel{
 		nEnemy = 3;
 		nObstacle = 4;
 	}
+	
+	/*private void createBasicEnemy(int nEnemy) {
+		for(int i = 0; i < nEnemy; i++) {
+			
+		}
+	}*/
 }
