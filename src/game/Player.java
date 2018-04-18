@@ -17,7 +17,8 @@ public class Player extends Entity {
 	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 10;
 	private static final int HEIGHT = WIDTH;
 	private int health = 100;
-	private int shootCD;
+	private int shootCD=20;
+	private int shotReadyIn;
 	private int shield = 0;
 	
 	private final GameImpl game;	
@@ -123,7 +124,7 @@ public class Player extends Entity {
 	 * setter for the shield.
 	 * @param shieldAmount
 	 */
-	public void setShield(int shieldAmount) {
+	public void setShield(final int shieldAmount) {
 		this.shield = shieldAmount;
 	}
 	
@@ -133,6 +134,22 @@ public class Player extends Entity {
 	 */
 	public int getShield() {
 		return this.shield;
+	}
+	
+	/**
+	 * sets the time it takes to the next shot to be ready.
+	 * @param time
+	 */
+	public void setShotReadyIn(final int time) {
+		this.shotReadyIn = time;
+	}
+	
+	/**
+	 * getter for the variable shotReadyIn.
+	 * @return shotReadyIn
+	 */
+	public int getShotReadyIn() {
+		return this.shotReadyIn;
 	}
 	
 	
