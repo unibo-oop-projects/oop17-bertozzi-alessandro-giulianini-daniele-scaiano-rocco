@@ -60,8 +60,13 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
     public void render(final List<Player> entity, final int score, final int level) {
         this.level.setText("Level " + level);
         this.score.setText(Integer.toString(score));
-        this.pBar.setValue(entity.get(0).getHealth());
-        this.pBar.setForeground(new Color((255 * (100 - pBar.getValue()))/100, 255 * pBar.getValue()/100, 0));
+        if (entity.get(0).getShield() > 0) {
+            this.pBar.setValue(entity.get(0).getShield());
+            this.pBar.setForeground(Color.BLUE);
+        } else {
+            this.pBar.setValue(entity.get(0).getHealth());
+            this.pBar.setForeground(new Color((255 * (100 - this.pBar.getValue()))/100, 255 * this.pBar.getValue()/100, 0));
+        }
     }
 
     /**

@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Random;
 
 import game.ID;
-import game.Level;
 import utilities.Clamp;
 import utilities.Pair;
 import view.ViewImpl;
@@ -32,13 +31,13 @@ public final class PowerUpSpawner {
      * @param level the current level
      * @return a list of randomly generated powerUps
      */
-    public List<PlayerPowerUp> spawnPlayerPowerUps(final Level level) {
+    public List<PlayerPowerUp> spawnPlayerPowerUps(final int level) {
         final List<PlayerPowerUp> list = new ArrayList<>();
         final Random random = new Random();
-        final BuffingStrategy strategy = level.getLevel() < 5 ? new LowGradeBuff() : level.getLevel() < 10 ? new BasicBuff() : new HighGradeBuff();
+        final BuffingStrategy strategy = level < 5 ? new LowGradeBuff() : level < 10 ? new BasicBuff() : new HighGradeBuff();
         int randomNumber;
         PowerUpType type;
-        int numberOfPowerUpsToSpawn = random.nextInt(3) + 1;
+        int numberOfPowerUpsToSpawn = random.nextInt(4) + 1;
         while (numberOfPowerUpsToSpawn > 0) {
             randomNumber = random.nextInt(4);
             switch (randomNumber) {
@@ -71,14 +70,13 @@ public final class PowerUpSpawner {
      */
     private int generateRandomVelocity() {
         final Random random = new Random();
-        return random.nextInt(10) + 1;
+        return random.nextInt(5) + 1;
     }
 
     /**
-     * @param level the current level
      * @return and optional which could contain a GlobalPowerUp or nothing
      */
-    public Optional<GlobalPowerUp> spawnGlobalPowerUp(final Level level) {
+    public Optional<GlobalPowerUp> spawnGlobalPowerUp() {
         final Random random = new Random();
         final int randomNumber;
         final PowerUpType type;
