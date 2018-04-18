@@ -1,12 +1,15 @@
-package game;
+package game.enemy;
 
 import java.awt.Rectangle;
+
+import game.Entity;
+import game.GameImpl;
+import game.ID;
 import utilities.Pair;
 import view.ViewImpl;
 
 /**
  * 
- * @author Rocco Alessandro Scaiano
  *
  */
 public class Shoot extends Entity implements InterfaceShoot{
