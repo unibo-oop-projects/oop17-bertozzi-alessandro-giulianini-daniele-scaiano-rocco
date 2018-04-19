@@ -19,7 +19,7 @@ public enum PowerUpType {
     /**
      * Protects the player from some damage.
      */
-    SHIELD(false, PowerUp.POWER_UP_LIFETIME),
+    SHIELD(true, PowerUp.POWER_UP_LIFETIME),
     /**
      * I don't want to tell what this does. Get one and you'll see.
      * Caution. It's a nuclear weapon.

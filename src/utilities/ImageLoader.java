@@ -20,6 +20,7 @@ import game.SpecialEffect.SpecialEffectType;
 import game.buffs.PowerUpType;
 import view.EndScreen;
 import view.GameWindow;
+import view.SwingMenu;
 
 /**
  * The class that loads all the images used in the game.
@@ -88,14 +89,33 @@ public final class ImageLoader {
                 break;
                 case "res\\galaxy.png" : name = Optional.of(EndScreen.TITLE);
                 break;
+                case "res\\galaxy1.png" : name = Optional.of(EndScreen.TITLE);
+                break;
                 case "res\\explosion.png" : id = Optional.of(ID.EFFECT); seType = Optional.of(SpecialEffectType.EXPLOSION);
                 break;
+                case "res\\menuBackground.jpg" : name = Optional.ofNullable(SwingMenu.TITLE);
+                break;
+                case "res\\shield.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.SHIELD, false));
+                break;
+                case "res\\powerUp1.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.FIRE_RATE_BOOST, false));
+                break;
+                case "res\\powerUp2.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.SPEED_BOOST, false));
+                break;
+                case "res\\powerUp3.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.HEALTH_RECOVERY, false));
+                break;
+                case "res\\shieldDynamic.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.SHIELD, true));
+                break;
+
                 default : System.out.println("Unused image");
                 }
                 if (owner.isPresent()) {
                     BULLETS_IMAGES.put(new Pair<>(id.get(), owner.get()), loadSingleImage(image));
                 } else if (name.isPresent()) {
-                    BACKGROUND_IMAGES.put(name.get(), loadSingleImage(image));
+                    BACKGROUND_IMAGES.merge(name.get(), loadSingleImage(image), (x, y) -> {
+                        final List<Image> list = new ArrayList<>(x);
+                        list.addAll(y);
+                        return list;
+                    });
                 } else if (puType.isPresent()) {
                     if (puType.get().getY()) {
                         POWER_UP_ANIMATIONS.put(new Pair<>(id.get(), puType.get().getX()), loadMultipleImages(image));
@@ -126,11 +146,16 @@ public final class ImageLoader {
             height = 100;
             rows = 8;
             cols = 8;
+        } else if (image.equals("res\\shieldDynamic.png")) {
+            width = 192;
+            height = 192;
+            rows = 3;
+            cols = 4;
         } else {
-            width = 100;
-            height = 100;
-            rows = 9;
-            cols = 9;
+            width = 192;
+            height = 192;
+            rows = 4;
+            cols = 4;
         }
         try {
             final BufferedImage img = ImageIO.read(new File(image));

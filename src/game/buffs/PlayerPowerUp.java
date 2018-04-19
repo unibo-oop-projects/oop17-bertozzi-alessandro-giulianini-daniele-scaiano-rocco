@@ -10,7 +10,7 @@ import utilities.Pair;
  */
 public final class PlayerPowerUp extends PowerUp {
     private static final int STANDARD_HEALTH_RECOVERY = 20;
-    private static final int STANDARD_SPEED_BOOST = 2;
+    private static final int STANDARD_SPEED_BOOST = 1;
     private static final int STANDARD_FIRE_RATE_BOOST = 3;
     private static final int STANDARD_SHIELD = 100;
     private final BuffingStrategy strategy;

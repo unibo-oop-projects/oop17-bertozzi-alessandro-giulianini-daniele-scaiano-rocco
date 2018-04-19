@@ -18,7 +18,7 @@ public abstract class PowerUp extends TimedEntity {
     /**
      * The standard lifetime of a powerUp.
      */
-    public static final int POWER_UP_LIFETIME = GameLoop.FPS * 10;
+    public static final int POWER_UP_LIFETIME = GameLoop.FPS * 5;
     /**
      * Width of a powerUp.
      */
@@ -107,8 +107,7 @@ public abstract class PowerUp extends TimedEntity {
     public void collide(final Entity entity) {
         if (entity instanceof Player) {
             this.player = (Player) entity;
-            this.activated = true;
-          
+            this.applyBuff();
             this.setPosition(entity.getPosition());
             this.setHitbox(entity.getHitbox());
         }

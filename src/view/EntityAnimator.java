@@ -61,8 +61,9 @@ public class EntityAnimator {
             if (!((PowerUp) e).isActivated()) {
                 return ImageLoader.POWER_UP_IMAGES.get(new Pair<>(e.getID(), ((PowerUp) e).getType())).get(0);
             } else {
-                addIfNotPresent(e);
-                return getRightImage(e);
+//                addIfNotPresent(e);
+//                return getRightImage(e);
+                return null;
             }
         default :
             if (e.getID() != ID.PLAYER && e.getID() != ID.PLAYER2 && e.getID() != ID.BASIC_ENEMY && e.getID() != ID.ENL_OBSTACLE && e.getID() != ID.BNC_OBSTACLE && e.getID() != ID.SHOOT) {
