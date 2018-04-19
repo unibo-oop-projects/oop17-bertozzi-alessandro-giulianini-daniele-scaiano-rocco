@@ -119,4 +119,6 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceBasicEnemy{
 			this.setDead();
 		}
 	}
+	
+	
 }

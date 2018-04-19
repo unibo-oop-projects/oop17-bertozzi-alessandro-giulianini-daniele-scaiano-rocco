@@ -33,6 +33,10 @@ public enum ID {
      */
     FAST_ENEMY,
     /**
+     * A boss enemy {@link BossEnemy}.
+     */
+    BOSS_ENEMY,
+    /**
      * An enemy's shot {@link ShootEnemy}.
      */
     SHOOT,
