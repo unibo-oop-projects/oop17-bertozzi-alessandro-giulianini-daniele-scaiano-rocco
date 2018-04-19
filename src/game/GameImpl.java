@@ -26,7 +26,6 @@ public final class GameImpl implements Game {
     private final GameMode mode;
     private final Player player1;
     private final Optional<Player> player2;
-//    private final Optional<List<Enemy>> enemies;
     private final Optional<List<AbstractEnemy>> enemies;
     private final Optional<List<Obstacle>> asteroids;
     private final List<Bullet> bullets;

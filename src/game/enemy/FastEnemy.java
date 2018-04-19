@@ -34,9 +34,10 @@ public class FastEnemy extends AbstractEnemy implements InterfaceFastEnemy{
 	 * Method of {@link InterfaceFastEnemy}.
 	 */
 	@Override
-	public void createFastEnemy() {
+	public AbstractEnemy createFastEnemy() {
 		createEnemy();
 		setHitbox();
+		return this;
 	}
 	
 	/**

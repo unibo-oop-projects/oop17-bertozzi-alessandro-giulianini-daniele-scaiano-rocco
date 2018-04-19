@@ -36,9 +36,10 @@ public class BigEnemy extends AbstractEnemy implements InterfaceBigEnemy{
 	 * Method of {@link InterfaceBigEnemy}.
 	 */
 	@Override
-	public void createBigEnemy() {
+	public AbstractEnemy createBigEnemy() {
 		createEnemy();
 		setHitbox();
+		return this;
 	}
 	
 	/**

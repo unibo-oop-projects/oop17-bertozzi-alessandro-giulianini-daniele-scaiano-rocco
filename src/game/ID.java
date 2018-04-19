@@ -17,23 +17,23 @@ public enum ID {
      */
     BULLET,
     /**
-     * A basic enemy.
+     * A basic enemy {@link BasicEnemy}.
      */
     BASIC_ENEMY,
     /**
-     * A smart enemy,
+     * A smart enemy {@link SmartEnemy},
      */
     SMART_ENEMY,
     /**
-     * A big enemy,
+     * A big enemy {@link BigEnemy},
      */
     BIG_ENEMY,
     /**
-     * A fast enemy,
+     * A fast enemy {@link FastEnemy},
      */
     FAST_ENEMY,
     /**
-     * An enemy's shot.
+     * An enemy's shot {@link ShootEnemy}.
      */
     SHOOT,
 

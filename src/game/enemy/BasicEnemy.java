@@ -36,9 +36,10 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceBasicEnemy{
 	 * Method of {@link InterfaceBasicEnemy}.
 	 */
 	@Override 
-	public void createBasicEnemy() {
+	public AbstractEnemy createBasicEnemy() {
 		createEnemy();
 		setHitbox();
+		return this;
 	}
 
 	/**
