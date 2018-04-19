@@ -25,6 +25,7 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		super(null);
 		this.game = game;
 		setGame(game);
+		createSomething();
 		//createEnemies(nEnemy);
 		//createObstacles(nObstacle);
 	}

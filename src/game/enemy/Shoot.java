@@ -14,7 +14,7 @@ import view.ViewImpl;
  */
 public class Shoot extends Entity implements InterfaceShoot{
 	
-	private final static ID id = ID.SHOOT;
+	private static final ID id = ID.SHOOT;
 	private DirEnemy dir;
 	private Pair<Integer, Integer> vel;
 	private final int stdVel = 2;
@@ -42,7 +42,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	 * Method to check the direction of the shot and to set the velocity.
 	 */
 	private void whichVelocity() {
-		switch(dir){
+		switch(dir) {
 			case UP: vel.setX(0);
 			vel.setY(stdVel);
 				break;
