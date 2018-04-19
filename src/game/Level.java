@@ -1,7 +1,6 @@
 package game;
 
 import java.util.*;
-
 import game.enemy.*;
 import utilities.Pair;
 
@@ -26,8 +25,6 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		this.game = game;
 		setGame(game);
 		createSomething();
-		//createEnemies(nEnemy);
-		//createObstacles(nObstacle);
 	}
 	
 	/**
@@ -38,14 +35,14 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		myLevel++;
 		level++;
 		game.getPlayer().get(0).resetPosition();
-		if (myLevel != 5) {
+		if (myLevel <= 5) {
 			createSomething();
 		}
 		else {
-			//createBoss();
 			myLevel = 1;
 			nEnemy++;
 			nObstacle++;
+			createSomething();
 		}
 	}
 	
@@ -67,6 +64,9 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		case 4: create(nEnemy, ID.SMART_ENEMY);
 			create(nObstacle, ID.ENL_BNC_OBSTACLE);
 			break;
+		/*case 5: create(1, ID.BOSS_ENEMY);
+		 *  break;
+		 */
 		}
 	}
 	/**
