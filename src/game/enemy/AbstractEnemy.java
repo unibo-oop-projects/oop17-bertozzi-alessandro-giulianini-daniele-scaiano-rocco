@@ -44,7 +44,7 @@ public abstract class AbstractEnemy extends Entity{
 	/**
 	 * Method to create the enemi's coordinate X and Y.
 	 */
-	protected void createEnemy() {
+	protected AbstractEnemy createEnemy() {
 		do {
 			number = ThreadLocalRandom.current().nextDouble(0, WIDTH_X);
 		} while ((number > WIDTH_X / 3 && number < (WIDTH_X * 2) / 3) || model.busyX((int)number));	
@@ -54,6 +54,7 @@ public abstract class AbstractEnemy extends Entity{
 			number = ThreadLocalRandom.current().nextDouble(0, HEIGHT_Y);
 		} while ((number > HEIGHT_Y / 4 && number < (HEIGHT_Y * 3) / 4) || model.busyY((int)number));	
 		this.getPosition().setY((int)number);
+		return this;
 	}
 	
 	/**

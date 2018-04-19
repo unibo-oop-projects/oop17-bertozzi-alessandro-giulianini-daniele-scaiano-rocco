@@ -7,6 +7,7 @@ package game.enemy;
 public interface InterfaceFastEnemy {
 	/**
 	 * Method for create the enemies.
+	 * @return 
 	 */
-	void createFastEnemy();
+	AbstractEnemy createFastEnemy();
 }

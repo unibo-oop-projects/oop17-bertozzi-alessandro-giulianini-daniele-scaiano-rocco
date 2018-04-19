@@ -31,12 +31,13 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceSmartEnemy{
 	}
 	
 	/**
-	 * Method of {@link InterfaceBasicEnemy}.
+	 * Method of {@link InterfacSmartcEnemy}.
 	 */
 	@Override
-	public void createSmartEnemy() {
+	public AbstractEnemy createSmartEnemy() {
 		createEnemy();
 		setHitbox();
+		return this;
 	}
 	
 	/**

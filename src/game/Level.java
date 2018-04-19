@@ -1,42 +1,31 @@
 package game;
 
 import java.util.*;
-
-<<<<<<< HEAD
 import game.enemy.*;
-=======
 import utilities.Pair;
->>>>>>> f70fa34281b8398fec2f4868c4faa6a09ddef37f
 
 /**
  * 
  *
  */
-public class Level implements InterfaceLevel{
+public class Level extends AbstractLevel implements InterfaceLevel{
 	
 	private final GameImpl game;
+	private int myLevel = 1;
 	private int level = 1;
 	private int nEnemy = 2;
 	private int nObstacle = 1;
-	private final ObstacleFactory asteroits;
-	private final InterfaceBasicEnemy basicEnemy;
-	private final InterfaceSmartEnemy smartEnemy;
-	private final InterfaceBigEnemy bigEnemy;
-	private final InterfaceFastEnemy fastEnemy;
 	
 	/**
 	 * Classic constructor for Level Class. {@link Level}
 	 * @param game GameImpl
 	 */
 	public Level (final GameImpl game) {
+		super(null);
 		this.game = game;
-		asteroits = new ObstacleFactoryImpl();
-		basicEnemy = new BasicEnemy(game);
-		smartEnemy = new SmartEnemy(game);
-		bigEnemy = new BigEnemy(game);
-		fastEnemy = new FastEnemy(game);
-		createEnemies(nEnemy);
-		createObstacles(nObstacle);
+		setGame(game);
+		//createEnemies(nEnemy);
+		//createObstacles(nObstacle);
 	}
 	
 	/**
@@ -44,39 +33,42 @@ public class Level implements InterfaceLevel{
 	 */
 	@Override
 	public void nextLevel() {
+		myLevel++;
 		level++;
-		nEnemy++;
-		nObstacle++;
-		createEnemies(nEnemy);
-		createObstacles(nObstacle);
 		game.getPlayer().get(0).resetPosition();
+		if (myLevel != 5) {
+			createSomething();
+		}
+		else {
+			//createBoss();
+			myLevel = 1;
+			nEnemy++;
+			nObstacle++;
+		}
 	}
 	
 	/**
 	 * Method for create a number of {@link Enemy} and add to the enemies's list in {@link GameImpl}.
 	 * @param nEnemies int: Number of enemies to create.
 	 */
-	private void createEnemies(final int nEnemies) {
-		switch(level) {
-		case 1: 
+	private void createSomething() {
+		switch(myLevel) {
+		case 1: create(nEnemy, ID.BASIC_ENEMY);
+			create(nObstacle, ID.SMP_OBSTACLE);
+			break;
+		case 2: create(nEnemy, ID.FAST_ENEMY);
+			create(nObstacle, ID.BNC_OBSTACLE);
+			break;
+		case 3: create(nEnemy, ID.BIG_ENEMY);
+			create(nObstacle, ID.TML_OBSTACLE);
+			break;
+		case 4: create(nEnemy, ID.SMART_ENEMY);
+			create(nObstacle, ID.ENL_BNC_OBSTACLE);
+			break;
 		}
 	}
-	
 	/**
-	 * Method for create a number of {@link Obstacles} and add to the obstacles's list in {@link GameImpl}.
-	 * @param nEnemies int: Number of obsacles to create.
-	 */
-	private void createObstacles(final int nObstacles) {
-		for (int i = 0; i < nObstacles; i++) {
-			game.getObstacles().add(asteroits.createBouncingObstacle());
-//			game.getObstacles().add(asteroits.createBouncingObstacle());
-//			game.getObstacles().add(asteroits.createSimpleObstacle());
-//			game.getObstacles().add(asteroits.createTimeLimitedObstacle());
-		}
-	}
-
-	/**
-	 * Override of the InterfaceLevel's method.
+	 * Override of the InterfacemyLevel's method.
 	 */
 	@Override
 	public int getLevel() {
@@ -88,14 +80,9 @@ public class Level implements InterfaceLevel{
 	 */
 	@Override
 	public void resetLevel() {
-		level = 0;
-		nEnemy = 3;
-		nObstacle = 4;
+		myLevel = 1;
+		level = 1;
+		nEnemy = 2;
+		nObstacle = 1;
 	}
-	
-	/*private void createBasicEnemy(int nEnemy) {
-		for(int i = 0; i < nEnemy; i++) {
-			
-		}
-	}*/
 }

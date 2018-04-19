@@ -7,6 +7,7 @@ package game.enemy;
 public interface InterfaceBigEnemy {
 	/**
 	 * Method for create the enemies.
+	 * @return 
 	 */
-	void createBigEnemy();
+	AbstractEnemy createBigEnemy();
 }

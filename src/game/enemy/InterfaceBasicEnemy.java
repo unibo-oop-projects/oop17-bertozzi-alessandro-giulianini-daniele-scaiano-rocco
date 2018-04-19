@@ -8,5 +8,5 @@ public interface InterfaceBasicEnemy {
 	/**
 	 * Method for create the enemies.
 	 */
-	void createBasicEnemy();
+	AbstractEnemy createBasicEnemy();
 }
