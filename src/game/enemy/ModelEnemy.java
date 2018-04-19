@@ -1,22 +1,21 @@
-package game;
+package game.enemy;
 
 import java.util.*;
 
 /**
  * 
- * @author Rocco Alessandro Scaiano
  *
  */
 public class ModelEnemy implements InterfaceModelEnemy{
-	
 	private List<Integer> listEnemyX;
 	private List<Integer> listEnemyY;
-	private final static int sizePitcure = 12;
+	private int HIT;
 	
 	/**
 	 * Classic constructor of the ModelEnemy Class.
 	 */
-	public ModelEnemy() {
+	public ModelEnemy(final int HIT) {
+		this.HIT = HIT;
 		listEnemyX = new LinkedList<>();
 		listEnemyY = new LinkedList<>();
 	}
@@ -27,7 +26,7 @@ public class ModelEnemy implements InterfaceModelEnemy{
 	@Override
 	public boolean busyX(final int n2) {
 		for (int x : listEnemyX) {
-			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure )){
+			if (x == n2 || (x >= n2 - HIT && x <= n2 + HIT )){
 				return true;
 			}
 		}
@@ -39,8 +38,8 @@ public class ModelEnemy implements InterfaceModelEnemy{
 	 */
 	@Override
 	public boolean busyY(final int n2) {
-		for (int x : listEnemyX) {
-			if (x == n2 || (x >= n2 - sizePitcure && x <= n2 + sizePitcure ))
+		for (int x : listEnemyY) {
+			if (x == n2 || (x >= n2 - HIT && x <= n2 + HIT ))
 				return true;
 		}
 		return false;

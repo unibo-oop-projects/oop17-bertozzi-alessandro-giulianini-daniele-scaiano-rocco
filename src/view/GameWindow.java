@@ -13,11 +13,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import controller.KeyInput;
+import game.Entity;
 import game.GameMode;
-import game.GameObject;
 import game.ID;
 import game.Player;
-import utilities.ImageLoader;
 import utilities.Pair;
 
 /**
@@ -33,14 +32,18 @@ public final class GameWindow extends JPanel {
      */
     public static final String TITLE = "Game";
     private final HeadUpDisplay hud;
-    private List<Pair<GameObject, Image>> objects;
+    private final BackgroundAnimator bgAnimator;
+    private final EntityAnimator entAnimator;
+    private List<Pair<Entity, Image>> entities;
 
     /**
      * @param mode the game mode chosen
      * @param input the class that will catch the input from keyboard
      */
     public GameWindow(final GameMode mode, final KeyInput input) {
-        this.objects = Collections.synchronizedList(new LinkedList<>());
+        this.bgAnimator = new BackgroundAnimator(TITLE);
+        this.entAnimator = new EntityAnimator();
+        this.entities = Collections.synchronizedList(new LinkedList<>());
         this.setFocusable(true);
         this.setDoubleBuffered(true);
         this.hud = mode.equals(GameMode.SINGLEPLAYER) ? new SinglePlayerDisplay() : new MultiPlayerDisplay();
@@ -54,10 +57,10 @@ public final class GameWindow extends JPanel {
      * @param score the current score
      * @param level the current level
      */
-    public void render(final List<GameObject> gameEntities, final int score, final int level) {
-        this.objects.clear();
-        gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, ImageLoader.loadImage(e)))
-        .forEach(p -> this.objects.add(p));
+    public void render(final List<Entity> gameEntities, final int score, final int level) {
+        this.entities.clear();
+        gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.getImage(e)))
+            .forEach(p -> this.entities.add(p));
         this.repaint();
         hud.render(gameEntities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
                          .map(e -> (Player) e).collect(Collectors.toList()), score, level);
@@ -67,8 +70,8 @@ public final class GameWindow extends JPanel {
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
         final JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
-        g.drawImage(ImageLoader.loadBackground(GameWindow.TITLE), 0, 0, frame.getWidth(), frame.getHeight() - frame.getInsets().top, this);
-        this.objects.forEach(p -> {
+        g.drawImage(bgAnimator.loadImage(), 0, 0, frame.getWidth(), frame.getHeight() - frame.getInsets().top, this);
+        this.entities.forEach(p -> {
             g.drawImage(p.getY(), 
             (int) p.getX().getHitbox().getMinX(),
             (int) p.getX().getHitbox().getMinY(), 

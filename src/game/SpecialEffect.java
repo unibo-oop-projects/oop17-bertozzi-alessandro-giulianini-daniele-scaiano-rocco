@@ -1,11 +1,14 @@
 package game;
 
-import controller.GameLoop;
+import java.awt.Rectangle;
+
 import utilities.Pair;
+import view.EntityAnimator;
+
 /**
  *
  */
-public final class SpecialEffect extends Entity {
+public final class SpecialEffect extends TimedEntity {
 
     /**
      * This enum identifies the different types of Explosions in the game.
@@ -14,7 +17,7 @@ public final class SpecialEffect extends Entity {
         /**
          * What happens when an enemy dies.
          */
-        Explosion(4 * GameLoop.FPS);
+        EXPLOSION(81 * EntityAnimator.FRAMES_FOR_EACH_IMAGE);
         private final int lifetime;
         /**
          * @param lifetime the lifetime of the explosion
@@ -30,26 +33,36 @@ public final class SpecialEffect extends Entity {
         }
     }
  
-    private int lifetime;
+    private final SpecialEffectType type;
+
     /**
      * @param id the {@link ID} of the Entity
      * @param position 
-     * @param lifetime how much this entity will last for
+     * @param hitbox 
+     * @param type the type of this effect
      */
-    public SpecialEffect(final ID id, final Pair<Integer, Integer> position, final int lifetime) {
-        super(position, 0, 0, id);
-        this.lifetime = lifetime;
+    public SpecialEffect(final ID id, final Pair<Integer, Integer> position, final Rectangle hitbox, final SpecialEffectType type) {
+        super(position, 0, 0, id, type.getLifetime());
+        this.setHitbox(hitbox);
+        this.type = type;
     }
 
     @Override
     public void update() {
-        this.lifetime--;
-        if (this.lifetime <= 0) {
+        this.tick();
+        if (this.isEnded()) {
             this.setDead();
         }
     }
 
     @Override
     public void collide(final Entity entity) {
+    }
+
+    /**
+     * @return the type of the effect
+     */
+    public SpecialEffectType getType() {
+        return this.type;
     }
 }

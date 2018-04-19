@@ -16,7 +16,7 @@ public class ObstacleHitBox extends Rectangle {
      * @param position position of the {@link Obstacle}.
      * @param sideLength length of the side.
      */
-    public ObstacleHitBox(final Pair<java.lang.Double, java.lang.Double> position, final int sideLength) { //must specify java.lang package to distinguish Double from java.awt.geom.Rectangle2d.Double
+    public ObstacleHitBox(final Pair<java.lang.Integer, java.lang.Integer> position, final int sideLength) { //must specify java.lang package to distinguish Double from java.awt.geom.Rectangle2d.Double
         super(position.getX().intValue() - sideLength / 2, position.getY().intValue() - sideLength / 2, sideLength, sideLength);
         this.sideLength = sideLength;
     }
@@ -24,7 +24,7 @@ public class ObstacleHitBox extends Rectangle {
      * Updates the location of the hitBox.
      * @param position new position of the {@link Entity}
      */
-    public void updateHitBox(final Pair<java.lang.Double, java.lang.Double> position) {
+    public void updateHitBox(final Pair<java.lang.Integer, java.lang.Integer> position) {
         this.setLocation(position.getX().intValue() - this.sideLength / 2, position.getY().intValue() - this.sideLength / 2);
     }
 

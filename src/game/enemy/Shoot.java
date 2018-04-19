@@ -46,9 +46,9 @@ public class Shoot extends Entity implements InterfaceShoot{
 			vel.setY(stdVel);
 				break;
 			case DOWN: vel.setX(0);
-			vel.setY(- stdVel);
+			vel.setY(-stdVel);
 				break;
-			case LEFT: vel.setX(- stdVel);
+			case LEFT: vel.setX(-stdVel);
 			vel.setY(0);
 				break;
 			case RIGHT: vel.setX(stdVel);
@@ -57,14 +57,14 @@ public class Shoot extends Entity implements InterfaceShoot{
 			case U_R: vel.setX(stdVel);
 			vel.setY(stdVel);
 				break;
-			case U_L: vel.setX(- stdVel);
+			case U_L: vel.setX(-stdVel);
 			vel.setY(stdVel);
 				break;
 			case D_R: vel.setX(stdVel);
-			vel.setY(- stdVel);
+			vel.setY(-stdVel);
 				break;
-			case D_L: vel.setX(- stdVel);
-			vel.setY(- stdVel);
+			case D_L: vel.setX(-stdVel);
+			vel.setY(-stdVel);
 				break;
 			default: 
 				break;
@@ -78,8 +78,8 @@ public class Shoot extends Entity implements InterfaceShoot{
 	public void update() {
 		whichVelocity();
 		this.setPosition(new Pair<Integer, Integer>(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY()));
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
-		if(this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT||this.getPosition().getY() < 0||this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH||this.getPosition().getX() < 0) {
+		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
+		if(this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0||this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH||this.getPosition().getX() < 0) {
 			this.setDead();
 		}
 	}

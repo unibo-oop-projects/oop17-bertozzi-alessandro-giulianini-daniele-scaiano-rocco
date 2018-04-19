@@ -5,7 +5,7 @@ import java.util.List;
 import javax.swing.JPanel;
 
 import controller.Controller;
-import game.GameObject;
+import game.Entity;
 
 /**
  * 
@@ -18,11 +18,11 @@ public interface View {
 
     /**
      * Draws the view. Must be called in every cycle of the gameLoop
-     * @param list All the entities currently in the game
+     * @param list all the entities currently in the game
      * @param score the current score
      * @param level the current level
      */
-    void draw(List<GameObject> list, int score, int level);
+    void draw(List<Entity> list, int score, int level);
 
     /**
      * @return the controller bound to the view

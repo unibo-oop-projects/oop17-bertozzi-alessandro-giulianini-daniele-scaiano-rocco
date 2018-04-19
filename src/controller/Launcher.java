@@ -1,5 +1,6 @@
 package controller;
 
+import utilities.ImageLoader;
 import view.View;
 import view.ViewImpl;
 
@@ -18,6 +19,7 @@ public final class Launcher {
         final Controller controller = new ControllerImpl();
         final View view = new ViewImpl(controller);
         controller.setView(view);
+        ImageLoader.findImages();
         view.start();
     }
 }

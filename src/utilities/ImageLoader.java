@@ -1,69 +1,146 @@
 package utilities;
 
 import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.IntStream;
 
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
-import game.Bullet;
-import game.GameObject;
 import game.ID;
+import game.SpecialEffect.SpecialEffectType;
+import game.buffs.PowerUpType;
 import view.EndScreen;
+import view.GameWindow;
 
 /**
  * The class that loads all the images used in the game.
  */
 public final class ImageLoader {
-    private static final Map<String, Image> IMAGES = new HashMap<>();
+    /**
+     * Images for all the entity except powerUps, specialEffects and bullets which are handled separately.
+     */
+    public static final Map<ID, List<Image>> ENTITY_IMAGES = new HashMap<>();
+    /**
+     * Static images for powerUps.
+     */
+    public static final Map<Pair<ID, PowerUpType>, List<Image>> POWER_UP_IMAGES = new HashMap<>();
+    /**
+     * Animations for powerUps.
+     */
+    public static final Map<Pair<ID, PowerUpType>, List<Image>> POWER_UP_ANIMATIONS = new HashMap<>();
+    /**
+     * Animations for specialEffects.
+     */
+    public static final Map<Pair<ID, SpecialEffectType>, List<Image>> SPECIAL_EFFECT_ANIMATIONS = new HashMap<>();
+    /**
+     * Images for backgrounds.
+     */
+    public static final Map<String, List<Image>> BACKGROUND_IMAGES = new HashMap<>();
+    /**
+     * Images for bullets.
+     */
+    public static final Map<Pair<ID, ID>, List<Image>> BULLETS_IMAGES = new HashMap<>();
+
+    private static final File IMAGES_DIRECTORY = new File("res");
+
     private ImageLoader() { }
+
     /**
-     * Loads the right image from res folder.
-     * 
-     * @param entity the entity which we need the image of
-     * @return the Image for the entity
+     * Loads all the images in the res folder.
      */
-    public static Image loadImage(final GameObject entity) {
-        final String path;
-        switch (entity.getID()) {
-        case PLAYER2 : path = "res\\2ndShip.png";
-        break;
-        case BULLET :  path = ((Bullet) entity).getOwner() == ID.PLAYER ? "res\\blueBeam.png" : "res\\redBeam.png";
-        break;
-        case BASIC_ENEMY : path = "res\\enemy.png";
-        break;
-        case ACC_BNC_OBSTACLE : path = "res\\asteroid01.png";
-        break;
-        case PLAYER : path = "res\\1stShip.png";
-        break;
-        case SHOOT : path = "res\\enemyBeam.png";
-        break;
-        default :      path = "res\\asteroid02.png";
+    public static void findImages() {
+        if (IMAGES_DIRECTORY.exists() && IMAGES_DIRECTORY.isDirectory()) {
+            Arrays.stream(IMAGES_DIRECTORY.listFiles()).forEach(f -> {
+                final String image = f.getPath();
+                System.out.println(image);
+                Optional<ID> id = Optional.empty();
+                Optional<String> name = Optional.empty();
+                Optional<ID> owner = Optional.empty();
+                Optional<Pair<PowerUpType, Boolean>> puType = Optional.empty();
+                Optional<SpecialEffectType> seType = Optional.empty();
+                switch (image) {
+                case "res\\1stShip.png" : id = Optional.of(ID.PLAYER);
+                break;
+                case "res\\2ndShip.png" : id = Optional.of(ID.PLAYER2);
+                break;
+                case "res\\asteroid01.png" : id = Optional.of(ID.BNC_OBSTACLE);
+                break;
+                case "res\\asteroid02.png" : id = Optional.of(ID.ENL_OBSTACLE);
+                break;
+                case "res\\enemyBeam.png" : id = Optional.of(ID.SHOOT);
+                break;
+                case "res\\enemy.png" : id = Optional.of(ID.BASIC_ENEMY);
+                break;
+                case "res\\blueBeam.png" : id = Optional.of(ID.BULLET); owner = Optional.of(ID.PLAYER);
+                break;
+                case "res\\redBeam.png" : id = Optional.of(ID.BULLET); owner = Optional.ofNullable(ID.PLAYER2);
+                break;
+                case "res\\background.jpg" : name = Optional.of(GameWindow.TITLE);
+                break;
+                case "res\\galaxy.png" : name = Optional.of(EndScreen.TITLE);
+                break;
+                case "res\\explosion.png" : id = Optional.of(ID.EFFECT); seType = Optional.of(SpecialEffectType.EXPLOSION);
+                break;
+                default : System.out.println("Unused image");
+                }
+                if (owner.isPresent()) {
+                    BULLETS_IMAGES.put(new Pair<>(id.get(), owner.get()), loadSingleImage(image));
+                } else if (name.isPresent()) {
+                    BACKGROUND_IMAGES.put(name.get(), loadSingleImage(image));
+                } else if (puType.isPresent()) {
+                    if (puType.get().getY()) {
+                        POWER_UP_ANIMATIONS.put(new Pair<>(id.get(), puType.get().getX()), loadMultipleImages(image));
+                    } else {
+                        POWER_UP_IMAGES.put(new Pair<>(id.get(), puType.get().getX()), loadSingleImage(image));
+                    }
+                } else if (seType.isPresent()) {
+                    SPECIAL_EFFECT_ANIMATIONS.put(new Pair<>(id.get(), seType.get()), loadMultipleImages(image));
+                } else if (id.isPresent()) {
+                    ENTITY_IMAGES.put(id.get(), loadSingleImage(image));
+                }
+            });
         }
-        addIfNotPresent(path);
-        return IMAGES.get(path);
-    }
-    /**
-     * Loads the Background's Image.
-     * 
-     * @param windowCurrentlyDisplayed 
-     * @return the Image used for the game background
-     */
-    public static Image loadBackground(final String windowCurrentlyDisplayed) {
-        final String path;
-        switch (windowCurrentlyDisplayed) {
-        case EndScreen.TITLE : path = "res\\lose.gif";
-        break;
-        default :              path = "res\\background.jpg";
-        }
-        addIfNotPresent(path);
-        return IMAGES.get(path);
     }
 
-    private static void addIfNotPresent(final String path) {
-        if (!IMAGES.containsKey(path)) {
-            final Image image = new ImageIcon(path).getImage();
-            IMAGES.put(path, image);
+    private static List<Image> loadSingleImage(final String image) {
+        return Arrays.asList(new ImageIcon(image).getImage());
+    }
+
+    private static List<Image> loadMultipleImages(final String image) {
+        final List<Image> list = new ArrayList<>();
+        final int width;
+        final int height;
+        final int rows;
+        final int cols;
+        if (image.equals("res\\explosion.png")) {
+            width = 100;
+            height = 100;
+            rows = 8;
+            cols = 8;
+        } else {
+            width = 100;
+            height = 100;
+            rows = 9;
+            cols = 9;
         }
+        try {
+            final BufferedImage img = ImageIO.read(new File(image));
+            IntStream.rangeClosed(0, rows).forEach(i -> IntStream.rangeClosed(0, cols).forEach(j -> {
+                list.add(img.getSubimage(j * width, i * height, width, height));
+                System.out.println("Loaded" + i + " " + j);
+            }));
+        } catch (final IOException e) {
+            System.out.println("Error loading SpriteSheet");
+        }
+        return list;
     }
 }
