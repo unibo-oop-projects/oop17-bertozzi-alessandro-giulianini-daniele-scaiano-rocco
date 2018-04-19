@@ -98,7 +98,7 @@ public class EntityAnimator {
         if (!this.animations.containsKey(entity)) {
             switch (entity.getID()) {
             case POWER_UP : 
-                this.animations.put(entity, ImageLoader.POWER_UP_ANIMATIONS.get(new Pair<>(entity.getID(), ((PowerUp) entity).getType())));
+                this.animations.put(entity, ImageLoader.POWER_UP_ANIMATIONS.get(entity.getID()));
                 this.timeOfLastImage.put(entity, ((PowerUp) entity).getTimeLeft());
                 break;
             case EFFECT :

@@ -40,15 +40,17 @@ public final class ViewImpl extends JFrame implements View {
         this.setTitle("SpaceWar 2.0");
         this.controller = controller;
         this.currentCards = new ArrayList<>();
-        this.setMinimumSize(new Dimension(SCREEN_WIDTH + SCREEN_WIDTH / AVERAGE_SIDE_BORDERS_RELATIVE_SIZE, 
-                                            SCREEN_HEIGHT + SCREEN_HEIGHT / AVERAGE_TITLE_RELATIVE_SIZE));
+//        this.setMinimumSize(new Dimension(SCREEN_WIDTH + SCREEN_WIDTH / AVERAGE_SIDE_BORDERS_RELATIVE_SIZE, 
+//                                            SCREEN_HEIGHT + SCREEN_HEIGHT / AVERAGE_TITLE_RELATIVE_SIZE));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setLocationRelativeTo(null);
         this.mainPanel = new JPanel(cards);
+        this.mainPanel.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.add(mainPanel);
-        this.mainPanel.add(new SwingMenu(this),  "Menu");
+        this.mainPanel.add(new SwingMenu(this), "Menu");
         this.currentCards.add(SwingMenu.TITLE);
+        this.pack();
+        this.setLocationRelativeTo(null);
     }
 
     @Override

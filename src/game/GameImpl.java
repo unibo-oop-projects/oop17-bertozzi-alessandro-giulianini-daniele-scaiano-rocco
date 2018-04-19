@@ -20,7 +20,7 @@ public final class GameImpl implements Game {
 
     private static final int ASTEROID_DEAD = 10;
     private static final int ENEMY_DEAD = 100;
-//    private static final int POWER_UP_GOT = 150;
+    private static final int POWER_UP_GOT = 150;
 
     private GameState state;
     private final GameMode mode;
@@ -38,6 +38,7 @@ public final class GameImpl implements Game {
     private Optional<GlobalPowerUp> globalPowerUp;
     private int score;
     private boolean freeze;
+    private boolean nuke;
 
     /**
      * @param mode the gamemode chosen
@@ -67,24 +68,27 @@ public final class GameImpl implements Game {
         }
     }
 
+    /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
     @Override
-    public void update() {
-        this.input.update();
-        this.playerPowerUps.forEach(pu -> pu.update());
-        this.player1.update();
-        if (this.mode.equals(GameMode.MULTIPLAYER)) {
-            this.player2.get().update();
-        }
-        if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
-            this.enemies.get().forEach(e -> e.update());
-            this.asteroids.get().forEach(a -> a.update());
-            this.shoots.get().forEach(s -> s.update());
+    public synchronized void update() {
+        if (!this.nuke) {
+            this.input.update();
+            this.playerPowerUps.forEach(pu -> pu.update());
+            this.player1.update();
+            if (this.mode.equals(GameMode.MULTIPLAYER)) {
+                this.player2.get().update();
+            }
+            if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
+                this.enemies.get().forEach(e -> e.update());
+                this.asteroids.get().forEach(a -> a.update());
+                this.shoots.get().forEach(s -> s.update());
+            }
+            this.bullets.forEach(b -> b.update());
+            this.effects.forEach(e -> e.update());
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.globalPowerUp.isPresent()) {
             this.globalPowerUp.get().update();
         }
-        this.bullets.forEach(b -> b.update());
-        this.effects.forEach(e -> e.update());
     }
  
     /**
@@ -150,13 +154,15 @@ public final class GameImpl implements Game {
             });
             if (this.globalPowerUp.isPresent()) {
                 if (this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
-                    this.globalPowerUp.get().collide(this.player1);
                     this.globalPowerUp.get().setGame(this);
+                    this.globalPowerUp.get().collide(this.player1);
+                    this.score += (POWER_UP_GOT * 2);
                 }
             }
         }
         this.playerPowerUps.stream().filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
             pu.collide(this.player1);
+            this.score += POWER_UP_GOT;
         });
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;
@@ -188,8 +194,9 @@ public final class GameImpl implements Game {
         this.effects.removeIf(e -> e.isDead());
     }
 
+    /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
     @Override
-    public List<Entity> getEntities() {
+    public synchronized List<Entity> getEntities() {
         final List<Entity> temp = new LinkedList<>();
         temp.add(this.player1);
         if (this.player2.isPresent()) {
@@ -206,10 +213,10 @@ public final class GameImpl implements Game {
             temp.addAll(this.shoots.get());
         }
         temp.addAll(this.playerPowerUps);
+        temp.addAll(this.effects);
         if (this.globalPowerUp.isPresent()) {
             temp.add(globalPowerUp.get());
         }
-        temp.addAll(this.effects);
         return temp;
     }
 
@@ -300,6 +307,13 @@ public final class GameImpl implements Game {
      */
     public void setFreeze() {
         this.freeze = !this.freeze;
+    }
+
+    /**
+     * Sets or unsets nuke.
+     */
+    public void setNuke() {
+        this.nuke = !this.nuke;
     }
 
     @Override
