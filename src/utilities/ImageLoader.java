@@ -128,6 +128,11 @@ public final class ImageLoader {
                 } else if (seType.isPresent()) {
                     SPECIAL_EFFECT_ANIMATIONS.put(new Pair<>(id.get(), seType.get()), loadMultipleImages(image));
                 } else if (id.isPresent()) {
+                    if (id.get().equals(ID.BASIC_ENEMY)) {
+                        ENTITY_IMAGES.put(ID.BIG_ENEMY, loadSingleImage(image));
+                        ENTITY_IMAGES.put(ID.FAST_ENEMY, loadSingleImage(image));
+                        ENTITY_IMAGES.put(ID.SMART_ENEMY, loadSingleImage(image));
+                    }
                     ENTITY_IMAGES.put(id.get(), loadSingleImage(image));
                 }
             });
