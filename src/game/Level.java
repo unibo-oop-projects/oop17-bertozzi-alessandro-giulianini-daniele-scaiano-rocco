@@ -2,11 +2,7 @@ package game;
 
 import java.util.*;
 
-<<<<<<< HEAD
 import game.enemy.*;
-=======
-import utilities.Pair;
->>>>>>> f70fa34281b8398fec2f4868c4faa6a09ddef37f
 
 /**
  * 

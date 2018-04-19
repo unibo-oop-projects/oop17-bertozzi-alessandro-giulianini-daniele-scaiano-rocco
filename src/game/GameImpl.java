@@ -7,13 +7,11 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
-<<<<<<< HEAD
+import game.enemy.AbstractEnemy;
 import game.enemy.Shoot;
-=======
 import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
->>>>>>> f70fa34281b8398fec2f4868c4faa6a09ddef37f
 
 /**
  * 
@@ -28,16 +26,12 @@ public final class GameImpl implements Game {
     private final GameMode mode;
     private final Player player1;
     private final Optional<Player> player2;
-    private final Optional<List<Enemy>> enemies;
+//    private final Optional<List<Enemy>> enemies;
+    private final Optional<List<AbstractEnemy>> enemies;
     private final Optional<List<Obstacle>> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private KeyInput input;
-<<<<<<< HEAD
-    //AGGIUNTA DA SCAIANO
-  //private final Optional<List<AbstractEnemy>> enemies;
-=======
->>>>>>> f70fa34281b8398fec2f4868c4faa6a09ddef37f
     private final InterfaceLevel level;
     private final Optional<List<Shoot>> shoots;
     private final List<PlayerPowerUp> playerPowerUps;
@@ -182,7 +176,7 @@ public final class GameImpl implements Game {
 
     private void removeDeadEntities() {
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-            final List<Enemy> deadEnemies = this.enemies.get().stream()
+            final List<AbstractEnemy> deadEnemies = this.enemies.get().stream()
                     .filter(e -> e.isDead())
                     .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
                     .peek(e -> this.effects.add(new SpecialEffect(ID.EFFECT, e.getPosition(), e.getHitbox(), SpecialEffectType.EXPLOSION)))
@@ -272,7 +266,7 @@ public final class GameImpl implements Game {
     /**
      * @return the list of enemies in the game
      */
-    public Optional<List<Enemy>> getEnemies() {
+    public Optional<List<AbstractEnemy>> getEnemies() {
         return this.enemies;
     }
 
