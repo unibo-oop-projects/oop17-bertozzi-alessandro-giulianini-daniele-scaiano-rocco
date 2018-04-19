@@ -32,6 +32,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 		super(new Pair<Integer, Integer>(enemyX, enemyY) , 0, 0, id);
 		this.dir = dir;
 		this.game = game;
+		vel = new Pair<Integer, Integer>(0, 0);
 		whichVelocity();
 		setVelocity(vel.getX(), vel.getY());
 		setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
