@@ -7,9 +7,13 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
+<<<<<<< HEAD
+import game.enemy.Shoot;
+=======
 import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
+>>>>>>> f70fa34281b8398fec2f4868c4faa6a09ddef37f
 
 /**
  * 
@@ -29,6 +33,11 @@ public final class GameImpl implements Game {
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private KeyInput input;
+<<<<<<< HEAD
+    //AGGIUNTA DA SCAIANO
+  //private final Optional<List<AbstractEnemy>> enemies;
+=======
+>>>>>>> f70fa34281b8398fec2f4868c4faa6a09ddef37f
     private final InterfaceLevel level;
     private final Optional<List<Shoot>> shoots;
     private final List<PlayerPowerUp> playerPowerUps;
