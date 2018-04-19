@@ -23,8 +23,8 @@ public final class PowerUpSpawner {
      */
     public PowerUpSpawner() {
         final Random random = new Random();
-        this.spawnNuke = random.nextInt(100);
-        this.spawnFreeze = random.nextInt(100);
+        this.spawnNuke = random.nextInt(50);
+        this.spawnFreeze = random.nextInt(50);
     }
 
     /**
@@ -37,7 +37,7 @@ public final class PowerUpSpawner {
         final BuffingStrategy strategy = level < 5 ? new LowGradeBuff() : level < 10 ? new BasicBuff() : new HighGradeBuff();
         int randomNumber;
         PowerUpType type;
-        int numberOfPowerUpsToSpawn = random.nextInt(4) + 1;
+        int numberOfPowerUpsToSpawn = random.nextInt(3) + 1;
         while (numberOfPowerUpsToSpawn > 0) {
             randomNumber = random.nextInt(4);
             switch (randomNumber) {

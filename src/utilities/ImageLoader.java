@@ -105,7 +105,10 @@ public final class ImageLoader {
                 break;
                 case "res\\shieldDynamic.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.SHIELD, true));
                 break;
-
+                case "res\\nuke.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.NUKE, false));
+                break;
+                case "res\\snowflake.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.FREEZE, false));
+                break;
                 default : System.out.println("Unused image");
                 }
                 if (owner.isPresent()) {

@@ -50,6 +50,13 @@ public final class GameWindow extends JPanel {
         this.setPreferredSize(new Dimension(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
         this.add(this.hud);
         this.addKeyListener(input);
+        this.setFocusIfNotPresent();
+    }
+
+    private void setFocusIfNotPresent() {
+        if (!this.hasFocus()) {
+            this.requestFocusInWindow();
+        }
     }
 
     /**
@@ -58,6 +65,7 @@ public final class GameWindow extends JPanel {
      * @param level the current level
      */
     public void render(final List<Entity> gameEntities, final int score, final int level) {
+        this.setFocusIfNotPresent();
         this.entities.clear();
         gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.getImage(e)))
             .forEach(p -> this.entities.add(p));
@@ -69,8 +77,7 @@ public final class GameWindow extends JPanel {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        final JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
-        g.drawImage(bgAnimator.loadImage(), 0, 0, frame.getWidth(), frame.getHeight() - frame.getInsets().top, this);
+        g.drawImage(bgAnimator.loadImage(), 0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT, this);
         this.entities.forEach(p -> {
             g.drawImage(p.getY(), 
             (int) p.getX().getHitbox().getMinX(),

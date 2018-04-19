@@ -10,9 +10,7 @@ import java.util.stream.IntStream;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 
 import game.GameMode;
 
@@ -63,12 +61,10 @@ public final class EndScreen extends JPanel {
         this.backToMenu.setFont(new Font("arial", 2, this.getHeight() / 12));
         g.setFont(new Font("arial", 2, this.getHeight() / 10));
         g.setColor(Color.BLACK);
-        final JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
-        g.drawImage(bgAnimator.loadImage(), 0, 0, frame.getWidth(), frame.getHeight() - frame.getInsets().top, this);
+        g.drawImage(bgAnimator.loadImage(), 0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT, this);
         if (mode.equals(GameMode.MULTIPLAYER)) {
             g.drawString(this.toDisplay, MULTIPLAYER_STRING_X_POSITION, STRING_Y_POSITION);
-        }
-        if (this.score > 0) {
+        } else {
             g.drawString("Score : " + Integer.toString(score), SINGLEPLAYER_STRING_X_POSITION, STRING_Y_POSITION);
         }
     }
