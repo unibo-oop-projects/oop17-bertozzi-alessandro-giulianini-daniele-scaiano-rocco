@@ -26,7 +26,7 @@ public enum PowerUpType {
      * I don't want to tell what this does. Get one and you'll see.
      * Caution. It's a nuclear weapon.
      */
-    NUKE(false, GameLoop.FPS * 10),
+    NUKE(false, 1),
     /**
      * I don't want to tell what this does. Get one and you'll see.
      * It's suddenly cold isn't it.
