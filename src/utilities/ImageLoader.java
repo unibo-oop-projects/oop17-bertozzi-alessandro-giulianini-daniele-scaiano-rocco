@@ -119,11 +119,11 @@ public final class ImageLoader {
                     BULLETS_IMAGES.put(new Pair<>(id.get(), owner.get()), loadSingleImage(image));
                 } else if (name.isPresent()) {
                     BACKGROUND_IMAGES.put(name.get(), loadSingleImage(image));
-//                    BACKGROUND_IMAGES.merge(name.get(), loadSingleImage(image), (x, y) -> {
-//                        final List<Image> list = new ArrayList<>(x);
-//                        list.addAll(y);
-//                        return list;
-//                    });
+                    BACKGROUND_IMAGES.merge(name.get(), loadSingleImage(image), (x, y) -> {
+                        final List<Image> list = new ArrayList<>(x);
+                        list.addAll(y);
+                        return list;
+                    });
                 } else if (puType.isPresent()) {
                     if (puType.get().getY()) {
                         POWER_UP_ANIMATIONS.put(new Pair<>(id.get(), puType.get().getX()), loadMultipleImages(image));
