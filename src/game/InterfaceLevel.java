@@ -16,8 +16,11 @@ public interface InterfaceLevel {
 	 */
 	void resetLevel();
 	/**
-	 * Method to go to the next level.
+	 * Method to go to the next level in singleplayer.
 	 */
-	void nextLevel();
-	
+	void nextLevelSingle();
+	/**
+	 * Method to go to the next level in multiplayer.
+	 */
+	void nextLevelMulti();
 }

@@ -21,17 +21,22 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 * @param game GameImpl
 	 */
 	public Level (final GameImpl game) {
-		super(null);
+		super();
 		this.game = game;
 		setGame(game);
-		createSomething();
+		if (game.getMode() == GameMode.SINGLEPLAYER) {
+			createSomething();
+		}
+		else {
+			nextLevelMulti();
+		}
 	}
 	
 	/**
 	 * Override of the InterfaceLevel's method.
 	 */
 	@Override
-	public void nextLevel() {
+	public void nextLevelSingle() {
 		myLevel++;
 		level++;
 		game.getPlayer().get(0).resetPosition();
@@ -87,5 +92,14 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		level = 1;
 		nEnemy = 2;
 		nObstacle = 1;
+	}
+	
+	/**
+	 * Override of the InterfaceLevel's method.
+	 */
+	@Override
+	public void nextLevelMulti() {
+		create(nEnemy, ID.BNC_OBSTACLE);
+		nEnemy++;
 	}
 }

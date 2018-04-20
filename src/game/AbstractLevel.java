@@ -9,23 +9,18 @@ import game.enemy.*;
 public abstract class AbstractLevel {
 
 	private GameImpl game;
-	private final ObstacleFactory obstacles;
-	private final InterfaceBasicEnemy basicEnemy;
-	private final InterfaceFastEnemy fastEnemy;
-	private final InterfaceBigEnemy bigEnemy;
-	private final InterfaceSmartEnemy smartEnemy;
+	private ObstacleFactory obstacles;
+	private InterfaceEnemy basicEnemy;
+	private InterfaceEnemy fastEnemy;
+	private InterfaceEnemy bigEnemy;
+	private InterfaceEnemy smartEnemy;
+	private InterfaceEnemy bossEnemy;
 	
 	/**
 	 * 
-	 * @param game
 	 */
-	public AbstractLevel(final GameImpl game) {
-		this.game = game;
+	public AbstractLevel() {
 		obstacles = new ObstacleFactoryImpl();
-		basicEnemy = new BasicEnemy(game);
-		fastEnemy = new FastEnemy(game);
-		bigEnemy = new BigEnemy(game);
-		smartEnemy = new SmartEnemy(game);
 	}
 	
 	/**
@@ -34,6 +29,11 @@ public abstract class AbstractLevel {
 	 */
 	protected void setGame(final GameImpl game) {
 		this.game = game;
+		basicEnemy = new BasicEnemy(game);
+		fastEnemy = new FastEnemy(game);
+		bigEnemy = new BigEnemy(game);
+		smartEnemy = new SmartEnemy(game);
+		bossEnemy = new BossEnemy(game);
 	}
 	
 	/**
@@ -44,20 +44,22 @@ public abstract class AbstractLevel {
 	protected void create(final int number, final ID id) {
 		switch(id) {
 		case BASIC_ENEMY: for (int i = 0; i < number; i++) {
-			game.getEnemies().get().add(basicEnemy.createBasicEnemy());
+			game.getEnemies().get().add(basicEnemy.createThisEnemy());
 		}
 			break;
 		case FAST_ENEMY: for (int i = 0; i < number; i++) {
-			game.getEnemies().get().add(fastEnemy.createFastEnemy());
+			game.getEnemies().get().add(fastEnemy.createThisEnemy());
 		}
 			break;
 		case BIG_ENEMY: for (int i = 0; i < number; i++) {
-			game.getEnemies().get().add(bigEnemy.createBigEnemy());
+			game.getEnemies().get().add(bigEnemy.createThisEnemy());
 		}
 			break;
 		case SMART_ENEMY: for (int i = 0; i < number; i++) {
-			game.getEnemies().get().add(smartEnemy.createSmartEnemy());
+			game.getEnemies().get().add(smartEnemy.createThisEnemy());
 		}
+			break;
+		case BOSS_ENEMY: game.getEnemies().get().add(bossEnemy.createThisEnemy());
 			break;
 		case SMP_OBSTACLE: for (int i = 0; i < number; i++) {
 			game.getObstacles().add(obstacles.createSimpleObstacle());
