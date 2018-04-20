@@ -81,8 +81,10 @@ public class HighscoreManager {
      * @return toBeReturned
      */
     public ArrayList<String> getHighscores() {
+        
         ArrayList<String> toBeReturned = new ArrayList<>();
         try {
+            highscores.clear();
             readFile();
             for (int i : highscores) {
                 toBeReturned.add(String.valueOf(i));

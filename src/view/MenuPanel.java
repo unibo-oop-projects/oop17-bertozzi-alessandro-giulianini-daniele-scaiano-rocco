@@ -53,7 +53,6 @@ public class MenuPanel extends GamePanel {
         });
         this.prepareButton("Close", this).addActionListener(e -> {
             if (this.type == MenuType.Pause) {
-                System.out.println("no pmd");
                 this.getView().getController().abortGameLoop();
                 //new EndScreen().display();
             }
