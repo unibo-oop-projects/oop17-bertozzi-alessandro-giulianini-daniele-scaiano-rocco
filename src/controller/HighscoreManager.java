@@ -24,12 +24,12 @@ public class HighscoreManager {
     private void readFile() {
         InputStream in = null;
         BufferedReader br = null;
+        String s;
         try {
             in = this.getClass().getResourceAsStream(FILE_NAME);
             br = new BufferedReader(new InputStreamReader(in));
-            while (br.readLine() != null) {
-                highscores.add(Integer.parseInt(br.readLine()));
-                System.out.println(highscores.get(0));
+            while ((s = br.readLine()) != null) {
+                highscores.add(Integer.parseInt(s));
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -41,7 +41,6 @@ public class HighscoreManager {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-            
         }
     }
 

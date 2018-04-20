@@ -14,20 +14,22 @@ import view.ViewImpl;
  */
 public class KeyInput extends KeyAdapter {
 	
-	private static final int NUMBEROFKEYEACHPLAYERCANPRESS = 5;
-	private boolean [] keyDownPlayer1 = new boolean[NUMBEROFKEYEACHPLAYERCANPRESS];
-	private boolean [] keyDownPlayer2 = new boolean[NUMBEROFKEYEACHPLAYERCANPRESS];
+	private static final int NUMBER_OF_KEY_EACH_PLAYER_CAN_PRESS = 5;
+	private boolean [] keyDownPlayer1 = new boolean[NUMBER_OF_KEY_EACH_PLAYER_CAN_PRESS];
+	private boolean [] keyDownPlayer2 = new boolean[NUMBER_OF_KEY_EACH_PLAYER_CAN_PRESS];
+	private final int VELOCITY = ViewImpl.SCREEN_WIDTH / 150;
+	
 	private boolean p1ShotReady = true;
-    private boolean p2ShotReady = true;
-    private int velocity;
+        private boolean p2ShotReady = true;
+        private int velocity;
 	private boolean isPaused = false;
 	private Game game;
 	private Controller controller;
 	
 	/**
 	 * standard constructor for the KeyInput.
-	 * @param game
-	 * @param controller
+	 * @param game 
+	 * @param controller 
 	 */
 	public KeyInput(final Game game, final Controller controller) {
 		this.game = game;
@@ -40,7 +42,7 @@ public class KeyInput extends KeyAdapter {
 	}
 	
 	private void calcVelocity() {
-		velocity=ViewImpl.SCREEN_WIDTH/300;
+		
 	}
 	
 	
@@ -128,16 +130,16 @@ public class KeyInput extends KeyAdapter {
         if ((this.keyDownPlayer1[0] && this.keyDownPlayer1[1]) || (!this.keyDownPlayer1[0] && !this.keyDownPlayer1[1])) {
             player1.setVelocity(0, 0);
         } else if (this.keyDownPlayer1[1]) {
-            player1.setVelocity(0, velocity);
+            player1.setVelocity(0, VELOCITY);
         } else {
-            player1.setVelocity(0, -velocity);
+            player1.setVelocity(0, -VELOCITY);
         }
         if ((this.keyDownPlayer1[2] && this.keyDownPlayer1[3]) || (!this.keyDownPlayer1[2] && !this.keyDownPlayer1[3])) {
             player1.setVelocity(0, player1.getVelocity().getY());
         } else if (this.keyDownPlayer1[3]) {
-            player1.setVelocity(velocity, player1.getVelocity().getY());
+            player1.setVelocity(VELOCITY, player1.getVelocity().getY());
         } else {
-            player1.setVelocity(-velocity, player1.getVelocity().getY());
+            player1.setVelocity(-VELOCITY, player1.getVelocity().getY());
         }
         if (this.keyDownPlayer1[4]) {
             if (p1ShotReady) {
@@ -151,20 +153,20 @@ public class KeyInput extends KeyAdapter {
             if ((this.keyDownPlayer2[0] && this.keyDownPlayer2[1]) || (!this.keyDownPlayer2[0] && !this.keyDownPlayer2[1])) {
                 player2.setVelocity(0, 0);
             } else if (this.keyDownPlayer2[1]) {
-                player2.setVelocity(0, velocity);
+                player2.setVelocity(0, VELOCITY);
             } else {
-                player2.setVelocity(0, -velocity);
+                player2.setVelocity(0, -VELOCITY);
             }
             if ((this.keyDownPlayer2[2] && this.keyDownPlayer2[3]) || (!this.keyDownPlayer2[2] && !this.keyDownPlayer2[3])) {
                 player2.setVelocity(0, player2.getVelocity().getY());
             } else if (this.keyDownPlayer2[3]) {
-                player2.setVelocity(velocity, player2.getVelocity().getY());
+                player2.setVelocity(VELOCITY, player2.getVelocity().getY());
             } else {
-                player2.setVelocity(-velocity, player2.getVelocity().getY());
+                player2.setVelocity(-VELOCITY, player2.getVelocity().getY());
             }
             if (this.keyDownPlayer2[4]) {
                 if (p2ShotReady) {
-                	game.getBullets().add(new Bullet(player2.getPosition().getX(), player2.getPosition().getY() + (player2.getHitbox().height / 2), player2.getID()));                    
+                    game.getBullets().add(new Bullet(player2.getPosition().getX(), player2.getPosition().getY() + (player2.getHitbox().height / 2), player2.getID()));                    
                     p2ShotReady = false;
                     player2.setShotReadyIn(player2.getShotCD());
                 }

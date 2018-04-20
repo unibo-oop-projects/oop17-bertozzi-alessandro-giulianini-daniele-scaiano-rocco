@@ -12,12 +12,14 @@ import view.ViewImpl;
  */
 public class Player extends Entity {
 	
-	private static final int DAMAGEMULTIPLIER = 5;
+	private static final int DAMAGE_MULTIPLIER = 5;
 	private static final int SHOTDAMAGE = 5;
-	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 10;
-	private static final int HEIGHT = WIDTH;
+	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 20;
+	private static final int HEIGHT = WIDTH+WIDTH/100;
+	private static final int DEFINITLY_NOT_SHOT_COOLDOWN = 20;
+	
 	private int health = 100;
-	private int shootCD=20;
+	private int shootCD = DEFINITLY_NOT_SHOT_COOLDOWN;
 	private int shotReadyIn;
 	private int shield = 0;
 	
@@ -73,13 +75,13 @@ public class Player extends Entity {
 	public void collide(final Entity entity) {
 		if (game.getMode() == GameMode.SINGLEPLAYER) {
 			if (this.shield == 0) {
-				this.health -= DAMAGEMULTIPLIER * game.getLevel();
-			} else if (this.shield > 0 && this.shield < DAMAGEMULTIPLIER * game.getLevel()) {
-				int tempDamageOverShieldValue = DAMAGEMULTIPLIER * game.getLevel() - this.shield;
+				this.health -= DAMAGE_MULTIPLIER * game.getLevel();
+			} else if (this.shield > 0 && this.shield < DAMAGE_MULTIPLIER * game.getLevel()) {
+				int tempDamageOverShieldValue = DAMAGE_MULTIPLIER * game.getLevel() - this.shield;
 				this.health -= tempDamageOverShieldValue;
 				this.shield = 0;
 			} else {
-				this.shield -= DAMAGEMULTIPLIER * game.getLevel();
+				this.shield -= DAMAGE_MULTIPLIER * game.getLevel();
 			}
 		} else {
 			this.health -= SHOTDAMAGE;
