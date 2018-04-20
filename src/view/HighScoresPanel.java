@@ -1,14 +1,22 @@
 package view;
 
+import java.util.stream.Collectors;
+
+//import javax.swing.JTextArea;
+import javax.swing.JTextPane;
+
 public class HighScoresPanel extends GamePanel {
 
     private static final long serialVersionUID = 1L;
-
+    private JTextPane jt = new JTextPane();
+    
     public HighScoresPanel(final View view) {
         super(view, "HighScoresScreen");
-        
-        
-        //to add
+        this.updateHighScorePanel();
     }
-    
+
+    private void updateHighScorePanel() {
+        this.jt.setText(this.getView().getController().getHighScoresManager().getHighScores().stream()
+                                                                                             .collect(Collectors.joining("\n"))); 
+    }
 }
