@@ -66,7 +66,7 @@ public class EntityAnimator {
                 return null;
             }
         default :
-            if (e.getID() != ID.PLAYER && e.getID() != ID.PLAYER2 && e.getID() != ID.BASIC_ENEMY && e.getID() != ID.ENL_OBSTACLE && e.getID() != ID.BNC_OBSTACLE && e.getID() != ID.SHOOT) {
+            if (e.getID() != ID.PLAYER && e.getID() != ID.PLAYER2 && e.getID() != ID.ENEMY && e.getID() != ID.ENL_OBSTACLE && e.getID() != ID.BNC_OBSTACLE && e.getID() != ID.SHOOT) {
 //                System.out.println("No image for " + e.getID());
                 return ImageLoader.SPECIAL_EFFECT_ANIMATIONS.get(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION)).get(0);
             }

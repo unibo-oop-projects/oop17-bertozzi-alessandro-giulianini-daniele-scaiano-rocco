@@ -65,6 +65,7 @@ public final class ImageLoader {
                 final String image = f.getPath();
 //                final URL imgURL = ImageLoader.class.getResource("/menuBackground.jpg");
 //                BACKGROUND_IMAGES.put("Menu", loadSingleImage(image));
+//                BACKGROUND_IMAGES.put("Menu", loadSingleImage(imgURL));
                 System.out.println(image);
                 Optional<ID> id = Optional.empty();
                 Optional<String> name = Optional.empty();
@@ -82,7 +83,7 @@ public final class ImageLoader {
                 break;
                 case "res\\enemyBeam.png" : id = Optional.of(ID.SHOOT);
                 break;
-                case "res\\enemy.png" : id = Optional.of(ID.BASIC_ENEMY);
+                case "res\\enemy.png" : id = Optional.of(ID.ENEMY);
                 break;
                 case "res\\blueBeam.png" : id = Optional.of(ID.BULLET); owner = Optional.of(ID.PLAYER);
                 break;
@@ -96,7 +97,7 @@ public final class ImageLoader {
                 break;
                 case "res\\explosion.png" : id = Optional.of(ID.EFFECT); seType = Optional.of(SpecialEffectType.EXPLOSION);
                 break;
-                case "res\\menuBackground.jpg" : name = Optional.ofNullable(SwingMenu.TITLE);
+                case "res\\menuBackground.jpg" : name = Optional.of("Menu");
                 break;
                 case "res\\shield.png" : id = Optional.of(ID.POWER_UP); puType = Optional.of(new Pair<>(PowerUpType.SHIELD, false));
                 break;
@@ -117,11 +118,12 @@ public final class ImageLoader {
                 if (owner.isPresent()) {
                     BULLETS_IMAGES.put(new Pair<>(id.get(), owner.get()), loadSingleImage(image));
                 } else if (name.isPresent()) {
-                    BACKGROUND_IMAGES.merge(name.get(), loadSingleImage(image), (x, y) -> {
-                        final List<Image> list = new ArrayList<>(x);
-                        list.addAll(y);
-                        return list;
-                    });
+                    BACKGROUND_IMAGES.put(name.get(), loadSingleImage(image));
+//                    BACKGROUND_IMAGES.merge(name.get(), loadSingleImage(image), (x, y) -> {
+//                        final List<Image> list = new ArrayList<>(x);
+//                        list.addAll(y);
+//                        return list;
+//                    });
                 } else if (puType.isPresent()) {
                     if (puType.get().getY()) {
                         POWER_UP_ANIMATIONS.put(new Pair<>(id.get(), puType.get().getX()), loadMultipleImages(image));
@@ -131,19 +133,14 @@ public final class ImageLoader {
                 } else if (seType.isPresent()) {
                     SPECIAL_EFFECT_ANIMATIONS.put(new Pair<>(id.get(), seType.get()), loadMultipleImages(image));
                 } else if (id.isPresent()) {
-                    if (id.get().equals(ID.BASIC_ENEMY)) {
-                        ENTITY_IMAGES.put(ID.BIG_ENEMY, loadSingleImage(image));
-                        ENTITY_IMAGES.put(ID.FAST_ENEMY, loadSingleImage(image));
-                        ENTITY_IMAGES.put(ID.SMART_ENEMY, loadSingleImage(image));
-                    }
                     ENTITY_IMAGES.put(id.get(), loadSingleImage(image));
                 }
             });
         }
     }
 
-    private static List<Image> loadSingleImage(final String string) {
-        return Arrays.asList(new ImageIcon(string).getImage());
+    private static List<Image> loadSingleImage(final String image) {
+        return Arrays.asList(new ImageIcon(image).getImage());
     }
 
     private static List<Image> loadMultipleImages(final String image) {
