@@ -42,6 +42,7 @@ public class Level implements InterfaceLevel{
 		nObstacle++;
 		createEnemies(nEnemy);
 		createObstacles(nObstacle);
+		createPowerUps();
 		game.getPlayer().get(0).resetPosition();
 	}
 	
