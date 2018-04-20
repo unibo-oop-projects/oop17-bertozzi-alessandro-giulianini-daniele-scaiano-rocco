@@ -7,8 +7,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
-import game.enemy.AbstractEnemy;
-import game.enemy.Shoot;
 import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
@@ -26,7 +24,7 @@ public final class GameImpl implements Game {
     private final GameMode mode;
     private final Player player1;
     private final Optional<Player> player2;
-    private final Optional<List<AbstractEnemy>> enemies;
+    private final Optional<List<Enemy>> enemies;
     private final Optional<List<Obstacle>> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
@@ -151,7 +149,7 @@ public final class GameImpl implements Game {
                 e.collide(this.player1);
                 player1.collide(e);
             });
-            if (this.globalPowerUp.isPresent()) {
+            if (this.globalPowerUp.isPresent() && !this.globalPowerUp.get().isActivated()) {
                 if (this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
                     this.globalPowerUp.get().setGame(this);
                     this.globalPowerUp.get().collide(this.player1);
@@ -159,7 +157,7 @@ public final class GameImpl implements Game {
                 }
             }
         }
-        this.playerPowerUps.stream().filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
+        this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
             pu.collide(this.player1);
             this.score += POWER_UP_GOT;
         });
@@ -175,7 +173,7 @@ public final class GameImpl implements Game {
 
     private void removeDeadEntities() {
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-            final List<AbstractEnemy> deadEnemies = this.enemies.get().stream()
+            final List<Enemy> deadEnemies = this.enemies.get().stream()
                     .filter(e -> e.isDead())
                     .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
                     .peek(e -> this.effects.add(new SpecialEffect(ID.EFFECT, e.getPosition(), e.getHitbox(), SpecialEffectType.EXPLOSION)))
@@ -265,7 +263,7 @@ public final class GameImpl implements Game {
     /**
      * @return the list of enemies in the game
      */
-    public Optional<List<AbstractEnemy>> getEnemies() {
+    public Optional<List<Enemy>> getEnemies() {
         return this.enemies;
     }
 

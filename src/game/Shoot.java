@@ -1,20 +1,20 @@
-package game.enemy;
+package game;
 
 import java.awt.Rectangle;
 
-import game.Entity;
-import game.GameImpl;
-import game.ID;
+import game.enemy.DirEnemy;
+import game.enemy.InterfaceShoot;
 import utilities.Pair;
 import view.ViewImpl;
 
 /**
  * 
+ * @author Rocco Alessandro Scaiano
  *
  */
 public class Shoot extends Entity implements InterfaceShoot{
 	
-	private static final ID id = ID.SHOOT;
+	private final static ID id = ID.SHOOT;
 	private DirEnemy dir;
 	private Pair<Integer, Integer> vel;
 	private final int stdVel = 2;
@@ -32,7 +32,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 		super(new Pair<Integer, Integer>(enemyX, enemyY) , 0, 0, id);
 		this.dir = dir;
 		this.game = game;
-		vel = new Pair<Integer, Integer>(0, 0);
+		this.vel = new Pair<>(0, 0);
 		whichVelocity();
 		setVelocity(vel.getX(), vel.getY());
 		setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
@@ -42,7 +42,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	 * Method to check the direction of the shot and to set the velocity.
 	 */
 	private void whichVelocity() {
-		switch(dir) {
+		switch(dir){
 			case UP: vel.setX(0);
 			vel.setY(stdVel);
 				break;

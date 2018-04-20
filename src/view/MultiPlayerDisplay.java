@@ -81,6 +81,7 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
         temp.setForeground(Color.GREEN);
         return temp;
     }
+
     /**
      * @return a new JTextField with specific properties
      */
@@ -93,9 +94,10 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
         text.setOpaque(false);
         text.setHorizontalAlignment(SwingConstants.CENTER);
         return text;
-    }  
+    }
+
     @Override
     public void paintComponent(final Graphics g) {
-        
+        super.paintComponent(g);
     }
 }
