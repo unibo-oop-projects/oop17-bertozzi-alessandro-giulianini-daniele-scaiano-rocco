@@ -4,6 +4,7 @@ import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -62,6 +63,8 @@ public final class ImageLoader {
         if (IMAGES_DIRECTORY.exists() && IMAGES_DIRECTORY.isDirectory()) {
             Arrays.stream(IMAGES_DIRECTORY.listFiles()).forEach(f -> {
                 final String image = f.getPath();
+//                final URL imgURL = ImageLoader.class.getResource("/menuBackground.jpg");
+                BACKGROUND_IMAGES.put("Menu", loadSingleImage(image));
                 System.out.println(image);
                 Optional<ID> id = Optional.empty();
                 Optional<String> name = Optional.empty();
@@ -139,8 +142,8 @@ public final class ImageLoader {
         }
     }
 
-    private static List<Image> loadSingleImage(final String image) {
-        return Arrays.asList(new ImageIcon(image).getImage());
+    private static List<Image> loadSingleImage(final String string) {
+        return Arrays.asList(new ImageIcon(string).getImage());
     }
 
     private static List<Image> loadMultipleImages(final String image) {

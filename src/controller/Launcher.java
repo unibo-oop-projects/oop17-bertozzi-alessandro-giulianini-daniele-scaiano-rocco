@@ -16,10 +16,10 @@ public final class Launcher {
      * @param args 
      */
     public static void main(final String[] args) {
+        ImageLoader.findImages();
         final Controller controller = new ControllerImpl();
         final View view = new ViewImpl(controller);
         controller.setView(view);
-        ImageLoader.findImages();
         view.start();
     }
 }

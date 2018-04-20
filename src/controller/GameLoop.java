@@ -100,12 +100,12 @@ public final class GameLoop implements Runnable {
                 frames = 0;
             }
         }
+        this.highscore.checkHighscores(game.getScore());
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), GameLoop.this.game.player1Won(), GameLoop.this.game.getScore(), GameLoop.this.view), EndScreen.TITLE);
             }
         });
-        this.highscore.checkHighscores(game.getScore());
     }
 
     /**
