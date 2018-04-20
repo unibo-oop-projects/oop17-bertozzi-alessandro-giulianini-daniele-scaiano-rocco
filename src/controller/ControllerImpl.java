@@ -15,6 +15,7 @@ public final class ControllerImpl implements Controller {
     private View view;
     private GameLoop gameLoop;
     private Game game;
+    private HighscoreManager highscore;
 
     @Override
     public void setView(final View view) {
@@ -25,11 +26,17 @@ public final class ControllerImpl implements Controller {
     public void startGame(final GameMode mode) {
         final KeyInput input;
         this.game = new GameImpl(mode);
-        this.gameLoop = new GameLoop(this.game, this.view);
+        this.highscore = new HighscoreManager();
+        this.gameLoop = new GameLoop(this.game, this.view, this.highscore);
         input = new KeyInput(game, this);
         this.game.setInput(input);
         this.view.switchWindow(new GameWindow(mode, input), GameWindow.TITLE);
         this.gameLoop.start();
+    }
+
+    @Override
+    public HighscoreManager getHighscoreManager() {
+        return this.highscore;
     }
 
     @Override
