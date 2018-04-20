@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,7 +12,7 @@ import java.util.Scanner;
  */
 public class HighscoreManager {
     private static final int LAST_HIGHSCORE_INDEX = 9;
-    private static final String FILE_NAME = "../../res/Highscores.txt";
+    private static final String FILE_NAME = "res\\Highscores.txt";
     private ArrayList<Integer> highscores = new ArrayList<Integer>();
 
     /**
@@ -20,7 +21,7 @@ public class HighscoreManager {
     private void readFile() {
         Scanner sc = null;
         try {
-            sc = new Scanner(FILE_NAME);
+            sc = new Scanner(new File(FILE_NAME));
             while (sc.hasNext()) {
                 highscores.add(Integer.parseInt(sc.next()));
             }
