@@ -20,4 +20,10 @@ public class HighScoresPanel extends GamePanel {
         this.jt.setText(this.getView().getController().getHighscoreManager().getHighscores().stream()
                                                                                             .collect(Collectors.joining("\n"))); 
     }
+
+    @Override
+    public void display() {
+        this.updateHighScorePanel();
+        this.getView().switchWindow(this, "HighScoresScreen");
+    }
 }
