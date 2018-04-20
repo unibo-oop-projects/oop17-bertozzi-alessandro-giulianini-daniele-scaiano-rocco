@@ -180,7 +180,7 @@ public class Enemy extends Entity {
 					}
 					else {
 						this.getPosition().setX(this.getPosition().getX() - VEL);
-						dir = DirEnemy.D_R;
+						dir = DirEnemy.D_L;
 					}
 				}
 			}
