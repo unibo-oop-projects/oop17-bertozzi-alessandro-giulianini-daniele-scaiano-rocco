@@ -27,6 +27,6 @@ public class HighScoresPanel extends GamePanel {
     @Override
     public void display() {
         this.updateHighScorePanel();
-        this.getView().switchWindow(this, title);
+        this.getView().switchWindow(this, HighScoresPanel.title);
     }
 }

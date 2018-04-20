@@ -48,7 +48,7 @@ public final class ViewImpl extends JFrame implements View {
         this.mainPanel = new JPanel(cards);
         this.mainPanel.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.add(mainPanel);
-        this.switchWindow(new MenuPanel(this, MenuType.Start), "Menu");
+        this.switchWindow(new MenuPanel(this, MenuType.Start), MenuPanel.title);
         this.pack();
         this.setLocationRelativeTo(null);
     }
