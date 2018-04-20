@@ -22,14 +22,17 @@ public final class GameLoop implements Runnable {
     private GameLoopState state;
     private final Game game;
     private final View view;
+    private final HighscoreManager highscore;
 
     /**
      * @param game the model of the game
      * @param view the view of the game
+     * @param highscore the highscoreManager
      */
-    public GameLoop(final Game game, final View view) {
+    public GameLoop(final Game game, final View view, final HighscoreManager highscore) {
         this.game = game;
         this.view = view;
+        this.highscore = highscore;
         this.state = GameLoopState.READY;
     }
  
@@ -102,6 +105,7 @@ public final class GameLoop implements Runnable {
                 GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), GameLoop.this.game.player1Won(), GameLoop.this.game.getScore(), GameLoop.this.view), EndScreen.TITLE);
             }
         });
+        this.highscore.checkHighscores(game.getScore());
     }
 
     /**

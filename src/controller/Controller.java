@@ -35,4 +35,8 @@ public interface Controller {
      * @return the state of the game
      */
     GameState checkGameState();
+    /**
+     * @return the HighscoreManager
+     */
+    HighscoreManager getHighscoreManager();
 }
