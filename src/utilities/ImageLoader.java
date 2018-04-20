@@ -65,7 +65,6 @@ public final class ImageLoader {
                 final String image = f.getPath();
 //                final URL imgURL = ImageLoader.class.getResource("/menuBackground.jpg");
 //                BACKGROUND_IMAGES.put("Menu", loadSingleImage(image));
-//                BACKGROUND_IMAGES.put("Menu", loadSingleImage(imgURL));
                 System.out.println(image);
                 Optional<ID> id = Optional.empty();
                 Optional<String> name = Optional.empty();
