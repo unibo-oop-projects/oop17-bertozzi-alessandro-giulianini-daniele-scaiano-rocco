@@ -14,6 +14,7 @@ public class HighScoresPanel extends GamePanel {
         super(view, "HighScoresScreen");
         this.add(jt);
         this.updateHighScorePanel();
+        jt.setEditable(false);
     }
 
     private void updateHighScorePanel() {
