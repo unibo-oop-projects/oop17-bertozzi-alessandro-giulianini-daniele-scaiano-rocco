@@ -88,9 +88,9 @@ public final class ImageLoader {
                 break;
                 case "res\\redBeam.png" : id = Optional.of(ID.BULLET); owner = Optional.ofNullable(ID.PLAYER2);
                 break;
-                case "res\\background.jpg" : name = Optional.of(GameWindow.TITLE);
-                break;
-                case "res\\galaxy.png" : name = Optional.of(EndScreen.TITLE);
+//                case "res\\background.jpg" : name = Optional.of(GameWindow.TITLE);
+//                break;
+                case "res\\galaxy.png" : name = Optional.of(GameWindow.TITLE);
                 break;
                 case "res\\galaxy1.png" : name = Optional.of(EndScreen.TITLE);
                 break;
