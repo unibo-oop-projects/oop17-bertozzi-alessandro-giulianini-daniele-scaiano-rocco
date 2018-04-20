@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ import java.util.Scanner;
 public class HighscoreManager {
 	
 	private static final int LAST_HIGHSCORE_INDEX = 9;
-	private static final String FILE_NAME = "";
+	private static final String FILE_NAME = "../../res/Highscores.txt";
 	private ArrayList<Integer> highscores = new ArrayList<Integer>();
 	
 	/**
