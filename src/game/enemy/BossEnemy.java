@@ -8,11 +8,11 @@ import game.ID;
 import game.Player;
 import utilities.Pair;
 
-public class BossEnemy extends AbstractEnemy implements InterfaceBossEnemy{
+public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	
 	private static final int HIT = 250;
 	private static final ID id = ID.BOSS_ENEMY;
-	private static final int VEL = 3;
+	private static final int VEL = 1;
 	private static final int timeshot = 75;
 	private int shotgun = 0;
 	private int life = 15;
@@ -35,7 +35,7 @@ public class BossEnemy extends AbstractEnemy implements InterfaceBossEnemy{
 	 * Method of {@link InterfaceBigEnemy}.
 	 */
 	@Override 
-	public AbstractEnemy createBigEnemy() {
+	public AbstractEnemy createThisEnemy() {
 		createEnemy();
 		setHitbox();
 		return this;
@@ -44,7 +44,8 @@ public class BossEnemy extends AbstractEnemy implements InterfaceBossEnemy{
 	/**
 	 * Method to follow the player {@link Player}.
 	 */
-	private void followPlayer() {
+	@Override
+	public void followPlayer() {
 		dir = null;
 		shotgun++;
 		int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
@@ -127,5 +128,10 @@ public class BossEnemy extends AbstractEnemy implements InterfaceBossEnemy{
 		if (life == 0) {
 			this.setDead();
 		}
+	}
+
+	@Override
+	public void randomMoviment() {
+		
 	}
 }

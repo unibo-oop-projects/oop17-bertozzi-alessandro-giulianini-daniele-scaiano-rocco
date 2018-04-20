@@ -8,7 +8,7 @@ import game.ID;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class BasicEnemy extends AbstractEnemy implements InterfaceBasicEnemy{
+public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 
 	private static final int HIT = 60;
 	private static final ID id = ID.BASIC_ENEMY;
@@ -36,7 +36,7 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceBasicEnemy{
 	 * Method of {@link InterfaceBasicEnemy}.
 	 */
 	@Override 
-	public AbstractEnemy createBasicEnemy() {
+	public AbstractEnemy createThisEnemy() {
 		createEnemy();
 		setHitbox();
 		return this;
@@ -45,7 +45,8 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceBasicEnemy{
 	/**
 	 * Method for move the enemy.
 	 */
-	private void randomMoviment() {
+	@Override
+	public void randomMoviment() {
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
@@ -118,6 +119,11 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceBasicEnemy{
 		if (life == 0) {
 			this.setDead();
 		}
+	}
+
+	@Override
+	public void followPlayer() {
+		// TODO Auto-generated method stub
 	}
 	
 	

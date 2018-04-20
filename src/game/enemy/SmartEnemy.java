@@ -8,9 +8,9 @@ import game.ID;
 import game.Player;
 import utilities.Pair;
 
-public class SmartEnemy extends AbstractEnemy implements InterfaceSmartEnemy{
+public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 
-	private static final int VEL = 2;
+	private static final int VEL = 1;
 	private static final ID id = ID.SMART_ENEMY;
 	private static final int HIT = 50;
 	private boolean done;
@@ -34,7 +34,7 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceSmartEnemy{
 	 * Method of {@link InterfacSmartcEnemy}.
 	 */
 	@Override
-	public AbstractEnemy createSmartEnemy() {
+	public AbstractEnemy createThisEnemy() {
 		createEnemy();
 		setHitbox();
 		return this;
@@ -43,7 +43,8 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceSmartEnemy{
 	/**
 	 * Method to follow the player {@link Player}.
 	 */
-	private void followPlayer() {
+	@Override
+	public void followPlayer() {
 		dir = null;
 		shotgun++;
 		int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
@@ -126,5 +127,9 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceSmartEnemy{
 		if (life == 0) {
 			this.setDead();
 		}
+	}
+
+	@Override
+	public void randomMoviment() {
 	}
 }

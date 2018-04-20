@@ -8,7 +8,7 @@ import game.ID;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class BigEnemy extends AbstractEnemy implements InterfaceBigEnemy{
+public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 
 	private static final int HIT = 200;
 	private static final ID id = ID.BIG_ENEMY;
@@ -36,36 +36,10 @@ public class BigEnemy extends AbstractEnemy implements InterfaceBigEnemy{
 	 * Method of {@link InterfaceBigEnemy}.
 	 */
 	@Override
-	public AbstractEnemy createBigEnemy() {
+	public AbstractEnemy createThisEnemy() {
 		createEnemy();
 		setHitbox();
 		return this;
-	}
-	
-	/**
-	 * Method for move the enemy.
-	 */
-	private void randomMoviment() {
-		if (ran.nextBoolean()) {
-			if (ran.nextBoolean()) {
-				dir = DirEnemy.RIGHT;
-				this.getPosition().setX(this.getPosition().getX() + VEL);
-			}
-			else {
-				dir  = DirEnemy.LEFT;
-				this.getPosition().setX(this.getPosition().getX() - VEL);
-			}
-		}
-		else if (ran.nextBoolean()) {
-			dir = DirEnemy.UP;
-			this.getPosition().setY(this.getPosition().getY() + VEL);
-		}
-		else {
-			dir = DirEnemy.DOWN;
-			this.getPosition().setY(this.getPosition().getY() - VEL);
-		}
-		setHitbox();
-		checkPosition();
 	}
 	
 	/**
@@ -118,5 +92,36 @@ public class BigEnemy extends AbstractEnemy implements InterfaceBigEnemy{
 		if (life == 0) {
 			this.setDead();
 		}
+	}
+
+	/**
+	 * Method for move the enemy.
+	 */
+	@Override
+	public void randomMoviment() {
+		if (ran.nextBoolean()) {
+			if (ran.nextBoolean()) {
+				dir = DirEnemy.RIGHT;
+				this.getPosition().setX(this.getPosition().getX() + VEL);
+			}
+			else {
+				dir  = DirEnemy.LEFT;
+				this.getPosition().setX(this.getPosition().getX() - VEL);
+			}
+		}
+		else if (ran.nextBoolean()) {
+			dir = DirEnemy.UP;
+			this.getPosition().setY(this.getPosition().getY() + VEL);
+		}
+		else {
+			dir = DirEnemy.DOWN;
+			this.getPosition().setY(this.getPosition().getY() - VEL);
+		}
+		setHitbox();
+		checkPosition();
+	}
+
+	@Override
+	public void followPlayer() {
 	}
 }

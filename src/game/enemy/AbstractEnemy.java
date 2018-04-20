@@ -113,5 +113,4 @@ public abstract class AbstractEnemy extends Entity{
 			return false;
 		}
 	}
-	
 }

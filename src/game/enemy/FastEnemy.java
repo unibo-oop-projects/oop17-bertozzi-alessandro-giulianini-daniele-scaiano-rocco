@@ -8,7 +8,7 @@ import game.ID;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class FastEnemy extends AbstractEnemy implements InterfaceFastEnemy{
+public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 	private static final int HIT = 40;
 	private static final ID id = ID.FAST_ENEMY;
 	private static final int VEL = 6;
@@ -34,7 +34,7 @@ public class FastEnemy extends AbstractEnemy implements InterfaceFastEnemy{
 	 * Method of {@link InterfaceFastEnemy}.
 	 */
 	@Override
-	public AbstractEnemy createFastEnemy() {
+	public AbstractEnemy createThisEnemy() {
 		createEnemy();
 		setHitbox();
 		return this;
@@ -43,7 +43,8 @@ public class FastEnemy extends AbstractEnemy implements InterfaceFastEnemy{
 	/**
 	 * Method for move the enemy.
 	 */
-	private void randomMoviment() {
+	@Override
+	public void randomMoviment() {
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
@@ -113,5 +114,13 @@ public class FastEnemy extends AbstractEnemy implements InterfaceFastEnemy{
 		default: 
 			this.setDead();
 		}
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public void followPlayer() {
+		
 	}
 }
