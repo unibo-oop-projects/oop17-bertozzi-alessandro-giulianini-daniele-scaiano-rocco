@@ -8,15 +8,15 @@ import javax.swing.JTextPane;
 public class HighScoresPanel extends GamePanel {
 
     private static final long serialVersionUID = 1L;
-    private JTextPane jt = new JTextPane();
-    
+    private final JTextPane jt = new JTextPane();
+
     public HighScoresPanel(final View view) {
         super(view, "HighScoresScreen");
         this.updateHighScorePanel();
     }
 
     private void updateHighScorePanel() {
-        this.jt.setText(this.getView().getController().getHighScoresManager().getHighScores().stream()
-                                                                                             .collect(Collectors.joining("\n"))); 
+        this.jt.setText(this.getView().getController().getHighscoreManager().getHighscores().stream()
+                                                                                            .collect(Collectors.joining("\n"))); 
     }
 }
