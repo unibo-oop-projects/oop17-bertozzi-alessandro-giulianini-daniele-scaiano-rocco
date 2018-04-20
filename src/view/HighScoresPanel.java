@@ -2,8 +2,6 @@ package view;
 
 
 import java.util.stream.Collectors;
-
-//import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 
 public class HighScoresPanel extends GamePanel {
@@ -16,7 +14,6 @@ public class HighScoresPanel extends GamePanel {
         super(view, "HighScoresScreen");
         this.add(jt);
         jt.setEditable(false);
-//        this.updateHighScorePanel();
     }
 
     private void updateHighScorePanel() {

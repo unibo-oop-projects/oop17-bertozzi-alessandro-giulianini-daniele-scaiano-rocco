@@ -41,7 +41,7 @@ public final class GameWindow extends JPanel {
      * @param input the class that will catch the input from keyboard
      */
     public GameWindow(final GameMode mode, final KeyInput input) {
-        this.bgAnimator = new BackgroundAnimator(TITLE);
+        this.bgAnimator = new BackgroundAnimator(GameWindow.TITLE);
         this.entAnimator = new EntityAnimator();
         this.entities = Collections.synchronizedList(new LinkedList<>());
         this.setFocusable(true);

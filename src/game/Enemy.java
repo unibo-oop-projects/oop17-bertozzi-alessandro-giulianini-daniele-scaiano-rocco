@@ -21,7 +21,7 @@ public class Enemy extends Entity {
 	private final static int WIDTH_X = ViewImpl.SCREEN_WIDTH; 
 	private final static int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT; 
 	private final static int VSHOOT = 75;
-	private final static ID id = ID.BASIC_ENEMY;
+	private final static ID id = ID.ENEMY;
 	private final static int VEL = 1;
 	private final static int HIT = 50;
 	private DirEnemy dir = null;
