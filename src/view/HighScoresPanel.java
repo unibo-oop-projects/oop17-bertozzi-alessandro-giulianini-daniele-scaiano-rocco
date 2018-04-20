@@ -9,6 +9,7 @@ import javax.swing.JTextPane;
 public class HighScoresPanel extends GamePanel {
 
     private static final long serialVersionUID = 1L;
+    public static final String title = "HighScoresScreen";
     private final JTextPane jt = new JTextPane();
 
     public HighScoresPanel(final View view) {
@@ -26,6 +27,6 @@ public class HighScoresPanel extends GamePanel {
     @Override
     public void display() {
         this.updateHighScorePanel();
-        this.getView().switchWindow(this, "HighScoresScreen");
+        this.getView().switchWindow(this, title);
     }
 }
