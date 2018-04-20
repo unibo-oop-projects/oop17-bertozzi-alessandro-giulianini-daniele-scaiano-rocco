@@ -17,7 +17,8 @@ abstract public class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
     private final View view;
     private final String title;
-    private BufferedImage background;
+    private final BackgroundAnimator animator = new BackgroundAnimator("Menu");
+//    private BufferedImage background;
 
     //package private should be better
     public static final Dimension BUTTON_SIZE = new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 7);
@@ -26,7 +27,7 @@ abstract public class GamePanel extends JPanel {
         super();
         this.view = view;
         this.title = title;
-        this.loadBackGround();
+//        this.loadBackGround();
     }
 
     public void display() { //title is identifier for CardLayout
@@ -49,16 +50,16 @@ abstract public class GamePanel extends JPanel {
 
     @Override
     protected void paintComponent(final Graphics g) { //to draw backGround
-        g.drawImage(this.background, 0, 0, this.getWidth(), this.getHeight(), this);
+        g.drawImage(this.animator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
     }
 
-    private void loadBackGround() {
-        try {
-            this.background = ImageIO.read(new File("res/menuBackGround.jpg"));
-        } catch (IOException e1) {
-            JOptionPane.showMessageDialog(this, "error in loading image");
-        }
-    }
+//    private void loadBackGround() {
+//        try {
+//            this.background = ImageIO.read(new File("res/menuBackGround.jpg"));
+//        } catch (IOException e1) {
+//            JOptionPane.showMessageDialog(this, "error in loading image");
+//        }
+//    }
 
     //package private
     protected View getView() {
