@@ -10,10 +10,10 @@ import utilities.Pair;
 
 public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	
-	private static final int HIT = 250;
+	private static final int HIT = 200;
 	private static final ID id = ID.BOSS_ENEMY;
 	private static final int VEL = 1;
-	private static final int timeshot = 75;
+	private static final int timeshot = 125;
 	private int shotgun = 0;
 	private int life = 15;
 	private boolean done;

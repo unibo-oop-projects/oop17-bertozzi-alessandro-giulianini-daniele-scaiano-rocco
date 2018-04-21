@@ -10,10 +10,10 @@ import view.ViewImpl;
 
 public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 
-	private static final int HIT = 200;
+	private static final int HIT = 100;
 	private static final ID id = ID.BIG_ENEMY;
 	private static final int VEL = 1;
-	private static final int timeshot = 100;
+	private static final int timeshot = 1;
 	private int shotgun = 0;
 	private int count = 0;
 	private int life = 10;
@@ -62,6 +62,7 @@ public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 		else {
 			count++;
 			Moviment(dir);
+			dir = checkPosition(dir);
 		}
 		if (checkShotgun(shotgun, timeshot)) {
 			createShot(dir, game);

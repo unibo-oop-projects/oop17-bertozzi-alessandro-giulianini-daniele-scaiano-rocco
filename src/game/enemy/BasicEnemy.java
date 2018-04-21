@@ -12,7 +12,7 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 
 	private static final int HIT = 60;
 	private static final ID id = ID.BASIC_ENEMY;
-	private static final int VEL = 2;
+	private static final int VEL = 1;
 	private static final int timeshot = 75;
 	private int shotgun = 0;
 	private int life = 3;
@@ -89,6 +89,7 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 		else {
 			count++;
 			Moviment(dir);
+			dir = checkPosition(dir);
 		}
 		if (checkShotgun(shotgun, timeshot)) {
 			createShot(dir, game);

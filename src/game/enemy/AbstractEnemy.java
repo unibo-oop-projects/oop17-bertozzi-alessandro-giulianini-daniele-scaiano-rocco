@@ -148,26 +148,26 @@ public abstract class AbstractEnemy extends Entity{
 				break;
 		}
 		setHitbox();
-		checkPosition();
 	}
 	
 	/**
 	 * Method for check the position of enemy.
 	 */
-	protected void checkPosition() {
+	protected DirEnemy checkPosition(final DirEnemy dir) {
 		if (this.getPosition().getX() - HIT <= 0) {
-			this.getPosition().setX(this.getPosition().getX() + HIT);
+			return DirEnemy.RIGHT;
 		}
 		else if (this.getPosition().getX() + HIT >= ViewImpl.SCREEN_WIDTH) {
-			this.getPosition().setX(this.getPosition().getX() - HIT);
+			return DirEnemy.LEFT;
 		}
 		else if (this.getPosition().getY() - HIT <= 0) {
-			this.getPosition().setY(this.getPosition().getY() + HIT);
+			return DirEnemy.UP;
 		}
 		else if (this.getPosition().getY() + HIT >= ViewImpl.SCREEN_HEIGHT) {
-			this.getPosition().setY(this.getPosition().getY() - HIT);
+			return DirEnemy.DOWN;
 		}
 		setHitbox();
+		return dir;
 	}
 	
 

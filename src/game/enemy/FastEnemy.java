@@ -9,7 +9,7 @@ import utilities.Pair;
 import view.ViewImpl;
 
 public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
-	private static final int HIT = 40;
+	private static final int HIT = 60;
 	private static final ID id = ID.FAST_ENEMY;
 	private static final int VEL = 4;
 	private static final int timeshot = 75;
@@ -88,6 +88,7 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 		else {
 			count++;
 			Moviment(dir);
+			dir = checkPosition(dir);
 		}
 		if (checkShotgun(shotgun, timeshot)) {
 			createShot(dir, game);
