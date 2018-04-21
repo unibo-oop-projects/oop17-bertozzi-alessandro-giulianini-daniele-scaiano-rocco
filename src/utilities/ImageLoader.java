@@ -68,14 +68,14 @@ public final class ImageLoader {
                 ENTITY_IMAGES.put(ID.ENL_OBSTACLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/blueBeam.png");
                 BULLETS_IMAGES.put(new Pair<>(ID.BULLET, ID.PLAYER), loadSingleImage(imgURL));
-                imgURL = ImageLoader.class.getResource("/background.jpg");
+                imgURL = ImageLoader.class.getResource("/background1.jpg");
                 BACKGROUND_IMAGES.put(GameWindow.TITLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/bulletSpeedUp.png");
                 POWER_UP_ANIMATIONS.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/enemy.png");
                 ENTITY_IMAGES.put(ID.ENEMY, loadSingleImage(imgURL));
-                imgURL = ImageLoader.class.getResource("/enemyBeam.png");
-                ENTITY_IMAGES.put(ID.SHOOT, loadSingleImage(imgURL));
+//                imgURL = ImageLoader.class.getResource("/enemyBeam.png");
+//                ENTITY_IMAGES.put(ID.SHOOT, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/explosion.png");
                 SPECIAL_EFFECT_ANIMATIONS.put(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/galaxy.png");
@@ -96,6 +96,7 @@ public final class ImageLoader {
                 POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.HEALTH_RECOVERY), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/redBeam.png");
                 BULLETS_IMAGES.put(new Pair<>(ID.BULLET, ID.PLAYER2), loadSingleImage(imgURL));
+                ENTITY_IMAGES.put(ID.SHOOT, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/shield.png");
                 POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.SHIELD), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/snowflake.png");
@@ -116,12 +117,13 @@ public final class ImageLoader {
         final int height;
         final int rows;
         final int cols;
-        if (url.toString().endsWith("/explosion.png")) {
+        System.out.println(url.toString());
+        if (url.toString().endsWith("explosion.png")) {
             width = 100;
             height = 100;
             rows = 8;
             cols = 8;
-        } else if (url.toString().endsWith("/bulletSpeedUp.png")) {
+        } else if (url.toString().endsWith("bulletSpeedUp.png")) {
             width = DIMENSION_OF_SPRITES_IN_SPRITESHEET;
             height = DIMENSION_OF_SPRITES_IN_SPRITESHEET;
             rows = 1;
