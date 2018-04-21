@@ -13,8 +13,8 @@ import view.ViewImpl;
  */
 public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Random rd = new Random(100);
-    private static final int MIN_RADIUS = 15;   //ViewImpl.SCREEN_WIDTH / 100;
-    private static final int MAX_RADIUS = 30;   //MIN_RADIUS *2;
+    private static final int MIN_RADIUS = 60;   //ViewImpl.SCREEN_WIDTH / 100;
+    private static final int MAX_RADIUS = 100;   //MIN_RADIUS *2;
 
     private static final int MIN_VELOCITY = -8;
     private static final int MAX_VELOCITY = 8;
