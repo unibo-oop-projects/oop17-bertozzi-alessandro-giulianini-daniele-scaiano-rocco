@@ -20,8 +20,7 @@ import game.Player;
  */
 public final class SinglePlayerDisplay extends HeadUpDisplay {
  
-    private static final int HEALTH_BAR_MAX_VALUE = 100;
-    private static final int HEALTH_BAR_MIN_VALUE = 0; 
+    private static final int FONT_SIZE = ViewImpl.SCREEN_HEIGHT / 25;
     private final JProgressBar pBar;
     private final JTextField score;
     private final JTextField level;
@@ -32,7 +31,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         final GroupLayout group = new GroupLayout(this);
         this.setLayout(group);
         this.setOpaque(false);
-        this.pBar = new JProgressBar(HEALTH_BAR_MIN_VALUE, HEALTH_BAR_MAX_VALUE);
+        this.pBar = new JProgressBar(0, 100);
         this.pBar.setMinimumSize(new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 25));
         this.pBar.setValue(100);
         this.pBar.setBackground(Color.BLACK);
@@ -74,7 +73,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
      */
     private JTextField setTextFieldProperties() {
         final JTextField text = new JTextField(10);
-        text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / 25));
+        text.setFont(new Font("arial", 2, FONT_SIZE));
         text.setEditable(false);
         text.setBorder(BorderFactory.createEmptyBorder());
         text.setOpaque(false);

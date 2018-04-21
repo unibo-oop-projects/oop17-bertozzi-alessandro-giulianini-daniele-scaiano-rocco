@@ -149,12 +149,10 @@ public final class GameImpl implements Game {
                 e.collide(this.player1);
                 player1.collide(e);
             });
-            if (this.globalPowerUp.isPresent() && !this.globalPowerUp.get().isActivated()) {
-                if (this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
-                    this.globalPowerUp.get().setGame(this);
-                    this.globalPowerUp.get().collide(this.player1);
-                    this.score += (POWER_UP_GOT * 2);
-                }
+            if (this.globalPowerUp.isPresent() && !this.globalPowerUp.get().isActivated() && this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
+                this.globalPowerUp.get().setGame(this);
+                this.globalPowerUp.get().collide(this.player1);
+                this.score += (POWER_UP_GOT * 2);
             }
         }
         this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {

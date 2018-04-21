@@ -2,7 +2,6 @@ package utilities;
 
 import java.awt.Image;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -10,7 +9,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.IntStream;
 
 import javax.imageio.ImageIO;
@@ -26,6 +24,7 @@ import view.GameWindow;
  * The class that loads all the images used in the game.
  */
 public final class ImageLoader {
+    private static final int DIMENSION_OF_SPRITES_IN_SPRITESHEET = 192;
     /**
      * Images for all the entity except powerUps, specialEffects and bullets which are handled separately.
      */
@@ -123,13 +122,13 @@ public final class ImageLoader {
             rows = 8;
             cols = 8;
         } else if (url.toString().endsWith("/bulletSpeedUp.png")) {
-            width = 192;
-            height = 192;
+            width = DIMENSION_OF_SPRITES_IN_SPRITESHEET;
+            height = DIMENSION_OF_SPRITES_IN_SPRITESHEET;
             rows = 1;
             cols = 4;
         } else {
-            width = 192;
-            height = 192;
+            width = DIMENSION_OF_SPRITES_IN_SPRITESHEET;
+            height = DIMENSION_OF_SPRITES_IN_SPRITESHEET;
             rows = 2;
             cols = 4;
         }

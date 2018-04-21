@@ -70,7 +70,7 @@ public final class GameLoop implements Runnable {
                 }
                 lastTime = System.nanoTime();
             }
-            long now = System.nanoTime();
+            final long now = System.nanoTime();
             delta += (now - lastTime) / NANOSECONDS_PER_FRAME;
             lastTime = now;
             while (delta >= 1) {

@@ -15,7 +15,7 @@ public final class ControllerImpl implements Controller {
     private View view;
     private GameLoop gameLoop;
     private Game game;
-    private HighscoreManager highscore;
+    private final HighscoreManager highscore;
 
     /**
      * 

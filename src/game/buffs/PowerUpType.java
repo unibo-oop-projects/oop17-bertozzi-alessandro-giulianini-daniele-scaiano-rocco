@@ -1,7 +1,5 @@
 package game.buffs;
 
-import controller.GameLoop;
-
 /**
  * Defines the type of the power up.
  */

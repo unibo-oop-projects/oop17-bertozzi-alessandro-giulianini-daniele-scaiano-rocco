@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,6 +24,7 @@ public class HighscoreManager {
         InputStream in = null;
         BufferedReader br = null;
         String s;
+        highscores.clear();
         try {
             in = this.getClass().getResourceAsStream(FILE_NAME);
             br = new BufferedReader(new InputStreamReader(in));
@@ -47,7 +49,7 @@ public class HighscoreManager {
      */
     public void checkHighscores(final int score) {
         boolean newHighscoreFound = false;
-        FileWriter fw = null;
+        BufferedWriter bw = null;
         for (int i = 0; i < highscores.size(); i++) {
             if (score > highscores.get(i)) {
                 newHighscoreFound = true;
@@ -57,15 +59,15 @@ public class HighscoreManager {
         }
         if (newHighscoreFound) {
             try {
-                fw = new FileWriter(FILE_NAME);
+                bw = new BufferedWriter(new FileWriter(FILE_NAME));
                 for (int i : highscores) {
-                    fw.write(i);
+                    bw.write(i);
                 }
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             } finally {
                 try {
-                    fw.close();
+                    bw.close();
                 } catch (IOException e) {
                     e.printStackTrace();
                 }

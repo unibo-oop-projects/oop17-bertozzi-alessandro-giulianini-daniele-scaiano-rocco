@@ -8,9 +8,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 
 import controller.KeyInput;
 import game.Entity;
@@ -34,7 +32,7 @@ public final class GameWindow extends JPanel {
     private final HeadUpDisplay hud;
     private final BackgroundAnimator bgAnimator;
     private final EntityAnimator entAnimator;
-    private List<Pair<Entity, Image>> entities;
+    private final List<Pair<Entity, Image>> entities;
 
     /**
      * @param mode the game mode chosen
