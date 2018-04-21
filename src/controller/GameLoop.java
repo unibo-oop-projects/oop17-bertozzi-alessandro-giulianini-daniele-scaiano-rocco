@@ -19,7 +19,6 @@ public final class GameLoop implements Runnable {
      */
     public static final int FPS = 60;
     private static final double NANOSECONDS_PER_FRAME = 1000000000 / FPS;
-    private static final double MILLISECONDS_PER_FRAME = 1000000 / FPS;
     private static final int NANO_TO_MILLI = 1000000;
     private GameLoopState state;
     private final Game game;
@@ -64,21 +63,17 @@ public final class GameLoop implements Runnable {
         long timer = System.currentTimeMillis();
         int frames = 0;
         while (!this.state.equals(GameLoopState.ENDED)) {
-            while (this.state.equals(GameLoopState.PAUSED)) {
-                try {
-                    Thread.sleep((long) MILLISECONDS_PER_FRAME);
-                } catch (Exception e) {
-                    this.state = GameLoopState.ENDED;
-                }
-                lastTime = System.nanoTime();
-            }
             final long now = System.nanoTime();
             delta += (now - lastTime) / NANOSECONDS_PER_FRAME;
             lastTime = now;
-            while (delta >= 1) {
-                this.game.update();
-                this.game.checkCollisions();
-                delta -= 1;
+            if (this.state.equals(GameLoopState.RUNNING)) {
+                while (delta >= 1) {
+                    this.game.update();
+                    this.game.checkCollisions();
+                    delta -= 1;
+                }
+            } else {
+                delta = 0;
             }
             try {
                 SwingUtilities.invokeAndWait(new Runnable() {
