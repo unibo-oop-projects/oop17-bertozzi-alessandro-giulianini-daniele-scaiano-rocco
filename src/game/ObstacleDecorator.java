@@ -83,7 +83,8 @@ public abstract class ObstacleDecorator extends Obstacle {
             if (entity instanceof Player) {   //to try, eventually to remove
               this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
                                (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
-          }
+            }
+            this.getDecorated().collide(entity);
         }
         @Override
         public void updateEntity() {
