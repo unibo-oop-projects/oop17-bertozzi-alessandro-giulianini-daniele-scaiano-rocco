@@ -61,7 +61,7 @@ public abstract class AbstractEnemy extends Entity{
 	 * Method to delete the list in {@link ModelEnemy}.
 	 */
 	protected void deleteList() {
-		if(!done) {
+		if (!done) {
 			model.deleteList();
 			done = true;
 		}
@@ -76,8 +76,10 @@ public abstract class AbstractEnemy extends Entity{
 	
 	/**
 	 * Method to create the enemi's shots with {@link Shoot}.
+	 * @param dir {@link dir}.
+	 * @param game {@link game}.
 	 */
-	protected void createShot(final DirEnemy dir, GameImpl game) {
+	protected void createShot(final DirEnemy dir, final GameImpl game) {
 		this.game = game;
 		switch (dir) {
 		case UP: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + VEL, dir, game));
@@ -103,9 +105,11 @@ public abstract class AbstractEnemy extends Entity{
 	
 	/**
 	 * Method to check the variable shootGun.
+	 * @param shotgun {@link shotgun}.
+	 * @param timeShot {@link tmeShot}.
 	 * @return boolean: true if the shot {@link Shoot} can be create, false otherwise.
 	 */
-	protected boolean checkShotgun(int shotgun, int timeShot) {
+	protected boolean checkShotgun(final int shotgun, final int timeShot) {
 		if (shotgun % timeShot == 0) {
 			return true;
 		}
@@ -113,4 +117,58 @@ public abstract class AbstractEnemy extends Entity{
 			return false;
 		}
 	}
+	
+	/**
+	 * Method to check the direction of the enemy.
+	 * @param dir
+	 */
+	protected void Moviment(final DirEnemy dir) {
+		switch(dir) {
+			case UP: this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+				break;
+			case DOWN: this.getPosition().setY(this.getPosition().getY() - this.getVelocity().getY());
+				break;
+			case LEFT: this.getPosition().setX(this.getPosition().getX() - this.getVelocity().getX());
+				break;
+			case RIGHT: this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+				break;
+			case U_R: this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+				this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+				break;
+			case U_L: this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+				this.getPosition().setX(this.getPosition().getX() - this.getVelocity().getX());
+				break;
+			case D_R: this.getPosition().setY(this.getPosition().getY() - this.getVelocity().getY());
+				this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());	
+				break;
+			case D_L: this.getPosition().setY(this.getPosition().getY() - this.getVelocity().getY());
+				this.getPosition().setX(this.getPosition().getX() - this.getVelocity().getX());
+				break;
+			default: 
+				break;
+		}
+		setHitbox();
+		checkPosition();
+	}
+	
+	/**
+	 * Method for check the position of enemy.
+	 */
+	protected void checkPosition() {
+		if (this.getPosition().getX() - HIT <= 0) {
+			this.getPosition().setX(this.getPosition().getX() + HIT);
+		}
+		else if (this.getPosition().getX() + HIT >= ViewImpl.SCREEN_WIDTH) {
+			this.getPosition().setX(this.getPosition().getX() - HIT);
+		}
+		else if (this.getPosition().getY() - HIT <= 0) {
+			this.getPosition().setY(this.getPosition().getY() + HIT);
+		}
+		else if (this.getPosition().getY() + HIT >= ViewImpl.SCREEN_HEIGHT) {
+			this.getPosition().setY(this.getPosition().getY() - HIT);
+		}
+		setHitbox();
+	}
+	
+
 }

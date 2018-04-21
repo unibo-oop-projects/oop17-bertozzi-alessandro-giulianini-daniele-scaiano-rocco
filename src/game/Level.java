@@ -42,12 +42,13 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		game.getPlayer().get(0).resetPosition();
 		if (myLevel <= 5) {
 			createSomething();
+			System.out.println("SONO DENTRO IL CICLO CON MYLEVEL = " + myLevel);
 		}
 		else {
-			myLevel = 1;
+			myLevel = 0;
 			nEnemy++;
 			nObstacle++;
-			createSomething();
+			//createSomething();
 		}
 	}
 	

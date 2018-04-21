@@ -15,7 +15,7 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 	private static final int HIT = 50;
 	private boolean done;
 	private static final int timeShot = 75;
-	private int life = 5;
+	private int life = 3;
 	private int shotgun = 0;
 	private DirEnemy dir;
 	private GameImpl game;
@@ -130,6 +130,7 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 
 	@Override
-	public void randomMoviment() {
+	public DirEnemy randomMoviment() {
+		return null;
 	}
 }

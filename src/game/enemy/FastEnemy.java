@@ -11,9 +11,10 @@ import view.ViewImpl;
 public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 	private static final int HIT = 40;
 	private static final ID id = ID.FAST_ENEMY;
-	private static final int VEL = 6;
+	private static final int VEL = 4;
 	private static final int timeshot = 75;
 	private int shotgun = 0;
+	private int count = 0;
 	private boolean done;
 	private DirEnemy dir;
 	private Random ran;
@@ -28,6 +29,7 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 		this.game = game;
 		this.done = false;
 		ran = new Random();
+		dir = randomMoviment();
 	}
 	
 	/**
@@ -44,46 +46,28 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 	 * Method for move the enemy.
 	 */
 	@Override
-	public void randomMoviment() {
+	public DirEnemy randomMoviment() {
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
-				this.getPosition().setX(this.getPosition().getX() + VEL);
+				//this.getPosition().setX(this.getPosition().getX() + VEL);
 			}
 			else {
 				dir  = DirEnemy.LEFT;
-				this.getPosition().setX(this.getPosition().getX() - VEL);
+				//this.getPosition().setX(this.getPosition().getX() - VEL);
 			}
 		}
 		else if (ran.nextBoolean()) {
 			dir = DirEnemy.UP;
-			this.getPosition().setY(this.getPosition().getY() + VEL);
+			//this.getPosition().setY(this.getPosition().getY() + VEL);
 		}
 		else {
 			dir = DirEnemy.DOWN;
-			this.getPosition().setY(this.getPosition().getY() - VEL);
+			//this.getPosition().setY(this.getPosition().getY() - VEL);
 		}
-		setHitbox();
-		checkPosition();
-	}
-	
-	/**
-	 * Method for check the position of enemy.
-	 */
-	private void checkPosition() {
-		if (this.getPosition().getX() - HIT <= 0) {
-			this.getPosition().setX(this.getPosition().getX() + HIT);
-		}
-		else if (this.getPosition().getX() + HIT >= ViewImpl.SCREEN_WIDTH) {
-			this.getPosition().setX(this.getPosition().getX() - HIT);
-		}
-		else if (this.getPosition().getY() - HIT <= 0) {
-			this.getPosition().setY(this.getPosition().getY() + HIT);
-		}
-		else if (this.getPosition().getY() + HIT >= ViewImpl.SCREEN_HEIGHT) {
-			this.getPosition().setY(this.getPosition().getY() - HIT);
-		}
-		setHitbox();
+		//setHitbox();
+		//checkPosition();
+		return dir;
 	}
 	
 	/**
@@ -96,7 +80,15 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 			deleteList();
 			done = true;
 		}
-		randomMoviment();
+		if (count == 100) {
+			dir = randomMoviment();
+			Moviment(dir);
+			count = 0;
+		}
+		else {
+			count++;
+			Moviment(dir);
+		}
 		if (checkShotgun(shotgun, timeshot)) {
 			createShot(dir, game);
 			shotgun = 0;

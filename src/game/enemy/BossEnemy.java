@@ -131,7 +131,7 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 
 	@Override
-	public void randomMoviment() {
-		
+	public DirEnemy randomMoviment() {
+		return null;
 	}
 }

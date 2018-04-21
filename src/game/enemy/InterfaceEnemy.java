@@ -13,7 +13,7 @@ public interface InterfaceEnemy {
 	/**
 	 * Method for the enemies's random moviment.
 	 */
-	void randomMoviment();
+	DirEnemy randomMoviment();
 	
 	/**
 	 * Method to follow the player.
