@@ -48,7 +48,7 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 			myLevel = 0;
 			nEnemy++;
 			nObstacle++;
-			//createSomething();
+			createSomething();
 		}
 	}
 	

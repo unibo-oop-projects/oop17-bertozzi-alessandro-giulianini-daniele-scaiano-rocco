@@ -52,19 +52,17 @@ public final class GameImpl implements Game {
         this.player1 = new Player(ID.PLAYER, this);
         this.playerPowerUps = new ArrayList<>();
         this.globalPowerUp = Optional.empty();
+        this.asteroids = Optional.of(new ArrayList<>());
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
             this.enemies = Optional.empty();
             this.shoots = Optional.empty();
-            this.level = null;
-            this.asteroids = Optional.empty();
         } else {
-            this.asteroids = Optional.of(new ArrayList<>());
             this.player2 = Optional.empty();
             this.shoots = Optional.of(new ArrayList<>());
             this.enemies = Optional.of(new ArrayList<>());
-            this.level = new Level(this);
         }
+        this.level = new Level(this);
     }
 
     /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
@@ -76,6 +74,7 @@ public final class GameImpl implements Game {
             this.player1.update();
             if (this.mode.equals(GameMode.MULTIPLAYER)) {
                 this.player2.get().update();
+//                this.level.nextLevelMulti();
             }
             if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
                 this.enemies.get().forEach(e -> e.update());
