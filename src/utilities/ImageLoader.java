@@ -74,8 +74,6 @@ public final class ImageLoader {
                 POWER_UP_ANIMATIONS.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/enemy.png");
                 ENTITY_IMAGES.put(ID.ENEMY, loadSingleImage(imgURL));
-//                imgURL = ImageLoader.class.getResource("/enemyBeam.png");
-//                ENTITY_IMAGES.put(ID.SHOOT, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/explosion.png");
                 SPECIAL_EFFECT_ANIMATIONS.put(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/galaxy.png");
