@@ -1,6 +1,8 @@
 package game;
 
 import java.util.*;
+
+import game.buffs.PowerUpSpawner;
 import game.enemy.*;
 import utilities.Pair;
 
@@ -9,12 +11,15 @@ import utilities.Pair;
  *
  */
 public class Level extends AbstractLevel implements InterfaceLevel{
-	
+
 	private final GameImpl game;
+	private final PowerUpSpawner puSpawner;
 	private int myLevel = 1;
 	private int level = 1;
 	private int nEnemy = 2;
+	private int count = 0;
 	private int nObstacle = 1;
+	private int nPowerUp = 1;
 	
 	/**
 	 * Classic constructor for Level Class. {@link Level}
@@ -22,6 +27,7 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 */
 	public Level (final GameImpl game) {
 		super();
+		puSpawner = new PowerUpSpawner();
 		this.game = game;
 		setGame(game);
 		if (game.getMode() == GameMode.SINGLEPLAYER) {
@@ -42,11 +48,13 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		game.getPlayer().get(0).resetPosition();
 		if (myLevel <= 5) {
 			createSomething();
+			createPowerUps();
 			System.out.println("SONO DENTRO IL CICLO CON MYLEVEL = " + myLevel);
 		}
 		else {
 			myLevel = 0;
 			nEnemy++;
+			level++;
 			nObstacle++;
 			createSomething();
 		}
@@ -96,11 +104,22 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	}
 	
 	/**
+	 * Method to create power up. {@linl PowerUpSpawner}
+	 */
+	private void createPowerUps() {
+        game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+        game.setGlobalPowerUp(this.puSpawner.spawnGlobalPowerUp().orElse(null));
+    }
+	
+	/**
 	 * Override of the InterfaceLevel's method.
 	 */
 	@Override
 	public void nextLevelMulti() {
-		create(nEnemy, ID.BNC_OBSTACLE);
-		nEnemy++;
+		if (count == 100) {
+			createPowerUps();
+			count = 0;
+		}
+		count++;
 	}
 }
