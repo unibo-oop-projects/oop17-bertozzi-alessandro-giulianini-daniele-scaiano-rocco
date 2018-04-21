@@ -144,6 +144,6 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     }
 
     private Pair<Integer, Integer> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
-        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_RADIUS) + 2 * MAX_RADIUS, 2 * MAX_RADIUS);
+        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 4 * MAX_RADIUS) + 2 * MAX_RADIUS, 2 * MAX_RADIUS);
     }
 }
