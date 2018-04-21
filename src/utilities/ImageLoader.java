@@ -132,6 +132,7 @@ public final class ImageLoader {
                         ENTITY_IMAGES.put(ID.BIG_ENEMY, loadSingleImage(image));
                         ENTITY_IMAGES.put(ID.FAST_ENEMY, loadSingleImage(image));
                         ENTITY_IMAGES.put(ID.SMART_ENEMY, loadSingleImage(image));
+                        ENTITY_IMAGES.put(ID.BOSS_ENEMY, loadSingleImage(image));
                     }
                     ENTITY_IMAGES.put(id.get(), loadSingleImage(image));
                 }
