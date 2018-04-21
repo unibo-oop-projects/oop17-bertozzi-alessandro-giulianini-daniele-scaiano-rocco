@@ -96,7 +96,7 @@ public final class GameImpl implements Game {
     public void nextLevel() {
         if (this.enemies.get().isEmpty()) {
             this.clearEntitiesLeft();
-            this.level.nextLevel();
+            this.level.nextLevelSingle();
         }
     }
 
