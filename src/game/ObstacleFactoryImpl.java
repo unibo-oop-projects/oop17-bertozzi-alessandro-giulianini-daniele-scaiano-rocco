@@ -124,7 +124,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         final List<Obstacle> list = new ArrayList<>();
         final int vx = this.getRandomVelocity();
         final int vy = this.getRandomVelocity();
-        final int radius = this.getRandomRadius() / 3;
+        final int radius = this.getRandomRadius();
         final Pair<Integer, Integer> position = this.getRandomGameSpaceLocation();
         final int distance = distanceCoefficient * radius;
         list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, radius)));      //centro

@@ -27,7 +27,7 @@ public class Level implements InterfaceLevel{
 		this.game = game;
 		this.puSpawner = new PowerUpSpawner();
 		asteroits = new ObstacleFactoryImpl();
-	        createEnemies(nEnemy);
+		createEnemies(nEnemy);
 		createObstacles(nObstacle);
 		createPowerUps();
 	}
@@ -68,9 +68,6 @@ public class Level implements InterfaceLevel{
 	private void createObstacles(final int nObstacles) {
 		for (int i = 0; i < nObstacles; i++) {
 			game.getObstacles().add(asteroits.createBouncingObstacle());
-//		    game.getObstacles().add(asteroits.createSimpleObstacle());
-//		    game.getObstacles().addAll(asteroits.createObstaclesShower());
-//			game.getObstacles().add(asteroits.createEnlargingBouncingObstacle());
 //			game.getObstacles().add(asteroits.createBouncingObstacle());
 //			game.getObstacles().add(asteroits.createSimpleObstacle());
 //			game.getObstacles().add(asteroits.createTimeLimitedObstacle());

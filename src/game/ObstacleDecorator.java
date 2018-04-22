@@ -83,8 +83,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             if (entity instanceof Player) {   //to try, eventually to remove
               this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
                                (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
-            }
-            this.getDecorated().collide(entity);
+          }
         }
         @Override
         public void updateEntity() {
@@ -106,7 +105,6 @@ public abstract class ObstacleDecorator extends Obstacle {
     public static final class EnlargingObstacle extends ObstacleDecorator {
         private static final int TIME_RATE = 10;
         private int timer;
-
         /**
          * creates a {@link ObstacleDecorator.EnlargingObstacle} instance.
          * @param obstacle a obstacle
@@ -117,8 +115,8 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
         @Override
         public void updateEntity() {
+            this.getDecorated().updateEntity();
             timer++;
-
             if (timer % TIME_RATE == 0) {
                 this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
             }

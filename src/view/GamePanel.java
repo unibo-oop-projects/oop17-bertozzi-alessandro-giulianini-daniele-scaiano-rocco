@@ -3,7 +3,9 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
+import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -26,6 +28,7 @@ abstract public class GamePanel extends JPanel {
         super();
         this.view = view;
         this.title = title;
+        this.loadFont();
     }
 
     public void display() { //title is identifier for CardLayout
@@ -54,6 +57,18 @@ abstract public class GamePanel extends JPanel {
     //package private
     protected View getView() {
         return this.view;
+    }
+    
+    private void loadFont() {
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        try {
+            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
+            //col JAR cambia così:
+            //InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
+            //ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is)))
+        } catch (FontFormatException | IOException e1) {
+            System.out.println("Error loading font" + e1);
+        }
     }
 
 }

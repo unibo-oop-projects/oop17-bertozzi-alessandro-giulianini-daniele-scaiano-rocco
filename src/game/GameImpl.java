@@ -84,14 +84,12 @@ public final class GameImpl implements Game {
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.globalPowerUp.isPresent()) {
             this.globalPowerUp.get().update();
         }
-//        timer++;
     }
  
     /**
      * Passing from a level to another.
      */
     public void nextLevel() {
-
         if (this.enemies.get().isEmpty()) {
             this.score += (LEVEL_CLEARED * this.level.getLevel() * this.player1.getHealth() / 10);
             this.clearEntitiesLeft();
