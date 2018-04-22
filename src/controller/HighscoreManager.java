@@ -1,14 +1,13 @@
 package controller;
 
 import java.io.BufferedReader;
-import java.io.File;
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Scanner;
 
 /**
  *the creation of the HighscoreManager class.
@@ -24,12 +23,13 @@ public class HighscoreManager {
     private void readFile() {
         InputStream in = null;
         BufferedReader br = null;
+        String s;
+        highscores.clear();
         try {
             in = this.getClass().getResourceAsStream(FILE_NAME);
             br = new BufferedReader(new InputStreamReader(in));
-            while (br.readLine() != null) {
-                highscores.add(Integer.parseInt(br.readLine()));
-                System.out.println(highscores.get(0));
+            while ((s = br.readLine()) != null) {
+                highscores.add(Integer.parseInt(s));
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -38,10 +38,8 @@ public class HighscoreManager {
                 in.close();
                 br.close();
             } catch (IOException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-            
         }
     }
 
@@ -51,7 +49,7 @@ public class HighscoreManager {
      */
     public void checkHighscores(final int score) {
         boolean newHighscoreFound = false;
-        FileWriter fw = null;
+        BufferedWriter bw = null;
         for (int i = 0; i < highscores.size(); i++) {
             if (score > highscores.get(i)) {
                 newHighscoreFound = true;
@@ -61,15 +59,15 @@ public class HighscoreManager {
         }
         if (newHighscoreFound) {
             try {
-                fw = new FileWriter(FILE_NAME);
+                bw = new BufferedWriter(new FileWriter(FILE_NAME));
                 for (int i : highscores) {
-                    fw.write(i);
+                    bw.write(i);
                 }
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             } finally {
                 try {
-                    fw.close();
+                    bw.close();
                 } catch (IOException e) {
                     e.printStackTrace();
                 }

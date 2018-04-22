@@ -19,8 +19,9 @@ public class Shoot extends Entity implements InterfaceShoot{
 	private Pair<Integer, Integer> vel;
 	private final int stdVel = 2;
 	private final GameImpl game;
-	private final int HIT = 10;
-
+	private final int WIDTH = 10;
+	private final int HEIGHT = 15;
+	
 	/**
 	 * Classic constructor for Shoot Class. {@link Shoot}
 	 * @param enemyX Integer: Coordinate X of the enemy that called this class.
@@ -35,7 +36,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 		this.vel = new Pair<>(0, 0);
 		whichVelocity();
 		setVelocity(vel.getX(), vel.getY());
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
+		setHitbox(new Rectangle(this.getPosition().getX() - (WIDTH/2), this.getPosition().getY() - (HEIGHT/2), WIDTH, HEIGHT));
 	}
 	
 	/**
@@ -79,7 +80,7 @@ public class Shoot extends Entity implements InterfaceShoot{
 	public void update() {
 		whichVelocity();
 		this.setPosition(new Pair<Integer, Integer>(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY()));
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
+		setHitbox(new Rectangle(this.getPosition().getX() - (WIDTH / 2), this.getPosition().getY() - (HEIGHT / 2), WIDTH, HEIGHT));
 		if(this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0||this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH||this.getPosition().getX() < 0) {
 			this.setDead();
 		}
