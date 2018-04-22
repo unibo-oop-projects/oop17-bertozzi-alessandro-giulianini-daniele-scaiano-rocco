@@ -44,12 +44,13 @@ public final class ViewImpl extends JFrame implements View {
 //        this.setMinimumSize(new Dimension(SCREEN_WIDTH + SCREEN_WIDTH / AVERAGE_SIDE_BORDERS_RELATIVE_SIZE, 
 //                                            SCREEN_HEIGHT + SCREEN_HEIGHT / AVERAGE_TITLE_RELATIVE_SIZE));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(false);
+        this.setResizable(true);        //to change
         this.mainPanel = new JPanel(cards);
         this.mainPanel.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.add(mainPanel);
         this.switchWindow(new MenuPanel(this, MenuType.Start), MenuPanel.title);
-        this.pack();
+        this.setSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
+//        this.pack();  //to change
         this.setLocationRelativeTo(null);
     }
 
