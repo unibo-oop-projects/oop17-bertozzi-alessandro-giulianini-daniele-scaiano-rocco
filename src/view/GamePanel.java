@@ -37,7 +37,7 @@ abstract public class GamePanel extends JPanel {
     //package private
     protected JButton prepareButton(final String title, final JPanel panel /*,String pathToImage*/) { //solo qui indicherò il font e l'allineamento/contiene: testo del bottone, layout position, font e aggiunta al pannello ed eventualmente la icona
         final JButton button = new JButton(title);
-//        button.setMaximumSize(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height / 2));   //to have all equally broad in boxLayout
+        button.setMaximumSize(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height / 2));   //to have all equally broad in boxLayout
         button.setPreferredSize(new Dimension(BUTTON_SIZE.width,BUTTON_SIZE.height/2) );        //serve per flow layout
                             //button.setIcon(new ImageIcon(this.loadImage(pathToImage).getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
                             //button.setIcon(new ImageIcon(this.ii.getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
@@ -52,14 +52,6 @@ abstract public class GamePanel extends JPanel {
     protected void paintComponent(final Graphics g) { //to draw backGround
         g.drawImage(this.animator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
     }
-
-//    private void loadBackGround() {
-//        try {
-//            this.background = ImageIO.read(new File("res/menuBackGround.jpg"));
-//        } catch (IOException e1) {
-//            JOptionPane.showMessageDialog(this, "error in loading image");
-//        }
-//    }
 
     //package private
     protected View getView() {
