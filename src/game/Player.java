@@ -13,9 +13,9 @@ import view.ViewImpl;
 public class Player extends Entity {
 	
 	private static final int DAMAGE_MULTIPLIER = 5;
-	private static final int SHOTDAMAGE = 5;
+	private static final int SHOT_DAMAGE = 5;
 	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 20;
-	private static final int HEIGHT = WIDTH+WIDTH/100;
+	private static final int HEIGHT = WIDTH  + WIDTH / 100;
 	private static final int DEFINITLY_NOT_SHOT_COOLDOWN = 20;
 	
 	private int health = 100;
@@ -27,8 +27,8 @@ public class Player extends Entity {
 	
 	/**
 	 * standard constructor for player class.
-	 * @param id
-	 * @param game
+	 * @param id 
+	 * @param game 
 	 */
 	public Player(final ID id, final GameImpl game) {
 	    super(new Pair<Integer, Integer>(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 4 * 3), 0, 0, id);
@@ -70,21 +70,29 @@ public class Player extends Entity {
 	
 	/**
 	 * does stuffs if the collide metod is invoked.
-	 * @param entity
+	 * @param entity 
 	 */
 	public void collide(final Entity entity) {
 		if (game.getMode() == GameMode.SINGLEPLAYER) {
-			if (this.shield == 0) {
-				this.health -= DAMAGE_MULTIPLIER * game.getLevel();
-			} else if (this.shield > 0 && this.shield < DAMAGE_MULTIPLIER * game.getLevel()) {
-				int tempDamageOverShieldValue = DAMAGE_MULTIPLIER * game.getLevel() - this.shield;
-				this.health -= tempDamageOverShieldValue;
-				this.shield = 0;
-			} else {
-				this.shield -= DAMAGE_MULTIPLIER * game.getLevel();
-			}
-		} else {
-			this.health -= SHOTDAMAGE;
+		    if (this.shield == 0) {
+		        this.health -= DAMAGE_MULTIPLIER * game.getLevel();
+		        } else if (this.shield > 0 && this.shield < DAMAGE_MULTIPLIER * game.getLevel()) {
+		            int tempDamageOverShieldValue = DAMAGE_MULTIPLIER * game.getLevel() - this.shield;
+		            this.health -= tempDamageOverShieldValue;
+		            this.shield = 0;
+		            } else {
+		                this.shield -= DAMAGE_MULTIPLIER * game.getLevel();
+		                }
+		    } else {
+		    if (this.shield == 0) {
+                        this.health -= SHOT_DAMAGE;
+                } else if (this.shield > 0 && this.shield < SHOT_DAMAGE) {
+                        int tempDamageOverShieldValue = SHOT_DAMAGE - this.shield;
+                        this.health -= tempDamageOverShieldValue;
+                        this.shield = 0;
+                } else {
+                        this.shield -= SHOT_DAMAGE;
+                }
 		}
 		if (this.health <= 0) {
 			this.setDead();
@@ -100,7 +108,7 @@ public class Player extends Entity {
 	
 	/**
 	 * setter for the health value.
-	 * @param hps
+	 * @param hps 
 	 */
 	public void setHealth(final int hps) {
 		this.health = hps;
@@ -108,7 +116,7 @@ public class Player extends Entity {
 	
 	/**
 	 * setter for the shooting cd.
-	 * @param cd
+	 * @param cd 
 	 */
 	public void setShotCD(final int cd) {
 		this.shootCD = cd;
@@ -124,7 +132,7 @@ public class Player extends Entity {
 	
 	/**
 	 * setter for the shield.
-	 * @param shieldAmount
+	 * @param shieldAmount 
 	 */
 	public void setShield(final int shieldAmount) {
 		this.shield = shieldAmount;
@@ -140,7 +148,7 @@ public class Player extends Entity {
 	
 	/**
 	 * sets the time it takes to the next shot to be ready.
-	 * @param time
+	 * @param time 
 	 */
 	public void setShotReadyIn(final int time) {
 		this.shotReadyIn = time;
