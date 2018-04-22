@@ -7,12 +7,13 @@ import game.GameImpl;
 import game.ID;
 import game.Player;
 import utilities.Pair;
+import view.ViewImpl;
 
 public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 
 	private static final int VEL = 1;
 	private static final ID id = ID.SMART_ENEMY;
-	private static final int HIT = 50;
+	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 12;
 	private boolean done;
 	private static final int timeShot = 75;
 	private int life = 3;

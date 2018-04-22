@@ -73,7 +73,7 @@ public class Player extends Entity {
 	public void collide(final Entity entity) {
 		if (game.getMode() == GameMode.SINGLEPLAYER) {
 			if (this.shield == 0) {
-				this.health -= DAMAGEMULTIPLIER * game.getLevel();
+//				this.health -= DAMAGEMULTIPLIER * game.getLevel();
 			} else if (this.shield > 0 && this.shield < DAMAGEMULTIPLIER * game.getLevel()) {
 				int tempDamageOverShieldValue = DAMAGEMULTIPLIER * game.getLevel() - this.shield;
 				this.health -= tempDamageOverShieldValue;

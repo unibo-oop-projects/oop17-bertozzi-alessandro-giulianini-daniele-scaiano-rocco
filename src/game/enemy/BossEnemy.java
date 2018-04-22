@@ -7,15 +7,16 @@ import game.GameImpl;
 import game.ID;
 import game.Player;
 import utilities.Pair;
+import view.ViewImpl;
 
 public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	
-	private static final int HIT = 200;
+	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 3;
 	private static final ID id = ID.BOSS_ENEMY;
 	private static final int VEL = 1;
 	private static final int timeshot = 125;
 	private int shotgun = 0;
-	private int life = 15;
+	private int life = 0;
 	private boolean done;
 	private DirEnemy dir;
 	private Random ran;
@@ -28,6 +29,7 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	public BossEnemy(final GameImpl game) {
 		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, id, HIT);
 		this.game = game;
+		this.life = game.getLevel();
 		this.done = false;
 	}
 	

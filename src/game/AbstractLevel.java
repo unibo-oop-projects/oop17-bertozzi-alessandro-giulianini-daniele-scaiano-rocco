@@ -10,7 +10,6 @@ public abstract class AbstractLevel {
 
 	private GameImpl game;
 	private ObstacleFactory obstacles;
-	private InterfaceEnemy boss;
 
 	/**
 	 * 
@@ -25,7 +24,6 @@ public abstract class AbstractLevel {
 	 */
 	protected void setGame(final GameImpl game) {
 		this.game = game;
-		boss = new BossEnemy(game);
 	}
 	
 	/**
@@ -51,7 +49,7 @@ public abstract class AbstractLevel {
 			game.getEnemies().get().add(new SmartEnemy(game).createThisEnemy());
 		}
 			break;
-		case BOSS_ENEMY: game.getEnemies().get().add(boss.createThisEnemy());
+		case BOSS_ENEMY: game.getEnemies().get().add(new BossEnemy(game).createThisEnemy());
 			break;
 		case SMP_OBSTACLE: for (int i = 0; i < number; i++) {
 			game.getObstacles().add(obstacles.createSimpleObstacle());

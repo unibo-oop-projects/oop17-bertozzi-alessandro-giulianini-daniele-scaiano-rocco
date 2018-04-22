@@ -10,13 +10,13 @@ import view.ViewImpl;
 
 public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 
-	private static final int HIT = 100;
+	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 7;
 	private static final ID id = ID.BIG_ENEMY;
-	private static final int VEL = 1;
-	private static final int timeshot = 1;
+	private static final int VEL = 2;
+	private static final int timeshot = 100;
 	private int shotgun = 0;
 	private int count = 0;
-	private int life = 10;
+	private int life;
 	private boolean done;
 	private DirEnemy dir;
 	private Random ran;
@@ -29,6 +29,7 @@ public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 	public BigEnemy(GameImpl game) {
 		super(new Pair<Integer, Integer>(0,0), VEL, VEL, id, HIT);
 		this.game = game;
+		life = game.getLevel();
 		this.done = false;
 		ran = new Random();
 		dir = randomMoviment();
@@ -54,7 +55,7 @@ public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 			deleteList();
 			done = true;
 		}
-		if (count == 100) {
+		if (count == 250) {
 			dir = randomMoviment();
 			Moviment(dir);
 			count = 0;
@@ -94,23 +95,17 @@ public class BigEnemy extends AbstractEnemy implements InterfaceEnemy{
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
-				//this.getPosition().setX(this.getPosition().getX() + VEL);
 			}
 			else {
 				dir  = DirEnemy.LEFT;
-				//this.getPosition().setX(this.getPosition().getX() - VEL);
 			}
 		}
 		else if (ran.nextBoolean()) {
 			dir = DirEnemy.UP;
-			//this.getPosition().setY(this.getPosition().getY() + VEL);
 		}
 		else {
 			dir = DirEnemy.DOWN;
-			//this.getPosition().setY(this.getPosition().getY() - VEL);
 		}
-		//setHitbox();
-		//checkPosition();
 		return dir;
 	}
 

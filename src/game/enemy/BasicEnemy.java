@@ -10,7 +10,7 @@ import view.ViewImpl;
 
 public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 
-	private static final int HIT = 60;
+	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 12;
 	private static final ID id = ID.BASIC_ENEMY;
 	private static final int VEL = 1;
 	private static final int timeshot = 75;
@@ -55,19 +55,14 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 			}
 			else {
 				dir  = DirEnemy.LEFT;
-				//this.getPosition().setX(this.getPosition().getX() - VEL);
 			}
 		}
 		else if (ran.nextBoolean()) {
 			dir = DirEnemy.UP;
-			//this.getPosition().setY(this.getPosition().getY() + VEL);
 		}
 		else {
 			dir = DirEnemy.DOWN;
-			//this.getPosition().setY(this.getPosition().getY() - VEL);
 		}
-		//setHitbox();
-		//checkPosition();
 		return dir;
 	}
 	
@@ -81,7 +76,7 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 			deleteList();
 			done = true;
 		}
-		if (count == 100) {
+		if (count == 250) {
 			dir = randomMoviment();
 			Moviment(dir);
 			count = 0;

@@ -9,7 +9,7 @@ import utilities.Pair;
 import view.ViewImpl;
 
 public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
-	private static final int HIT = 60;
+	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 15;
 	private static final ID id = ID.FAST_ENEMY;
 	private static final int VEL = 4;
 	private static final int timeshot = 75;
@@ -50,23 +50,17 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
-				//this.getPosition().setX(this.getPosition().getX() + VEL);
 			}
 			else {
 				dir  = DirEnemy.LEFT;
-				//this.getPosition().setX(this.getPosition().getX() - VEL);
 			}
 		}
 		else if (ran.nextBoolean()) {
 			dir = DirEnemy.UP;
-			//this.getPosition().setY(this.getPosition().getY() + VEL);
 		}
 		else {
 			dir = DirEnemy.DOWN;
-			//this.getPosition().setY(this.getPosition().getY() - VEL);
 		}
-		//setHitbox();
-		//checkPosition();
 		return dir;
 	}
 	

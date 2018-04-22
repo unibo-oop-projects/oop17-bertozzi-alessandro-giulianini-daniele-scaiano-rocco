@@ -71,7 +71,7 @@ public abstract class AbstractEnemy extends Entity{
 	 * Method for set the hitbox.
 	 */
 	protected void setHitbox() {
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT/2), this.getPosition().getY() - (HIT/2), HIT, HIT));
+		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
 	}
 	
 	/**
@@ -152,6 +152,8 @@ public abstract class AbstractEnemy extends Entity{
 	
 	/**
 	 * Method for check the position of enemy.
+	 * @pararm dir {@link DirEnemy}.
+	 * @return DirEnemy {@link DirEnemy}.
 	 */
 	protected DirEnemy checkPosition(final DirEnemy dir) {
 		if (this.getPosition().getX() - HIT <= 0) {
