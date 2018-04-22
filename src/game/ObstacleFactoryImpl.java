@@ -13,8 +13,8 @@ import view.ViewImpl;
  */
 public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Random rd = new Random(100);
-    private static final int MIN_SIDE_LENGTH = 60;   //ViewImpl.SCREEN_WIDTH / 100;
-    private static final int MAX_SIDE_LENGTH = 100;   //MIN_RADIUS *2;
+    private static final int MIN_SIDE_LENGTH = 40;   //ViewImpl.SCREEN_WIDTH / 100;
+    private static final int MAX_SIDE_LENGTH = 80;   //MIN_RADIUS *2;
 
     private static final int MIN_VELOCITY = -8;
     private static final int MAX_VELOCITY = 8;
@@ -48,8 +48,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     public Obstacle createBouncingObstacle() {
         return new ObstacleDecorator.BouncingObstacle(
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                8,//this.getRandomVelocity(),
-                                                                                8,//this.getRandomVelocity(),
+                                                                                this.getRandomVelocity(),
+                                                                                this.getRandomVelocity(),
                                                                                 this.getRandomRadius()));
     }
 
