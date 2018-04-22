@@ -50,14 +50,13 @@ public final class GameImpl implements Game {
         this.player1 = new Player(ID.PLAYER, this);
         this.playerPowerUps = new ArrayList<>();
         this.globalPowerUp = Optional.empty();
+        this.asteroids = Optional.of(new ArrayList<>());
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
             this.enemies = Optional.empty();
             this.shoots = Optional.empty();
             this.level = null;
-            this.asteroids = Optional.empty();
         } else {
-            this.asteroids = Optional.of(new ArrayList<>());
             this.player2 = Optional.empty();
             this.shoots = Optional.of(new ArrayList<>());
             this.enemies = Optional.of(new ArrayList<>());
@@ -115,14 +114,15 @@ public final class GameImpl implements Game {
 
     @Override
     public void checkCollisions() {
+        this.checkForCollisions(Arrays.asList(this.player1), this.asteroids.get().stream().collect(Collectors.toList()));
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.checkForCollisions(Arrays.asList(this.player1), this.bullets.stream().filter(b -> b.getOwner() != this.player1.getID()).collect(Collectors.toList()));
             this.checkForCollisions(Arrays.asList(this.player2.get()), this.bullets.stream().filter(b -> b.getOwner() != this.player2.get().getID()).collect(Collectors.toList()));
             this.checkForCollisions(Arrays.asList(this.player2.get()), this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).collect(Collectors.toList()));
+            this.checkForCollisions(Arrays.asList(this.player2.get()), this.asteroids.get().stream().filter(a -> !a.isDead()).collect(Collectors.toList()));
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
             this.checkForCollisions(Arrays.asList(this.player1), this.enemies.get().stream().collect(Collectors.toList()));
-            this.checkForCollisions(Arrays.asList(this.player1), this.asteroids.get().stream().collect(Collectors.toList()));
             this.checkForCollisions(this.enemies.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
                     this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
             this.checkForCollisions(this.asteroids.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 

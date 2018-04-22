@@ -40,7 +40,7 @@ public final class ViewImpl extends JFrame implements View {
         this.controller = controller;
         this.currentCards = new ArrayList<>();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(false);
+        this.setResizable(true);
         this.mainPanel = new JPanel(cards);
         this.mainPanel.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.add(mainPanel);

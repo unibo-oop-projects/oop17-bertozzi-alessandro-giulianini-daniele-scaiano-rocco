@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
@@ -39,6 +40,7 @@ public final class GameWindow extends JPanel {
      * @param input the class that will catch the input from keyboard
      */
     public GameWindow(final GameMode mode, final KeyInput input) {
+        this.setLayout(new BorderLayout());
         this.bgAnimator = new BackgroundAnimator(GameWindow.TITLE);
         this.entAnimator = new EntityAnimator();
         this.entities = Collections.synchronizedList(new LinkedList<>());
@@ -46,7 +48,7 @@ public final class GameWindow extends JPanel {
         this.setDoubleBuffered(true);
         this.hud = mode.equals(GameMode.SINGLEPLAYER) ? new SinglePlayerDisplay() : new MultiPlayerDisplay();
         this.setPreferredSize(new Dimension(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
-        this.add(this.hud);
+        this.add(this.hud, BorderLayout.NORTH);
         this.addKeyListener(input);
         this.setFocusIfNotPresent();
     }
@@ -75,7 +77,7 @@ public final class GameWindow extends JPanel {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        g.drawImage(bgAnimator.loadImage(), 0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT, this);
+        g.drawImage(bgAnimator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
         this.entities.forEach(p -> {
             g.drawImage(p.getY(), 
             (int) p.getX().getHitbox().getMinX(),
