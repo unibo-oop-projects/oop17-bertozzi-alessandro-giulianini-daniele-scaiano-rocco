@@ -43,18 +43,16 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 */
 	@Override
 	public void nextLevelSingle() {
-		myLevel++;
-		level++;
 		game.getPlayer().get(0).resetPosition();
+		level++;
 		if (myLevel <= 5) {
+			myLevel++;
 			createSomething();
 			createPowerUps();
-			System.out.println("SONO DENTRO IL CICLO CON MYLEVEL = " + myLevel);
 		}
 		else {
-			myLevel = 0;
+			myLevel = 1;
 			nEnemy++;
-			level++;
 			nObstacle++;
 			createSomething();
 		}
@@ -89,7 +87,7 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 */
 	@Override
 	public int getLevel() {
-		return level;
+		return this.level;
 	}
 
 	/**
@@ -107,8 +105,12 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 * Method to create power up. {@linl PowerUpSpawner}
 	 */
 	private void createPowerUps() {
-        game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
-        game.setGlobalPowerUp(this.puSpawner.spawnGlobalPowerUp().orElse(null));
+		if (game.getMode() == GameMode.SINGLEPLAYER) {
+			game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+			game.setGlobalPowerUp(this.puSpawner.spawnGlobalPowerUp().orElse(null));
+		} else {
+			game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+		}
     }
 	
 	/**
