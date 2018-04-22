@@ -102,7 +102,7 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	}
 	
 	/**
-	 * Method to create power up. {@linl PowerUpSpawner}
+	 * Method to create power up. {@link PowerUpSpawner}
 	 */
 	private void createPowerUps() {
 		if (game.getMode() == GameMode.SINGLEPLAYER) {

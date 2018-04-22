@@ -44,6 +44,7 @@ public abstract class PowerUp extends TimedEntity {
         super(position, velocityX, velocityY, id, type.getLifetime());
         this.type = type;
         this.activated = false;
+        this.setHitbox(new Rectangle(this.getPosition().getX() - WIDTH / 2, this.getPosition().getY() - HEIGHT / 2, WIDTH, HEIGHT));
     }
 
     @Override
