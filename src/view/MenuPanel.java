@@ -27,7 +27,7 @@ public class MenuPanel extends GamePanel {
 
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
-        this.add(Box.createRigidArea(BUTTON_SIZE));
+        this.add(Box.createVerticalGlue());
 
         final JLabel title = new JLabel("SPACE WAR"); //title
         title.setAlignmentX(CENTER_ALIGNMENT);
@@ -35,7 +35,7 @@ public class MenuPanel extends GamePanel {
         title.setForeground(Color.WHITE);
         this.add(title);
 
-        this.add(Box.createRigidArea(BUTTON_SIZE));
+        this.add(Box.createVerticalGlue());
 
         if (this.type == MenuType.Pause) {
             this.prepareButton("Back To Game", this).addActionListener(e -> {
@@ -58,6 +58,7 @@ public class MenuPanel extends GamePanel {
             }
             Runtime.getRuntime().exit(0);        //System.exit(0);
         });
+        this.add(Box.createVerticalGlue());
     }
 
     private void displayInstructionPanel() {
