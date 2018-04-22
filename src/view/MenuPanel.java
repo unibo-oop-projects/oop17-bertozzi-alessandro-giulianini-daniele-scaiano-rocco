@@ -2,6 +2,10 @@ package view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.GraphicsEnvironment;
+import java.io.File;
+import java.io.IOException;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -24,6 +28,16 @@ public class MenuPanel extends GamePanel {
         this.type = type;
         this.selectionPlayerScreen = new SelectionPlayerPanel(view);
         this.highScoresScreen = new HighScoresPanel(view);
+
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        try {
+            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
+            //col JAR cambia così:
+            //InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
+            //ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is)))
+        } catch (FontFormatException | IOException e1) {
+            System.out.println("Error loading font" + e1);
+        }
 
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
