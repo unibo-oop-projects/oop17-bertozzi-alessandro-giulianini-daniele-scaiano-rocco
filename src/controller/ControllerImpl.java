@@ -30,7 +30,10 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGame(final GameMode mode) {
+    public void startGame(final GameMode mode) throws IllegalStateException {
+        if (this.view == null) {
+            throw new IllegalStateException();
+        }
         final KeyInput input;
         this.game = new GameImpl(mode);
         this.gameLoop = new GameLoop(this.game, this.view, this.highscore);

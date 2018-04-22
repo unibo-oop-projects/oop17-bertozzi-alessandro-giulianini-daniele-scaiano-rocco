@@ -24,92 +24,97 @@ import view.GameWindow;
  * The class that loads all the images used in the game.
  */
 public final class ImageLoader {
+    /**
+     * This is the only istance of this class.
+     */
+    private static final ImageLoader LOADER = new ImageLoader();
+
     private static final int DIMENSION_OF_SPRITES_IN_SPRITESHEET = 192;
     /**
      * Images for all the entity except powerUps, specialEffects and bullets which are handled separately.
      */
-    public static final Map<ID, List<Image>> ENTITY_IMAGES = new HashMap<>();
+    private final Map<ID, List<Image>> entityImages = new HashMap<>();
     /**
      * Static images for powerUps.
      */
-    public static final Map<Pair<ID, PowerUpType>, List<Image>> POWER_UP_IMAGES = new HashMap<>();
+    private final Map<Pair<ID, PowerUpType>, List<Image>> powerUpImages = new HashMap<>();
     /**
      * Animations for powerUps.
      */
-    public static final Map<Pair<ID, PowerUpType>, List<Image>> POWER_UP_ANIMATIONS = new HashMap<>();
+    private final Map<Pair<ID, PowerUpType>, List<Image>> powerUpAnimations = new HashMap<>();
     /**
      * Animations for specialEffects.
      */
-    public static final Map<Pair<ID, SpecialEffectType>, List<Image>> SPECIAL_EFFECT_ANIMATIONS = new HashMap<>();
+    private final Map<Pair<ID, SpecialEffectType>, List<Image>> specialEffectsAnimations = new HashMap<>();
     /**
      * Images for backgrounds.
      */
-    public static final Map<String, List<Image>> BACKGROUND_IMAGES = new HashMap<>();
+    private final Map<String, List<Image>> backgroundImages = new HashMap<>();
     /**
      * Images for bullets.
      */
-    public static final Map<Pair<ID, ID>, List<Image>> BULLETS_IMAGES = new HashMap<>();
+    private final Map<Pair<ID, ID>, List<Image>> bulletImages = new HashMap<>();
 
     private ImageLoader() { }
 
     /**
      * Loads all the images in the res folder.
      */
-    public static void findImages() {
+    public void findImages() {
                 URL imgURL = ImageLoader.class.getResource("/menuBackground.jpg");
-                BACKGROUND_IMAGES.put("Menu", loadSingleImage(imgURL));
+                this.backgroundImages.put("Menu", loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/1stShip.png");
-                ENTITY_IMAGES.put(ID.PLAYER, loadSingleImage(imgURL));
+                this.entityImages.put(ID.PLAYER, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/2ndShip.png");
-                ENTITY_IMAGES.put(ID.PLAYER2, loadSingleImage(imgURL));
+                this.entityImages.put(ID.PLAYER2, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/asteroid01.png");
-                ENTITY_IMAGES.put(ID.BNC_OBSTACLE, loadSingleImage(imgURL));
+                this.entityImages.put(ID.BNC_OBSTACLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/asteroid02.png");
-                ENTITY_IMAGES.put(ID.ENL_OBSTACLE, loadSingleImage(imgURL));
+                this.entityImages.put(ID.ENL_OBSTACLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/blueBeam.png");
-                BULLETS_IMAGES.put(new Pair<>(ID.BULLET, ID.PLAYER), loadSingleImage(imgURL));
+                this.bulletImages.put(new Pair<>(ID.BULLET, ID.PLAYER), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/background1.jpg");
-                BACKGROUND_IMAGES.put(GameWindow.TITLE, loadSingleImage(imgURL));
+                this.backgroundImages.put(GameWindow.TITLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/bulletSpeedUp.png");
-                POWER_UP_ANIMATIONS.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadMultipleImages(imgURL));
+                this.powerUpAnimations.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/enemy.png");
-                ENTITY_IMAGES.put(ID.ENEMY, loadSingleImage(imgURL));
+                this.entityImages.put(ID.ENEMY, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/explosion.png");
-                SPECIAL_EFFECT_ANIMATIONS.put(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION), loadMultipleImages(imgURL));
+                this.specialEffectsAnimations.put(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/galaxy.png");
-                BACKGROUND_IMAGES.put(EndScreen.TITLE, loadSingleImage(imgURL));
+                this.backgroundImages.put(EndScreen.TITLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/galaxy1.png");
-                BACKGROUND_IMAGES.merge(EndScreen.TITLE, loadSingleImage(imgURL), (x, y) -> {
+                this.backgroundImages.merge(EndScreen.TITLE, loadSingleImage(imgURL), (x, y) -> {
                     final List<Image> list = new ArrayList<>(x);
                     list.addAll(y);
                     return list;
                 });
                 imgURL = ImageLoader.class.getResource("/nuke.png");
-                POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.NUKE), loadSingleImage(imgURL));
+                this.powerUpImages.put(new Pair<>(ID.POWER_UP, PowerUpType.NUKE), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/powerUp1.png");
-                POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadSingleImage(imgURL));
+                this.powerUpImages.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/powerUp2.png");
-                POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.SPEED_BOOST), loadSingleImage(imgURL));
+                this.powerUpImages.put(new Pair<>(ID.POWER_UP, PowerUpType.SPEED_BOOST), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/powerUp3.png");
-                POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.HEALTH_RECOVERY), loadSingleImage(imgURL));
+                this.powerUpImages.put(new Pair<>(ID.POWER_UP, PowerUpType.HEALTH_RECOVERY), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/redBeam.png");
-                BULLETS_IMAGES.put(new Pair<>(ID.BULLET, ID.PLAYER2), loadSingleImage(imgURL));
-                ENTITY_IMAGES.put(ID.SHOOT, loadSingleImage(imgURL));
+                this.bulletImages.put(new Pair<>(ID.BULLET, ID.PLAYER2), loadSingleImage(imgURL));
+                this.entityImages.put(ID.SHOOT, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/shield.png");
-                POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.SHIELD), loadSingleImage(imgURL));
+                this.powerUpImages.put(new Pair<>(ID.POWER_UP, PowerUpType.SHIELD), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/snowflake.png");
-                POWER_UP_IMAGES.put(new Pair<>(ID.POWER_UP, PowerUpType.FREEZE), loadSingleImage(imgURL));
+                this.powerUpImages.put(new Pair<>(ID.POWER_UP, PowerUpType.FREEZE), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/speedPowerUp.png");
-                POWER_UP_ANIMATIONS.put(new Pair<>(ID.POWER_UP, PowerUpType.SPEED_BOOST), loadMultipleImages(imgURL));
+                this.powerUpAnimations.put(new Pair<>(ID.POWER_UP, PowerUpType.SPEED_BOOST), loadMultipleImages(imgURL));
                 imgURL = ImageLoader.class.getResource("/freeze.png");
-                POWER_UP_ANIMATIONS.put(new Pair<>(ID.POWER_UP, PowerUpType.FREEZE), loadSingleImage(imgURL));
+                this.powerUpAnimations.put(new Pair<>(ID.POWER_UP, PowerUpType.FREEZE), loadSingleImage(imgURL));
     }
 
-    private static List<Image> loadSingleImage(final URL url) {
+    private List<Image> loadSingleImage(final URL url) {
         return Arrays.asList(new ImageIcon(url).getImage());
     }
 
-    private static List<Image> loadMultipleImages(final URL url) {
+    private List<Image> loadMultipleImages(final URL url) {
         final List<Image> list = new ArrayList<>();
         final int width;
         final int height;
@@ -142,5 +147,54 @@ public final class ImageLoader {
             System.out.println("Error loading SpriteSheet");
         }
         return list;
+    }
+
+    /**
+     * @return the only istance of this class
+     */
+    public static ImageLoader getLoader() {
+        return ImageLoader.LOADER;
+    }
+
+    /**
+     * @return the entityImages
+     */
+    public Map<ID, List<Image>> getEntityImages() {
+        return entityImages;
+    }
+
+    /**
+     * @return the powerUpImages
+     */
+    public Map<Pair<ID, PowerUpType>, List<Image>> getPowerUpImages() {
+        return powerUpImages;
+    }
+
+    /**
+     * @return the powerUpAnimations
+     */
+    public Map<Pair<ID, PowerUpType>, List<Image>> getPowerUpAnimations() {
+        return powerUpAnimations;
+    }
+
+    /**
+     * @return the specialEffectsAnimations
+     */
+    public Map<Pair<ID, SpecialEffectType>, List<Image>> getSpecialEffectsAnimations() {
+        return specialEffectsAnimations;
+    }
+
+    /**
+     * @return the backgroundImages
+     */
+    public Map<String, List<Image>> getBackgroundImages() {
+        return backgroundImages;
+    }
+
+    /**
+     * @return the bulletImages
+     */
+    public Map<Pair<ID, ID>, List<Image>> getBulletImages() {
+        return bulletImages;
     }
 }
