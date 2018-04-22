@@ -67,14 +67,14 @@ public final class GameImpl implements Game {
 
     /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
     @Override
-    public synchronized void update() {
+    public void update() {
         if (!this.nuke) {
             this.input.update();
             this.playerPowerUps.forEach(pu -> pu.update());
             this.player1.update();
             if (this.mode.equals(GameMode.MULTIPLAYER)) {
                 this.player2.get().update();
-//                this.level.nextLevelMulti();
+                this.level.nextLevelMulti();
             }
             if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
                 this.enemies.get().forEach(e -> e.update());
@@ -127,7 +127,6 @@ public final class GameImpl implements Game {
             });
             this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player2.get().getHitbox())).forEach(pu -> {
                 pu.collide(this.player2.get());
-                player2.get().collide(pu);
             });
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
@@ -158,7 +157,7 @@ public final class GameImpl implements Game {
                 }
             }
         }
-        this.playerPowerUps.stream().filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
+        this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
             pu.collide(this.player1);
             this.score += POWER_UP_GOT;
         });
@@ -194,7 +193,7 @@ public final class GameImpl implements Game {
 
     /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
     @Override
-    public synchronized List<Entity> getEntities() {
+    public List<Entity> getEntities() {
         final List<Entity> temp = new LinkedList<>();
         temp.add(this.player1);
         if (this.player2.isPresent()) {
