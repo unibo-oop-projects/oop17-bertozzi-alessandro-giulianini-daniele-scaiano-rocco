@@ -70,7 +70,7 @@ public abstract class ObstacleDecorator extends Obstacle {
      * Obstacle able to bounce against the player and the edges of the game area.
      */
     public static final class BouncingObstacle extends ObstacleDecorator {
-        private static final int MAX_VELOCITY = 10;     //al limiti si può introdurre una booleana che impadisca il flickering
+        private static final int MAX_VELOCITY = 10;
         /**
          * creates a {@link BouncingObstacle} instance.
          * @param obstacle an obstacle
@@ -83,23 +83,17 @@ public abstract class ObstacleDecorator extends Obstacle {
             if (entity instanceof Player) {   //to try, eventually to remove
               this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
                                (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
-            }
-            this.getDecorated().collide(entity);
+          }
         }
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
-//            System.out.println(this.getHitbox().getWidth());
-//            System.out.println(ViewImpl.SCREEN_WIDTH);
-//            System.out.println(this.getPosition().getX() + this.getHitbox().getWidth() / 2);
-            if (this.getPosition().getX() + Math.floor(this.getHitbox().getWidth() / 2) > ViewImpl.SCREEN_WIDTH
-                  || this.getPosition().getX() - Math.ceil(this.getHitbox().getWidth() / 2) < 0) {
-                System.out.println("collisiiionnnneXXn\n\n\n\n (" + this.getPosition().getX() + this.getHitbox().getWidth() / 2 + ")");
+            if (this.getPosition().getX() + this.getHitbox().getWidth() / 2 > ViewImpl.SCREEN_WIDTH
+                  || this.getPosition().getX() - this.getHitbox().getWidth() / 2 <= 0) {
               this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
           }
-          if (this.getPosition().getY() + Math.floor(this.getHitbox().getHeight() / 2) > ViewImpl.SCREEN_HEIGHT
-                  || this.getPosition().getY() - Math.ceil(this.getHitbox().getHeight() / 2) < 0) {
-              System.out.println("collisione yyyy   ");
+          if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > ViewImpl.SCREEN_HEIGHT
+                  || this.getPosition().getY() - this.getHitbox().getHeight() / 2 <= 0) {
               this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
             }
         }
@@ -111,7 +105,6 @@ public abstract class ObstacleDecorator extends Obstacle {
     public static final class EnlargingObstacle extends ObstacleDecorator {
         private static final int TIME_RATE = 10;
         private int timer;
-
         /**
          * creates a {@link ObstacleDecorator.EnlargingObstacle} instance.
          * @param obstacle a obstacle
@@ -122,19 +115,11 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
         @Override
         public void updateEntity() {
+            this.getDecorated().updateEntity();
             timer++;
-
             if (timer % TIME_RATE == 0) {
                 this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
             }
-            System.out.println("width:" + this.getHitbox().getWidth());
-//            System.out.println(ViewImpl.SCREEN_WIDTH);
-            System.out.println(ViewImpl.SCREEN_HEIGHT);
-//            System.out.println("sommati X" +(this.getPosition().getX()+this.getHitbox().getWidth()/2));
-            System.out.println("\n\nY" +(this.getPosition().getY()));
-            System.out.println(this.getPosition().getY()-this.getHitbox().getWidth()/2);
-            System.out.println(this.getPosition().getY()+this.getHitbox().getWidth()/2);
-            this.getDecorated().updateEntity();
         }
         @Override
         public void collide(final Entity entity) {

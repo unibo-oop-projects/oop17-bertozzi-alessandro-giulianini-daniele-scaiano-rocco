@@ -37,9 +37,6 @@ public final class GameImpl implements Game {
     private boolean freeze;
     private boolean nuke;
 
-    //line 41, 92, 99   //to testa obstacles
-//    int timer=0;      to test obstacles
-
     /**
      * @param mode the gamemode chosen
      */
@@ -87,21 +84,16 @@ public final class GameImpl implements Game {
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.globalPowerUp.isPresent()) {
             this.globalPowerUp.get().update();
         }
-//        timer++;
     }
  
     /**
      * Passing from a level to another.
      */
     public void nextLevel() {
-//        if (/*this.enemies.get().isEmpty()*/timer==1200) {
-
         if (this.enemies.get().isEmpty()) {
             this.score += (LEVEL_CLEARED * this.level.getLevel() * this.player1.getHealth() / 10);
-
             this.clearEntitiesLeft();
             this.level.nextLevel();
-//            timer=0;
         }
     }
 

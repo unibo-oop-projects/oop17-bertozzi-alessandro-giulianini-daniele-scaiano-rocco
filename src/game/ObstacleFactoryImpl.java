@@ -13,13 +13,13 @@ import view.ViewImpl;
  */
 public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Random rd = new Random(100);
-    private static final int MIN_SIDE_LENGTH = 60;   //ViewImpl.SCREEN_WIDTH / 100;
-    private static final int MAX_SIDE_LENGTH = 100;   //MIN_RADIUS *2;
+    private static final int MIN_RADIUS = 15;   //ViewImpl.SCREEN_WIDTH / 100;
+    private static final int MAX_RADIUS = 30;   //MIN_RADIUS *2;
 
     private static final int MIN_VELOCITY = -8;
     private static final int MAX_VELOCITY = 8;
 
-    private final Iterator<Integer> radius = rd.ints(MIN_SIDE_LENGTH, MAX_SIDE_LENGTH).iterator();
+    private final Iterator<Integer> radius = rd.ints(MIN_RADIUS, MAX_RADIUS).iterator();
     private final Iterator<Integer> velocities = rd.ints(MIN_VELOCITY, MAX_VELOCITY).iterator();
 
 //    private static final double MAX_VELOCITY_SIMPLE_OBSTACLE = 0.9;      //da aggiustare con il gameLoop
@@ -48,8 +48,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     public Obstacle createBouncingObstacle() {
         return new ObstacleDecorator.BouncingObstacle(
                         new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                8,//this.getRandomVelocity(),
-                                                                                8,//this.getRandomVelocity(),
+                                                                                this.getRandomVelocity(),
+                                                                                this.getRandomVelocity(),
                                                                                 this.getRandomRadius()));
     }
 
@@ -124,7 +124,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         final List<Obstacle> list = new ArrayList<>();
         final int vx = this.getRandomVelocity();
         final int vy = this.getRandomVelocity();
-        final int radius = this.getRandomRadius() / 3;
+        final int radius = this.getRandomRadius();
         final Pair<Integer, Integer> position = this.getRandomGameSpaceLocation();
         final int distance = distanceCoefficient * radius;
         list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, radius)));      //centro
@@ -144,6 +144,6 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     }
 
     private Pair<Integer, Integer> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
-        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
+        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_RADIUS) + 2 * MAX_RADIUS, 2 * MAX_RADIUS);
     }
 }
