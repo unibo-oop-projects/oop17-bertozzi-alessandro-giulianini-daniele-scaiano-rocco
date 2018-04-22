@@ -32,9 +32,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         final GroupLayout group = new GroupLayout(this);
         this.setLayout(group);
         this.setOpaque(false);
-//        this.setMinimumSize(new Dimension(ViewImpl.SCREEN_WIDTH / 8, ViewImpl.SCREEN_HEIGHT / 12));
         this.pBar = new JProgressBar(0, 100);
-//        this.pBar.setPreferredSize(new Dimension(this.getWidth() / 4, this.getHeight() / 25));
         this.pBar.setValue(100);
         this.pBar.setBackground(Color.BLACK);
         this.pBar.setForeground(Color.GREEN);
@@ -87,7 +85,8 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
 
     @Override
     public void paintComponent(final Graphics g) {
-        score.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
+        super.paintComponent(g);
+        score.setFont(new Font("arial", 2, (this.getParent().getHeight() - this.getParent().getInsets().top) / 25));
         level.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
     }
 }
