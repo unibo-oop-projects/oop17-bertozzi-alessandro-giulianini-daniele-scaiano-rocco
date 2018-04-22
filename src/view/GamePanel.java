@@ -6,13 +6,10 @@ import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.Graphics;
 import java.awt.GraphicsEnvironment;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
-import javax.imageio.ImageIO;
 import javax.swing.JButton;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 abstract public class GamePanel extends JPanel {
@@ -58,11 +55,11 @@ abstract public class GamePanel extends JPanel {
     protected View getView() {
         return this.view;
     }
-    
-    private void loadFont() {
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+
+    private void loadFont() {   //to change and put in a static class
+        final GraphicsEnvironment gE = GraphicsEnvironment.getLocalGraphicsEnvironment();
         try {
-            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
+            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
             //col JAR cambia così:
             //InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
             //ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is)))
