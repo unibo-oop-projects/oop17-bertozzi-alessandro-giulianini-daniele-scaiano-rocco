@@ -1,5 +1,7 @@
 package controller;
 
+import java.lang.reflect.InvocationTargetException;
+
 import javax.swing.SwingUtilities;
 
 import game.Game;
@@ -17,19 +19,21 @@ public final class GameLoop implements Runnable {
      */
     public static final int FPS = 60;
     private static final double NANOSECONDS_PER_FRAME = 1000000000 / FPS;
-    private static final double MILLISECONDS_PER_FRAME = 1000000 / FPS;
     private static final int NANO_TO_MILLI = 1000000;
-    private GameLoopState state;
+    private volatile GameLoopState state;
     private final Game game;
     private final View view;
+    private final HighscoreManager highscore;
 
     /**
      * @param game the model of the game
      * @param view the view of the game
+     * @param highscore the highscoreManager
      */
-    public GameLoop(final Game game, final View view) {
+    public GameLoop(final Game game, final View view, final HighscoreManager highscore) {
         this.game = game;
         this.view = view;
+        this.highscore = highscore;
         this.state = GameLoopState.READY;
     }
  
@@ -61,13 +65,13 @@ public final class GameLoop implements Runnable {
         while (!this.state.equals(GameLoopState.ENDED)) {
             while (this.state.equals(GameLoopState.PAUSED)) {
                 try {
-                    Thread.sleep((long) MILLISECONDS_PER_FRAME);
-                } catch (Exception e) {
-                    this.state = GameLoopState.ENDED;
+                    Thread.sleep((long) (NANOSECONDS_PER_FRAME / NANO_TO_MILLI));
+                } catch (InterruptedException e) {
+                    System.out.println(e.getMessage());
                 }
                 lastTime = System.nanoTime();
             }
-            long now = System.nanoTime();
+            final long now = System.nanoTime();
             delta += (now - lastTime) / NANOSECONDS_PER_FRAME;
             lastTime = now;
             while (delta >= 1) {
@@ -75,11 +79,15 @@ public final class GameLoop implements Runnable {
                 this.game.checkCollisions();
                 delta -= 1;
             }
-            SwingUtilities.invokeLater(new Runnable() {
-                public void run() {
-                    GameLoop.this.view.draw(GameLoop.this.game.getEntities(), GameLoop.this.game.getScore(), GameLoop.this.game.getLevel());
-                }
-            });
+            try {
+                SwingUtilities.invokeAndWait(new Runnable() {
+                    public void run() {
+                        GameLoop.this.view.draw(GameLoop.this.game.getEntities(), GameLoop.this.game.getScore(), GameLoop.this.game.getLevel());
+                    }
+                });
+            } catch (InvocationTargetException | InterruptedException e1) {
+                e1.printStackTrace();
+            }
             if (!this.game.getState().equals(GameState.RUNNING)) {
                 this.state = GameLoopState.ENDED;
             }
@@ -97,11 +105,16 @@ public final class GameLoop implements Runnable {
                 frames = 0;
             }
         }
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), GameLoop.this.game.player1Won(), GameLoop.this.game.getScore(), GameLoop.this.view), EndScreen.TITLE);
-            }
-        });
+        this.highscore.checkHighscores(game.getScore());
+        try {
+            SwingUtilities.invokeAndWait(new Runnable() {
+                public void run() {
+                    GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), GameLoop.this.game.player1Won(), GameLoop.this.game.getScore(), GameLoop.this.view), EndScreen.TITLE);
+                }
+            });
+        } catch (InvocationTargetException | InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
     /**

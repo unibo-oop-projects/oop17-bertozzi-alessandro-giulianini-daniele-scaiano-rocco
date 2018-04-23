@@ -13,13 +13,13 @@ import view.ViewImpl;
  */
 public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Random rd = new Random(100);
-    private static final int MIN_RADIUS = 15;   //ViewImpl.SCREEN_WIDTH / 100;
-    private static final int MAX_RADIUS = 30;   //MIN_RADIUS *2;
+    private static final int MIN_SIDE_LENGTH = 40;   //ViewImpl.SCREEN_WIDTH / 100;
+    private static final int MAX_SIDE_LENGTH = 80;   //MIN_RADIUS *2;
 
     private static final int MIN_VELOCITY = -8;
     private static final int MAX_VELOCITY = 8;
 
-    private final Iterator<Integer> radius = rd.ints(MIN_RADIUS, MAX_RADIUS).iterator();
+    private final Iterator<Integer> radius = rd.ints(MIN_SIDE_LENGTH, MAX_SIDE_LENGTH).iterator();
     private final Iterator<Integer> velocities = rd.ints(MIN_VELOCITY, MAX_VELOCITY).iterator();
 
 //    private static final double MAX_VELOCITY_SIMPLE_OBSTACLE = 0.9;      //da aggiustare con il gameLoop
@@ -144,6 +144,6 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     }
 
     private Pair<Integer, Integer> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
-        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_RADIUS) + 2 * MAX_RADIUS, 2 * MAX_RADIUS);
+        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
     }
 }

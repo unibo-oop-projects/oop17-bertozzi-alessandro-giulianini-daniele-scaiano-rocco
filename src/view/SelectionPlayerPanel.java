@@ -22,7 +22,7 @@ public class SelectionPlayerPanel extends GamePanel {
 
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
-        this.add(Box.createRigidArea(BUTTON_SIZE));
+        this.add(Box.createVerticalGlue());
 
         final JLabel title = new JLabel("Select player Mode");
         title.setAlignmentX(CENTER_ALIGNMENT);
@@ -31,10 +31,10 @@ public class SelectionPlayerPanel extends GamePanel {
 
         this.add(title);
 
-        this.add(Box.createRigidArea(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height * 4 / 3)));
+        this.add(Box.createVerticalGlue());
 
         final JPanel modes = new JPanel();    //def flowLayout
-        modes.setMaximumSize(new Dimension((int) (BUTTON_SIZE.getWidth() * 3),  (int) (BUTTON_SIZE.getHeight() * 2)));
+        modes.setMinimumSize(new Dimension(BUTTON_SIZE));
         modes.setOpaque(false);
 
         this.add(modes);
@@ -47,5 +47,6 @@ public class SelectionPlayerPanel extends GamePanel {
         this.prepareButton("back", this).addActionListener(e -> {
             this.getView().switchWindow(this, "Menu");     //questo è il titolo che ho messo nel costruttore del Menu
         });
+        this.add(Box.createVerticalGlue());
     }
 }

@@ -9,11 +9,10 @@ import java.util.stream.Collectors;
 import controller.GameLoop;
 import game.Bullet;
 import game.Entity;
-import game.ID;
 import game.SpecialEffect;
-import game.SpecialEffect.SpecialEffectType;
 import game.TimedEntity;
 import game.buffs.PowerUp;
+import game.buffs.PowerUpType;
 import utilities.ImageLoader;
 import utilities.Pair;
 
@@ -24,7 +23,8 @@ public class EntityAnimator {
     /**
      * The "time" each image need to be shown for.
      */
-    public static final int FRAMES_FOR_EACH_IMAGE = GameLoop.FPS / 30;
+    public static final int FRAMES_FOR_EACH_IMAGE = GameLoop.FPS / 20;
+    private final ImageLoader loader;
     private final Map<Entity, List<Image>> animations;
     private final Map<Entity, Integer> currentImage;
     private final Map<Entity, Integer> timeOfLastImage;
@@ -35,6 +35,7 @@ public class EntityAnimator {
      */
     public EntityAnimator() {
         this.tick = 0;
+        this.loader = ImageLoader.getLoader();
         this.animations = new HashMap<>();
         this.currentImage = new HashMap<>();
         this.timeOfLastImage = new HashMap<>();
@@ -53,23 +54,22 @@ public class EntityAnimator {
         }
         switch (e.getID()) {
         case BULLET : 
-            return ImageLoader.BULLETS_IMAGES.get(new Pair<>(e.getID(), ((Bullet) e).getOwner())).get(0);
+            return loader.getBulletImages().get(new Pair<>(e.getID(), ((Bullet) e).getOwner())).get(0);
         case EFFECT :
             addIfNotPresent(e);
             return getRightImage(e);
         case POWER_UP :
             if (!((PowerUp) e).isActivated()) {
-                return ImageLoader.POWER_UP_IMAGES.get(new Pair<>(e.getID(), ((PowerUp) e).getType())).get(0);
+                return loader.getPowerUpImages().get(new Pair<>(e.getID(), ((PowerUp) e).getType())).get(0);
             } else {
-//                addIfNotPresent(e);
-//                return getRightImage(e);
+                if (((PowerUp) e).getType() != PowerUpType.HEALTH_RECOVERY && ((PowerUp) e).getType() != PowerUpType.NUKE && ((PowerUp) e).getType() != PowerUpType.SHIELD) {
+                    addIfNotPresent(e);
+                    return getRightImage(e);
+                }
                 return null;
             }
         default :
-            if (!ImageLoader.ENTITY_IMAGES.containsKey(e.getID())) {
-                return ImageLoader.SPECIAL_EFFECT_ANIMATIONS.get(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION)).get(0);
-            }
-            return ImageLoader.ENTITY_IMAGES.get(e.getID()).get(0);
+            return loader.getEntityImages().get(e.getID()).get(0);
         }
     }
 
@@ -97,11 +97,11 @@ public class EntityAnimator {
         if (!this.animations.containsKey(entity)) {
             switch (entity.getID()) {
             case POWER_UP : 
-                this.animations.put(entity, ImageLoader.POWER_UP_ANIMATIONS.get(entity.getID()));
+                this.animations.put(entity, loader.getPowerUpAnimations().get(new Pair<>(entity.getID(), ((PowerUp) entity).getType())));
                 this.timeOfLastImage.put(entity, ((PowerUp) entity).getTimeLeft());
                 break;
             case EFFECT :
-                this.animations.put(entity, ImageLoader.SPECIAL_EFFECT_ANIMATIONS.get(new Pair<>(entity.getID(), ((SpecialEffect) entity).getType())));
+                this.animations.put(entity, loader.getSpecialEffectsAnimations().get(new Pair<>(entity.getID(), ((SpecialEffect) entity).getType())));
                 this.timeOfLastImage.put(entity, ((SpecialEffect) entity).getTimeLeft());
                 break;
             default : System.out.println("Error in addIfNotPresent");

@@ -18,7 +18,7 @@ public class Level implements InterfaceLevel {
 	private int nEnemy = 2;
 	private int count = 0;
 	private int nObstacle = 1;
-	
+
 	/**
 	 * Classic constructor for Level Class. {@link Level}
 	 * @param game GameImpl
@@ -79,8 +79,9 @@ public class Level implements InterfaceLevel {
 			break;
 		}
 	}
+
 	/**
-	 * Override of the InterfacemyLevel's method.
+	 * Override of the InterfaceLevel's method.
 	 */
 	@Override
 	public int getLevel() {
@@ -92,10 +93,10 @@ public class Level implements InterfaceLevel {
 	 */
 	@Override
 	public void resetLevel() {
-		myLevel = 1;
-		level = 1;
-		nEnemy = 2;
-		nObstacle = 1;
+	    myLevel = 1;
+            level = 1;
+            nEnemy = 2;
+            nObstacle = 1;
 	}
 	
 	/**

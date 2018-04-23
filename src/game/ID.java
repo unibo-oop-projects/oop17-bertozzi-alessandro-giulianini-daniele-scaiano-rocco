@@ -21,15 +21,15 @@ public enum ID {
      */
     BASIC_ENEMY,
     /**
-     * A smart enemy {@link SmartEnemy},
+     * A smart enemy {@link SmartEnemy}.
      */
     SMART_ENEMY,
     /**
-     * A big enemy {@link BigEnemy},
+     * A big enemy {@link BigEnemy}.
      */
     BIG_ENEMY,
     /**
-     * A fast enemy {@link FastEnemy},
+     * A fast enemy {@link FastEnemy}.
      */
     FAST_ENEMY,
     /**

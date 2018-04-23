@@ -27,7 +27,7 @@ public class Shoot extends Entity implements InterfaceShoot {
 	public Shoot(final Integer enemyX, final Integer enemyY, final DirEnemy dir) {
 		super(new Pair<Integer, Integer>(enemyX, enemyY), 0, 0, MYID);
 		this.dir = dir;
-		vel = new Pair<Integer, Integer>(0, 0);
+                this.vel = new Pair<Integer, Integer>(0, 0);
 		whichVelocity();
 		setVelocity(vel.getX(), vel.getY());
 		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
@@ -87,5 +87,4 @@ public class Shoot extends Entity implements InterfaceShoot {
 	public void collide(final Entity entity) {
 		this.setDead();
 	}
-
 }

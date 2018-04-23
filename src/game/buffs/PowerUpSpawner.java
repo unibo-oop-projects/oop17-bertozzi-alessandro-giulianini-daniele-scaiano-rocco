@@ -34,7 +34,7 @@ public final class PowerUpSpawner {
     public List<PlayerPowerUp> spawnPlayerPowerUps(final int level) {
         final List<PlayerPowerUp> list = new ArrayList<>();
         final Random random = new Random();
-        final BuffingStrategy strategy = level < 5 ? new LowGradeBuff() : level < 10 ? new BasicBuff() : new HighGradeBuff();
+        final BuffingStrategy strategy = level < 10 ? new LowGradeBuff() : level < 20 ? new BasicBuff() : new HighGradeBuff();
         int randomNumber;
         PowerUpType type;
         int numberOfPowerUpsToSpawn = random.nextInt(3) + 1;

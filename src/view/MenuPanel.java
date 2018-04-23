@@ -2,6 +2,10 @@ package view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.GraphicsEnvironment;
+import java.io.File;
+import java.io.IOException;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -13,20 +17,21 @@ public class MenuPanel extends GamePanel {
     private final GamePanel selectionPlayerScreen;
     private final GamePanel highScoresScreen;
     private final MenuType type;
+    public static final String title = "Menu";
 
     enum MenuType {
         Start, Pause;
     }
 
     public MenuPanel(final View view, final MenuType type) {
-        super(view, "Menu");
+        super(view, MenuPanel.title);
         this.type = type;
         this.selectionPlayerScreen = new SelectionPlayerPanel(view);
         this.highScoresScreen = new HighScoresPanel(view);
 
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
-        this.add(Box.createRigidArea(BUTTON_SIZE));
+        this.add(Box.createVerticalGlue());
 
         final JLabel title = new JLabel("SPACE WAR"); //title
         title.setAlignmentX(CENTER_ALIGNMENT);
@@ -34,7 +39,7 @@ public class MenuPanel extends GamePanel {
         title.setForeground(Color.WHITE);
         this.add(title);
 
-        this.add(Box.createRigidArea(BUTTON_SIZE));
+        this.add(Box.createVerticalGlue());
 
         if (this.type == MenuType.Pause) {
             this.prepareButton("Back To Game", this).addActionListener(e -> {
@@ -52,12 +57,12 @@ public class MenuPanel extends GamePanel {
         });
         this.prepareButton("Close", this).addActionListener(e -> {
             if (this.type == MenuType.Pause) {
-                System.out.println("no pmd");
                 this.getView().getController().abortGameLoop();
                 //new EndScreen().display();
             }
             Runtime.getRuntime().exit(0);        //System.exit(0);
         });
+        this.add(Box.createVerticalGlue());
     }
 
     private void displayInstructionPanel() {

@@ -1,26 +1,26 @@
 package game;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import controller.KeyInput;
-import game.enemy.AbstractEnemy;
-import game.enemy.Shoot;
 import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
+import game.enemy.AbstractEnemy;
+import game.enemy.Shoot;
 
 /**
  * 
  */
 public final class GameImpl implements Game {
 
-    private static final int ASTEROID_DEAD = 10;
     private static final int ENEMY_DEAD = 100;
-    private static final int POWER_UP_GOT = 150;
+    private static final int LEVEL_CLEARED = 1;
 
     private GameState state;
     private final GameMode mode;
@@ -65,7 +65,6 @@ public final class GameImpl implements Game {
         this.level = new Level(this);
     }
 
-    /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
     @Override
     public void update() {
         if (!this.nuke) {
@@ -94,6 +93,7 @@ public final class GameImpl implements Game {
      */
     public void nextLevel() {
         if (this.enemies.get().isEmpty()) {
+            this.score += (LEVEL_CLEARED * this.level.getLevel() * this.player1.getHealth() / 10);
             this.clearEntitiesLeft();
             this.level.nextLevelSingle();
         }
@@ -116,51 +116,25 @@ public final class GameImpl implements Game {
 
     @Override
     public void checkCollisions() {
+        this.checkForCollisions(Arrays.asList(this.player1), this.asteroids.get().stream().collect(Collectors.toList()));
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
-            this.bullets.stream().filter(b -> b.getOwner() != this.player1.getID()).filter(b -> b.getHitbox().intersects(this.player1.getHitbox())).forEach(b -> {
-                b.collide(this.player1);
-                player1.collide(b);
-            });
-            this.bullets.stream().filter(b -> b.getOwner() != this.player2.get().getID()).filter(b -> b.getHitbox().intersects(this.player2.get().getHitbox())).forEach(b -> {
-                b.collide(this.player2.get());
-                player2.get().collide(b);
-            });
-            this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player2.get().getHitbox())).forEach(pu -> {
-                pu.collide(this.player2.get());
-            });
+            this.checkForCollisions(Arrays.asList(this.player1), this.bullets.stream().filter(b -> b.getOwner() != this.player1.getID()).collect(Collectors.toList()));
+            this.checkForCollisions(Arrays.asList(this.player2.get()), this.bullets.stream().filter(b -> b.getOwner() != this.player2.get().getID()).collect(Collectors.toList()));
+            this.checkForCollisions(Arrays.asList(this.player2.get()), this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).collect(Collectors.toList()));
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-            this.enemies.get().stream().filter(e -> e.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
-                e.collide(this.player1);
-                player1.collide(e);
-            });
-            this.asteroids.get().stream().filter(e -> e.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
-                e.collide(this.player1);
-                player1.collide(e);
-            });
-            this.enemies.get().forEach(e -> this.bullets.stream()
-                    .filter(b -> !b.isDead())
-                    .filter(b -> b.getHitbox().intersects(e.getHitbox()))
-                    .forEach(b -> {
-                        b.collide(e);
-                        e.collide(b);
-                    }));
-            this.shoots.get().stream().filter(s -> s.getHitbox().intersects(this.player1.getHitbox())).forEach(e -> {
-                e.collide(this.player1);
-                player1.collide(e);
-            });
-            if (this.globalPowerUp.isPresent()) {
-                if (this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
-                    this.globalPowerUp.get().setGame(this);
-                    this.globalPowerUp.get().collide(this.player1);
-                    this.score += (POWER_UP_GOT * 2);
-                }
+            this.checkForCollisions(Arrays.asList(this.player1), this.enemies.get().stream().collect(Collectors.toList()));
+            this.checkForCollisions(this.enemies.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
+                    this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
+            this.checkForCollisions(this.asteroids.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
+                    this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
+            this.checkForCollisions(Arrays.asList(this.player1), this.shoots.get().stream().collect(Collectors.toList()));
+            if (this.globalPowerUp.isPresent() && !this.globalPowerUp.get().isActivated() && this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
+                this.globalPowerUp.get().setGame(this);
+                this.globalPowerUp.get().collide(this.player1);
             }
         }
-        this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).filter(pu -> pu.getHitbox().intersects(this.player1.getHitbox())).forEach(pu -> {
-            pu.collide(this.player1);
-            this.score += POWER_UP_GOT;
-        });
+        this.checkForCollisions(Arrays.asList(this.player1), this.playerPowerUps.stream().filter(pu -> !pu.isActivated()).collect(Collectors.toList()));
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.player1.isDead()) {
             this.state = GameState.LOST;
         } else if (this.mode.equals(GameMode.SINGLEPLAYER)) {
@@ -171,15 +145,27 @@ public final class GameImpl implements Game {
         this.removeDeadEntities();
     }
 
+    private void checkForCollisions(final List<Entity> entities1, final List<Entity> entities2) {
+        entities1.forEach(e1 -> entities2.stream()
+                .filter(e2 -> !e2.isDead())
+                .filter(e2 -> e2.getHitbox().intersects(e1.getHitbox()))
+                .forEach(e2 -> {
+                    if (!e2.getID().equals(ID.POWER_UP)) {
+                        e1.collide(e2);
+                    }
+                    e2.collide(e1);
+                }));
+    }
+
     private void removeDeadEntities() {
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
             final List<AbstractEnemy> deadEnemies = this.enemies.get().stream()
                     .filter(e -> e.isDead())
-                    .peek(e -> this.score += ENEMY_DEAD * this.level.getLevel())
+                    .peek(e -> this.score += (ENEMY_DEAD * this.level.getLevel()))
                     .peek(e -> this.effects.add(new SpecialEffect(ID.EFFECT, e.getPosition(), e.getHitbox(), SpecialEffectType.EXPLOSION)))
                     .collect(Collectors.toList());
             deadEnemies.forEach(e -> this.enemies.get().remove(e));
-            final List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).peek(a -> this.score += ASTEROID_DEAD).collect(Collectors.toList());
+            final List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).collect(Collectors.toList());
             deadObstacles.forEach(o -> this.asteroids.get().remove(o));
             this.shoots.get().removeIf(s -> s.isDead());
             if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isDead()) {
@@ -191,7 +177,6 @@ public final class GameImpl implements Game {
         this.effects.removeIf(e -> e.isDead());
     }
 
-    /** This method needs to be synchronized or the gameLoop and the EDT can both access the lists at the same time. */
     @Override
     public List<Entity> getEntities() {
         final List<Entity> temp = new LinkedList<>();

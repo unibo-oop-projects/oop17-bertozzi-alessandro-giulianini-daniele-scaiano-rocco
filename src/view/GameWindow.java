@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
@@ -8,9 +9,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 
 import controller.KeyInput;
 import game.Entity;
@@ -34,21 +33,24 @@ public final class GameWindow extends JPanel {
     private final HeadUpDisplay hud;
     private final BackgroundAnimator bgAnimator;
     private final EntityAnimator entAnimator;
-    private List<Pair<Entity, Image>> entities;
+    private final List<Pair<Entity, Image>> entities;
+    private double widthProportion;
+    private double heightProportion;
 
     /**
      * @param mode the game mode chosen
      * @param input the class that will catch the input from keyboard
      */
     public GameWindow(final GameMode mode, final KeyInput input) {
-        this.bgAnimator = new BackgroundAnimator(TITLE);
+        this.setLayout(new BorderLayout());
+        this.bgAnimator = new BackgroundAnimator(GameWindow.TITLE);
         this.entAnimator = new EntityAnimator();
         this.entities = Collections.synchronizedList(new LinkedList<>());
         this.setFocusable(true);
         this.setDoubleBuffered(true);
         this.hud = mode.equals(GameMode.SINGLEPLAYER) ? new SinglePlayerDisplay() : new MultiPlayerDisplay();
         this.setPreferredSize(new Dimension(ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
-        this.add(this.hud);
+        this.add(this.hud, BorderLayout.NORTH);
         this.addKeyListener(input);
         this.setFocusIfNotPresent();
     }
@@ -67,6 +69,8 @@ public final class GameWindow extends JPanel {
     public void render(final List<Entity> gameEntities, final int score, final int level) {
         this.setFocusIfNotPresent();
         this.entities.clear();
+        widthProportion = (double) this.getWidth() / (double) ViewImpl.SCREEN_WIDTH;
+        heightProportion = (double) this.getHeight() / (double) ViewImpl.SCREEN_HEIGHT;
         gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.getImage(e)))
             .forEach(p -> this.entities.add(p));
         this.repaint();
@@ -74,16 +78,21 @@ public final class GameWindow extends JPanel {
                          .map(e -> (Player) e).collect(Collectors.toList()), score, level);
     }
 
+//    private Entity translateEntity(final Entity entity) {
+//        final Entity entity = new Entity(entity.getID(), entity.);
+//    }
+
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        g.drawImage(bgAnimator.loadImage(), 0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT, this);
+        g.drawImage(bgAnimator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
         this.entities.forEach(p -> {
             g.drawImage(p.getY(), 
-            (int) p.getX().getHitbox().getMinX(),
-            (int) p.getX().getHitbox().getMinY(), 
-            (int) p.getX().getHitbox().getWidth(), 
-            (int) p.getX().getHitbox().getHeight(), null);
+            (int) (p.getX().getHitbox().getMinX() * this.widthProportion),
+            (int) (p.getX().getHitbox().getMinY() * this.heightProportion), 
+            (int) (p.getX().getHitbox().getWidth() * this.widthProportion), 
+            (int) (p.getX().getHitbox().getHeight() * this.heightProportion), 
+            this);
         });
     }
 }
