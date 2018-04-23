@@ -34,7 +34,7 @@ public class SelectionPlayerPanel extends GamePanel {
         this.add(Box.createVerticalGlue());
 
         final JPanel modes = new JPanel();    //def flowLayout
-        modes.setMaximumSize(new Dimension((int) (BUTTON_SIZE.getWidth() * 3),  (int) (BUTTON_SIZE.getHeight() * 2)));
+        modes.setMinimumSize(new Dimension(BUTTON_SIZE));
         modes.setOpaque(false);
 
         this.add(modes);
