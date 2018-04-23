@@ -33,7 +33,7 @@ public class HighScoresPanel extends GamePanel {
 
                 final JLabel title = new JLabel("HighScores"); //title
                 title.setAlignmentX(CENTER_ALIGNMENT);
-                title.setFont(new Font("BankGothic Md BT", Font.BOLD, BUTTON_SIZE.height/2));
+                title.setFont(new Font("BankGothic Md BT", Font.BOLD, BUTTON_SIZE.height / 2));
                 title.setForeground(Color.WHITE);
                 this.add(title);
 
@@ -42,17 +42,17 @@ public class HighScoresPanel extends GamePanel {
         this.add(jt);
 
         this.add(Box.createVerticalGlue());
-        
-        SimpleAttributeSet attribs = new SimpleAttributeSet();  
-        StyleConstants.setAlignment(attribs , StyleConstants.ALIGN_CENTER);  
+
+        final SimpleAttributeSet attribs = new SimpleAttributeSet();
+        StyleConstants.setAlignment(attribs, StyleConstants.ALIGN_CENTER);
         jt.setParagraphAttributes(attribs, true);
-        jt.setMaximumSize(new Dimension(ViewImpl.SCREEN_WIDTH/2, ViewImpl.SCREEN_HEIGHT/2));
+        jt.setMaximumSize(new Dimension(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 2));
 
         jt.setOpaque(true);
         this.prepareButton("Back", this).addActionListener(e -> {
             this.getView().switchWindow(this, MenuPanel.title);
         });
-        
+
         this.add(Box.createVerticalGlue());
         //this.updateHighScorePanel();
     }
