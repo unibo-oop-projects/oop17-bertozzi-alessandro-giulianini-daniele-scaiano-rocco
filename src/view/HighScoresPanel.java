@@ -37,18 +37,23 @@ public class HighScoresPanel extends GamePanel {
                 title.setForeground(Color.WHITE);
                 this.add(title);
 
-        this.add(jt);
-        this.add(Box.createRigidArea(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height * 4 / 3)));
+        this.add(Box.createVerticalGlue()); 
 
+        this.add(jt);
+
+        this.add(Box.createVerticalGlue());
+        
         SimpleAttributeSet attribs = new SimpleAttributeSet();  
         StyleConstants.setAlignment(attribs , StyleConstants.ALIGN_CENTER);  
-        jt.setParagraphAttributes(attribs,true);
+        jt.setParagraphAttributes(attribs, true);
         jt.setMaximumSize(new Dimension(ViewImpl.SCREEN_WIDTH/2, ViewImpl.SCREEN_HEIGHT/2));
-        
+
         jt.setOpaque(true);
         this.prepareButton("Back", this).addActionListener(e -> {
             this.getView().switchWindow(this, MenuPanel.title);
         });
+        
+        this.add(Box.createVerticalGlue());
         //this.updateHighScorePanel();
     }
 
