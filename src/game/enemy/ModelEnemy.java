@@ -1,32 +1,35 @@
 package game.enemy;
 
-import java.util.*;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
- * 
+ * Class to check the enemies's coordinate, implements the interface {@link InterfaceModelEnemy}.
  *
  */
-public class ModelEnemy implements InterfaceModelEnemy{
+public class ModelEnemy implements InterfaceModelEnemy {
 	private List<Integer> listEnemyX;
 	private List<Integer> listEnemyY;
-	private int HIT;
+	private int hit;
 	
 	/**
-	 * Classic constructor of the ModelEnemy Class.
+	 * Classic constructor of {@link ModelEnemy}.
+	 * @param hit hitbox.
 	 */
-	public ModelEnemy(final int HIT) {
-		this.HIT = HIT;
+	public ModelEnemy(final int hit) {
+		this.hit = hit;
 		listEnemyX = new LinkedList<>();
 		listEnemyY = new LinkedList<>();
 	}
 
 	/**
-	 * @Override of the InterfaceModelEnemy's method.
+	 * @Override method of {@link InterfaceModelEnemy}.
+	 * @param n number to check.
 	 */
 	@Override
-	public boolean busyX(final int n2) {
+	public boolean busyX(final int n) {
 		for (int x : listEnemyX) {
-			if (x == n2 || (x >= n2 - HIT && x <= n2 + HIT )){
+			if (x == n || (x >= n - hit && x <= n + hit)) {
 				return true;
 			}
 		}
@@ -34,19 +37,21 @@ public class ModelEnemy implements InterfaceModelEnemy{
 	}
 
 	/**
-	 * @Override of the InterfaceModelEnemy's method.
+	 * @Override method of {@link InterfaceModelEnemy}.
+	 * @param n number to check.
 	 */
 	@Override
-	public boolean busyY(final int n2) {
+	public boolean busyY(final int n) {
 		for (int x : listEnemyY) {
-			if (x == n2 || (x >= n2 - HIT && x <= n2 + HIT ))
+			if (x == n || (x >= n - hit && x <= n + hit)) {
 				return true;
+			}
 		}
 		return false;
 	}
 
 	/**
-	 * @Override of the InterfaceModelEnemy's method.
+	 * @Override method of {@link InterfaceModelEnemy}.
 	 */
 	@Override
 	public void deleteList() {
@@ -55,10 +60,12 @@ public class ModelEnemy implements InterfaceModelEnemy{
 	}
 
 	/**
-	 * @Override of the InterfaceModelEnemy's method.
+	 * @Override method of {@link InterfaceModelEnemy}.
+	 * @param list 
+	* @param n number to check.
 	 */
 	@Override
-	public void addNumber(boolean list, int n) {
+	public void addNumber(final boolean list, final int n) {
 		if (list) {
 			listEnemyX.add(n);
 		}

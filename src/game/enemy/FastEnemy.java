@@ -8,32 +8,38 @@ import game.ID;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
+/**
+ * Class to create fast enemy {@link FastEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ *
+ */
+public class FastEnemy extends AbstractEnemy implements InterfaceEnemy {
 	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 15;
-	private static final ID id = ID.FAST_ENEMY;
+	private static final ID MYID = ID.FAST_ENEMY;
 	private static final int VEL = 4;
-	private static final int timeshot = 75;
+	private static final int TIMESHOT = 75;
+	private static final int CMOVIM = 100;
+	private final Random ran;
+	private final GameImpl game;
 	private int shotgun = 0;
 	private int count = 0;
 	private boolean done;
 	private DirEnemy dir;
-	private Random ran;
-	private GameImpl game;
 	
 	/**
 	 * Classic constructor for {@link FastEnemy}.
-	 * @param game
+	 * @param game {@link GameImpl}.
 	 */
-	public FastEnemy(GameImpl game) {
-		super(new Pair<Integer, Integer>(0,0), VEL, VEL, id, HIT);
+	public FastEnemy(final GameImpl game) {
+		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
 		this.game = game;
 		this.done = false;
 		ran = new Random();
-		dir = randomMoviment();
+		dir = randomMovement();
 	}
 	
 	/**
-	 * Method of {@link InterfaceFastEnemy}.
+	 * @Override method of {@link InterfaceEnemy}.
+	 * @return {@link AbstractEnemy}.
 	 */
 	@Override
 	public AbstractEnemy createThisEnemy() {
@@ -43,10 +49,11 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 	
 	/**
-	 * Method for move the enemy.
+	 * @Override method of {@link InterfaceEnemy}.
+	 * @return {@link DirEnemy}.
 	 */
 	@Override
-	public DirEnemy randomMoviment() {
+	public DirEnemy randomMovement() {
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
@@ -74,17 +81,17 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 			deleteList();
 			done = true;
 		}
-		if (count == 100) {
-			dir = randomMoviment();
-			Moviment(dir);
+		if (count == CMOVIM) {
+			dir = randomMovement();
+			movement(dir);
 			count = 0;
 		}
 		else {
 			count++;
-			Moviment(dir);
+			movement(dir);
 			dir = checkPosition(dir);
 		}
-		if (checkShotgun(shotgun, timeshot)) {
+		if (checkShotgun(shotgun, TIMESHOT)) {
 			createShot(dir, game);
 			shotgun = 0;
 		}
@@ -92,10 +99,11 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 	
 	/**
 	 * @Override method of {@link Entity}.
+	 * @param entity {@link Entity}.
 	 */
 	@Override
-	public void collide(Entity entity) {
-		switch(entity.getID()) {
+	public void collide(final Entity entity) {
+		switch (entity.getID()) {
 		case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
 			break;
 		default: 
@@ -104,10 +112,9 @@ public class FastEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 	
 	/**
-	 * 
+	 * @Override method of {@link InterfaceEnemy}.
 	 */
 	@Override
 	public void followPlayer() {
-		
 	}
 }

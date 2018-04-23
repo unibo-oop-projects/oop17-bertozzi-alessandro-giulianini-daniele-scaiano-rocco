@@ -1,40 +1,42 @@
 package game.enemy;
 
-import java.util.Random;
-
 import game.Entity;
 import game.GameImpl;
 import game.ID;
-import game.Player;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
-	
+/**
+ * 
+ * Class to create boss enemy {@link BossEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ *
+ */
+public class BossEnemy extends AbstractEnemy implements InterfaceEnemy {
+
 	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 3;
-	private static final ID id = ID.BOSS_ENEMY;
+	private static final ID MYID = ID.BOSS_ENEMY;
 	private static final int VEL = 1;
-	private static final int timeshot = 125;
+	private static final int TIMESHOT = 125;
 	private int shotgun = 0;
 	private int life = 0;
 	private boolean done;
 	private DirEnemy dir;
-	private Random ran;
 	private GameImpl game;
 
 	/**
-	 * Classic constructor for {@link BigEnemy}.
-	 * @param game
+	 * Classic constructor for {@link BossEnemy}.
+	 * @param game {@link GameImpl}.
 	 */
 	public BossEnemy(final GameImpl game) {
-		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, id, HIT);
+		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
 		this.game = game;
 		this.life = game.getLevel();
 		this.done = false;
 	}
 	
 	/**
-	 * Method of {@link InterfaceBigEnemy}.
+	 * @Override method of {@link InterfaceEnemy}.
+	 * @return {@link AbstractEnemy}.
 	 */
 	@Override 
 	public AbstractEnemy createThisEnemy() {
@@ -44,12 +46,11 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 	
 	/**
-	 * Method to follow the player {@link Player}.
+	 * @Override method of {@link InterfaceEnemy}.
 	 */
 	@Override
 	public void followPlayer() {
 		dir = null;
-		shotgun++;
 		int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
 		int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
 		if (this.getPosition().getX() == kingX) {
@@ -92,7 +93,7 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 					}
 					else {
 						this.getPosition().setX(this.getPosition().getX() - VEL);
-						dir = DirEnemy.D_R;
+						dir = DirEnemy.D_L;
 					}
 				}
 			}
@@ -100,7 +101,7 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 	
 	/**
-	 * Method for update the enemi's position.
+	 * @Override method of {@link Entity}.
 	 */
 	@Override
 	public void update() {
@@ -110,18 +111,19 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 			done = true;
 		}
 		followPlayer();
-		if (checkShotgun(shotgun, timeshot)) {
+		if (checkShotgun(shotgun, TIMESHOT)) {
 			createShot(dir, game);
 			shotgun = 0;
 		}
 	}
 	
 	/**
-	 * Method to set dead the enemies if they are on the another entity's position.
+	 * @Override method of {@link Entity}.
+	 * @param entity {@link Entity}.
 	 */
 	@Override
-	public void collide(Entity entity) {
-		switch(entity.getID()) {
+	public void collide(final Entity entity) {
+		switch (entity.getID()) {
 		case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
 			break;
 		default: 
@@ -132,8 +134,11 @@ public class BossEnemy extends AbstractEnemy implements InterfaceEnemy{
 		}
 	}
 
+	/**
+	 * @Override method of {@link InterfaceEnemy}.
+	 */
 	@Override
-	public DirEnemy randomMoviment() {
+	public DirEnemy randomMovement() {
 		return null;
 	}
 }

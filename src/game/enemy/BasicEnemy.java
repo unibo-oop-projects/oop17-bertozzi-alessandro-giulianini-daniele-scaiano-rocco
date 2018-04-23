@@ -8,34 +8,40 @@ import game.ID;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
+/**
+ * Class to create basic enemy {@link BasicEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ *
+ */
+public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy {
 
 	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 12;
-	private static final ID id = ID.BASIC_ENEMY;
+	private static final ID MYID = ID.BASIC_ENEMY;
 	private static final int VEL = 1;
-	private static final int timeshot = 75;
+	private static final int TIMESHOT = 75;
+	private static final int CMOVIM = 250;
+	private final GameImpl game;
+	private final Random ran;
 	private int shotgun = 0;
 	private int life = 3;
 	private int count = 0;
 	private boolean done;
 	private DirEnemy dir;
-	private Random ran;
-	private GameImpl game;
 	
 	/**
 	 * Classic constructor for {@link BasicEnemy}.
-	 * @param game
+	 * @param game {@link GameImpl}.
 	 */
-	public BasicEnemy(GameImpl game) {
-		super(new Pair<Integer, Integer>(0,0), VEL, VEL, id, HIT);
+	public BasicEnemy(final GameImpl game) {
+		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
 		this.game = game;
 		this.done = false;
 		ran = new Random();
-		dir = randomMoviment();
+		dir = randomMovement();
 	}
 	
 	/**
-	 * Method of {@link InterfaceBasicEnemy}.
+	 * @Override method of {@link InterfaceEnemy}.
+	 * @return {@link AbstractEnemy}.
 	 */
 	@Override 
 	public AbstractEnemy createThisEnemy() {
@@ -45,10 +51,11 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 
 	/**
-	 * Method for move the enemy.
+	 * @Override method of {@link InteraceEnemy}.
+	 * @return {@link DirEnemy}.
 	 */
 	@Override
-	public DirEnemy randomMoviment() {
+	public DirEnemy randomMovement() {
 		if (ran.nextBoolean()) {
 			if (ran.nextBoolean()) {
 				dir = DirEnemy.RIGHT;
@@ -76,17 +83,17 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 			deleteList();
 			done = true;
 		}
-		if (count == 250) {
-			dir = randomMoviment();
-			Moviment(dir);
+		if (count == CMOVIM) {
+			dir = randomMovement();
+			movement(dir);
 			count = 0;
 		}
 		else {
 			count++;
-			Moviment(dir);
+			movement(dir);
 			dir = checkPosition(dir);
 		}
-		if (checkShotgun(shotgun, timeshot)) {
+		if (checkShotgun(shotgun, TIMESHOT)) {
 			createShot(dir, game);
 			shotgun = 0;
 		}
@@ -94,10 +101,11 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 	
 	/**
 	 * @Override method of {@link Entity}.
+	 * @param entity {@link Entity}.
 	 */
 	@Override
-	public void collide(Entity entity) {
-		switch(entity.getID()) {
+	public void collide(final Entity entity) {
+		switch (entity.getID()) {
 		case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
 			break;
 		default: 
@@ -108,10 +116,10 @@ public class BasicEnemy extends AbstractEnemy implements InterfaceEnemy{
 		}
 	}
 
+	/**
+	 * @Override method of {@link InterfaceEnemy}.
+	 */
 	@Override
 	public void followPlayer() {
-		// TODO Auto-generated method stub
 	}
-	
-	
 }

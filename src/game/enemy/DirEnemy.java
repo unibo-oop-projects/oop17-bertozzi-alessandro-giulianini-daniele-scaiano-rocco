@@ -2,9 +2,10 @@
 package game.enemy;
 
 /**
- * Class enum for the enemies's direction.
+ * Class for the enemies's direction. {@link Basic DirEnemy} {@link BigEnemy} {@link BossEnemy} {@link FastEnemy} {@link SmartEnemy}
  * 
  */
+
 public enum DirEnemy {
 /**
  * Directions of the enemy: U = UP, L = LEFT, R = RIGHT, D = DOWN.

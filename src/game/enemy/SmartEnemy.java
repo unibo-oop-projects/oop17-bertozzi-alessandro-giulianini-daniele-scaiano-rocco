@@ -1,38 +1,40 @@
 package game.enemy;
 
-import java.awt.Rectangle;
-
 import game.Entity;
 import game.GameImpl;
 import game.ID;
-import game.Player;
 import utilities.Pair;
 import view.ViewImpl;
 
-public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
+/**
+ * Class to create smart enemy {@linkSmartEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ *
+ */
+public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy {
 
 	private static final int VEL = 1;
-	private static final ID id = ID.SMART_ENEMY;
+	private static final ID MYID = ID.SMART_ENEMY;
 	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 12;
+	private static final int TIMESHOT = 75;
+	private final GameImpl game;
 	private boolean done;
-	private static final int timeShot = 75;
-	private int life = 3;
 	private int shotgun = 0;
+	private int life = 3;
 	private DirEnemy dir;
-	private GameImpl game;
 	
 	/**
 	 * Classic Constructor of {@link SmartEnemy}.
-	 * @param game
+	 * @param game {@link GameImpl}.
 	 */
-	public SmartEnemy(GameImpl game) {
-		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, id, HIT);
+	public SmartEnemy(final GameImpl game) {
+		super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
 		this.game = game;
 		this.done = false;
 	}
 	
 	/**
-	 * Method of {@link InterfacSmartcEnemy}.
+	 * Method of {@link InterfaccEnemy}.
+	 * @return {@link AbstractEnemy}.
 	 */
 	@Override
 	public AbstractEnemy createThisEnemy() {
@@ -42,12 +44,11 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 	
 	/**
-	 * Method to follow the player {@link Player}.
+	 * @Override method of {@Ilink InterfaceEnemy}.
 	 */
 	@Override
 	public void followPlayer() {
 		dir = null;
-		shotgun++;
 		int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
 		int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
 		if (this.getPosition().getX() == kingX) {
@@ -90,7 +91,7 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 					}
 					else {
 						this.getPosition().setX(this.getPosition().getX() - VEL);
-						dir = DirEnemy.D_R;
+						dir = DirEnemy.D_L;
 					}
 				}
 			}
@@ -98,7 +99,7 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 	}
 	
 	/**
-	 * Method for update the enemi's position.
+	 * @Override method of {@link Entity}.
 	 */
 	@Override
 	public void update() {
@@ -108,18 +109,19 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 			done = true;
 		}
 		followPlayer();
-		if (checkShotgun(shotgun, timeShot)) {
+		if (checkShotgun(shotgun, TIMESHOT)) {
 			createShot(dir, game);
 			shotgun = 0;
 		}
 	}
 	
 	/**
-	 * Method to set dead the enemies if they are on the another entity's position.
+	 * @Override method of {@link Entity}.
+	 * @param entity {@link Entity}.
 	 */
 	@Override
-	public void collide(Entity entity) {
-		switch(entity.getID()) {
+	public void collide(final Entity entity) {
+		switch (entity.getID()) {
 		case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
 			break;
 		default: 
@@ -130,8 +132,11 @@ public class SmartEnemy extends AbstractEnemy implements InterfaceEnemy{
 		}
 	}
 
+	/**
+	 * @Override method of {@Ilink InterfaceEnemy}.
+	 */
 	@Override
-	public DirEnemy randomMoviment() {
+	public DirEnemy randomMovement() {
 		return null;
 	}
 }

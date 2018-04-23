@@ -1,35 +1,32 @@
 package game;
 
-import java.util.*;
-
 import game.buffs.PowerUpSpawner;
 import game.enemy.*;
-import utilities.Pair;
 
 /**
- * 
+ * Class to manage the level {@link Level} implements {@InterfceLevel}.
  *
  */
-public class Level extends AbstractLevel implements InterfaceLevel{
+public class Level implements InterfaceLevel {
 
 	private final GameImpl game;
+	private static final int CINQUE = 5;
 	private final PowerUpSpawner puSpawner;
+	private final ObstacleFactory obstacles;
 	private int myLevel = 1;
 	private int level = 1;
 	private int nEnemy = 2;
 	private int count = 0;
 	private int nObstacle = 1;
-	private int nPowerUp = 1;
 	
 	/**
 	 * Classic constructor for Level Class. {@link Level}
 	 * @param game GameImpl
 	 */
-	public Level (final GameImpl game) {
-		super();
-		puSpawner = new PowerUpSpawner();
+	public Level(final GameImpl game) {
+		this.puSpawner = new PowerUpSpawner();
 		this.game = game;
-		setGame(game);
+		this.obstacles = new ObstacleFactoryImpl();
 		if (game.getMode() == GameMode.SINGLEPLAYER) {
 			createSomething();
 		}
@@ -45,10 +42,9 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	public void nextLevelSingle() {
 		game.getPlayer().get(0).resetPosition();
 		level++;
-		if (myLevel <= 5) {
-			myLevel++;
+		myLevel++;
+		if (myLevel <= CINQUE) {
 			createSomething();
-			createPowerUps();
 		}
 		else {
 			myLevel = 1;
@@ -63,7 +59,8 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 * @param nEnemies int: Number of enemies to create.
 	 */
 	private void createSomething() {
-		switch(myLevel) {
+		createPowerUps();
+		switch (myLevel) {
 		case 1: create(nEnemy, ID.BASIC_ENEMY);
 			create(nObstacle, ID.SMP_OBSTACLE);
 			break;
@@ -76,7 +73,7 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 		case 4: create(nEnemy, ID.SMART_ENEMY);
 			create(nObstacle, ID.ENL_BNC_OBSTACLE);
 			break;
-		case 5: create(1, ID.BOSS_ENEMY);
+		case CINQUE: create(1, ID.BOSS_ENEMY);
 		   break;
 		default:
 			break;
@@ -118,10 +115,72 @@ public class Level extends AbstractLevel implements InterfaceLevel{
 	 */
 	@Override
 	public void nextLevelMulti() {
-		if (count == 100) {
+		if (count == (2 * 2 * CINQUE * CINQUE)) {
 			createPowerUps();
 			count = 0;
 		}
 		count++;
+	}
+	
+	/**
+	 * 
+	 * @param number
+	 * @param id
+	 */
+	private void create(final int number, final ID id) {
+		switch (id) {
+		case BASIC_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new BasicEnemy(game).createThisEnemy());
+		}
+			break;
+		case FAST_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new FastEnemy(game).createThisEnemy());
+		}
+			break;
+		case BIG_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new BigEnemy(game).createThisEnemy());
+		}
+			break;
+		case SMART_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new SmartEnemy(game).createThisEnemy());
+		}
+			break;
+		case BOSS_ENEMY: game.getEnemies().get().add(new BossEnemy(game).createThisEnemy());
+			break;
+		case SMP_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createSimpleObstacle());
+		}
+			break;
+		case BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createBouncingObstacle());
+		}
+			break;
+		case ENL_BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createEnlargingBouncingObstacle());
+		}
+			break;
+		case ENL_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createEnlargingObstacle());
+		}
+			break;
+		case TML_ENL_BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedEnlargingBouncingObstacle());
+		}
+			break;
+		case TML_ENL_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedEnlargingObstacle());
+		}
+			break;
+		case TML_BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedBouncingObstacle());
+		}
+			break;
+		case TML_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedObstacle());
+		}
+			break;
+		default: 
+			break;
+		}
 	}
 }

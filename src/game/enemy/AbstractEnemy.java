@@ -1,9 +1,7 @@
 package game.enemy;
 
 import java.awt.Rectangle;
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
-
 import game.Entity;
 import game.GameImpl;
 import game.ID;
@@ -11,49 +9,50 @@ import utilities.Pair;
 import view.ViewImpl;
 
 /**
- * 
+ * Abstract class to create entity for all the enemies. {@link BasicEnemy}, {@link SmartEnemy}, {@link BigEnemy},
+ * {@link fastEnemy}, {@link BossEnemy}.
  *
  */
-public abstract class AbstractEnemy extends Entity{
+public abstract class AbstractEnemy extends Entity {
 	
-	private double number = 0.0;
 	private static final int WIDTH_X = ViewImpl.SCREEN_WIDTH;
 	private static final int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT;
-	private int HIT;
+	private final InterfaceModelEnemy model;
+	private final int vel;
+	private int hit;
+	private double number = 0.0;
 	private boolean done;
-	private InterfaceModelEnemy model;
-	private GameImpl game;
-	private static int VEL;
-
+	
 	/**
 	 * Classic constructor for {@link AbstractEnemy}.
 	 * @param position : Position of the enemy.
 	 * @param velocityX : Velocity's coordinate x.
 	 * @param velocityY : Velocity's coordinate y.
 	 * @param id : ID of the enemy.
-	 * @param HIT : size of the Hitbox.
+	 * @param hit : size of the Hitbox.
 	 */
-	public AbstractEnemy(final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final ID id, final int HIT) {
+	public AbstractEnemy(final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final ID id, final int hit) {
 		super(position, velocityX, velocityY, id);
-		this.VEL = velocityX;
-		this.HIT = HIT;
+		this.vel = velocityX;
+		this.hit = hit;
 		done = false;
-		model = new ModelEnemy(HIT);
+		model = new ModelEnemy(hit);
 	}
 	
 	/**
 	 * Method to create the enemi's coordinate X and Y.
+	 * @return {@link AbstractEnemy}.
 	 */
 	protected AbstractEnemy createEnemy() {
 		do {
 			number = ThreadLocalRandom.current().nextDouble(0, WIDTH_X);
-		} while ((number > WIDTH_X / 3 && number < (WIDTH_X * 2) / 3) || model.busyX((int)number));	
-		model.addNumber(true, (int)number);
-		this.getPosition().setX((int)number);
+		} while ((number > WIDTH_X / 3 && number < (WIDTH_X * 2) / 3) || model.busyX((int) number));	
+		model.addNumber(true, (int) number);
+		this.getPosition().setX((int) number);
 		do {
 			number = ThreadLocalRandom.current().nextDouble(0, HEIGHT_Y);
-		} while ((number > HEIGHT_Y / 4 && number < (HEIGHT_Y * 3) / 4) || model.busyY((int)number));	
-		this.getPosition().setY((int)number);
+		} while ((number > HEIGHT_Y / 4 && number < (HEIGHT_Y * 3) / 4) || model.busyY((int) number));	
+		this.getPosition().setY((int) number);
 		return this;
 	}
 	
@@ -71,7 +70,7 @@ public abstract class AbstractEnemy extends Entity{
 	 * Method for set the hitbox.
 	 */
 	protected void setHitbox() {
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
+		setHitbox(new Rectangle(this.getPosition().getX() - (hit / 2), this.getPosition().getY() - (hit / 2), hit, hit));
 	}
 	
 	/**
@@ -80,23 +79,22 @@ public abstract class AbstractEnemy extends Entity{
 	 * @param game {@link game}.
 	 */
 	protected void createShot(final DirEnemy dir, final GameImpl game) {
-		this.game = game;
 		switch (dir) {
-		case UP: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + VEL, dir, game));
+		case UP: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + vel, dir));
 			break;
-		case DOWN: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() - VEL, dir, game));
+		case DOWN: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() - vel, dir));
 			break;
-		case LEFT: game.getShoots().add(new Shoot(this.getPosition().getX() - VEL, this.getPosition().getY(), dir, game));
+		case LEFT: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY(), dir));
 			break;
-		case RIGHT: game.getShoots().add(new Shoot(this.getPosition().getX() + VEL, this.getPosition().getY(), dir, game));
+		case RIGHT: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY(), dir));
 			break;
-		case U_R: game.getShoots().add(new Shoot(this.getPosition().getX() + VEL, this.getPosition().getY() + VEL, dir, game));
+		case U_R: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, dir));
 			break;
-		case U_L: game.getShoots().add(new Shoot(this.getPosition().getX() - VEL, this.getPosition().getY() + VEL, dir, game));
+		case U_L: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, dir));
 			break;
-		case D_R: game.getShoots().add(new Shoot(this.getPosition().getX() + VEL, this.getPosition().getY() - VEL, dir, game));
+		case D_R: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, dir));
 			break;
-		case D_L: game.getShoots().add(new Shoot(this.getPosition().getX() - VEL, this.getPosition().getY() - VEL, dir, game));
+		case D_L: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, dir));
 			break;
 		default: 
 			break;
@@ -105,25 +103,20 @@ public abstract class AbstractEnemy extends Entity{
 	
 	/**
 	 * Method to check the variable shootGun.
-	 * @param shotgun {@link shotgun}.
-	 * @param timeShot {@link tmeShot}.
+	 * @param shotgun 
+	 * @param timeShot 
 	 * @return boolean: true if the shot {@link Shoot} can be create, false otherwise.
 	 */
 	protected boolean checkShotgun(final int shotgun, final int timeShot) {
-		if (shotgun % timeShot == 0) {
-			return true;
-		}
-		else {
-			return false;
-		}
+		return shotgun == timeShot ? true : false;
 	}
 	
 	/**
-	 * Method to check the direction of the enemy.
-	 * @param dir
+	 * Method to check the direction of the enemy and to move it.
+	 * @param dir {@link DirEnemy}.
 	 */
-	protected void Moviment(final DirEnemy dir) {
-		switch(dir) {
+	protected void movement(final DirEnemy dir) {
+		switch (dir) {
 			case UP: this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
 				break;
 			case DOWN: this.getPosition().setY(this.getPosition().getY() - this.getVelocity().getY());
@@ -152,20 +145,20 @@ public abstract class AbstractEnemy extends Entity{
 	
 	/**
 	 * Method for check the position of enemy.
-	 * @pararm dir {@link DirEnemy}.
+	 * @param dir {@link DirEnemy}.
 	 * @return DirEnemy {@link DirEnemy}.
 	 */
 	protected DirEnemy checkPosition(final DirEnemy dir) {
-		if (this.getPosition().getX() - HIT <= 0) {
+		if (this.getPosition().getX() - hit <= 0) {
 			return DirEnemy.RIGHT;
 		}
-		else if (this.getPosition().getX() + HIT >= ViewImpl.SCREEN_WIDTH) {
+		else if (this.getPosition().getX() + hit >= ViewImpl.SCREEN_WIDTH) {
 			return DirEnemy.LEFT;
 		}
-		else if (this.getPosition().getY() - HIT <= 0) {
+		else if (this.getPosition().getY() - hit <= 0) {
 			return DirEnemy.UP;
 		}
-		else if (this.getPosition().getY() + HIT >= ViewImpl.SCREEN_HEIGHT) {
+		else if (this.getPosition().getY() + hit >= ViewImpl.SCREEN_HEIGHT) {
 			return DirEnemy.DOWN;
 		}
 		setHitbox();
