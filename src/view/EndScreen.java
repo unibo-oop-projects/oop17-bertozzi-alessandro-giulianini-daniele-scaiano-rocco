@@ -13,7 +13,6 @@ import java.util.stream.IntStream;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -30,7 +29,7 @@ public final class EndScreen extends JPanel {
     private static final List<String> NOT_USEFUL = Arrays.asList("You're not that good....", "Try again", 
             "Maybe next time you won't die so miserably", "Why you clicked here?", 
             "Wow, that was a good one.... if you were a monkey", "Looser");
-    private static final String SECRET = new String("I HATE SWING!");
+    private static final String SECRET = "I HATE SWING!";
     private final BackgroundAnimator bgAnimator = new BackgroundAnimator(TITLE);
     private final JButton backToMenu;
     private final JButton text;
@@ -69,7 +68,7 @@ public final class EndScreen extends JPanel {
         IntStream.range(0,12).forEach(i -> this.add(Box.createRigidArea(new Dimension(0,0))));
         this.repaint();
     }
-    
+
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
@@ -77,7 +76,7 @@ public final class EndScreen extends JPanel {
         this.text.setFont(new Font("arial", 2, this.getHeight() / 20));
         g.drawImage(bgAnimator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
     }
-    
+
     private String generateRandomText() {
         Random random = new Random();
         if (random.nextInt(1000) == 4) {

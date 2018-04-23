@@ -86,7 +86,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        score.setFont(new Font("arial", 2, (this.getParent().getHeight() - this.getParent().getInsets().top) / 25));
+        score.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
         level.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
     }
 }

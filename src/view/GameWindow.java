@@ -34,6 +34,8 @@ public final class GameWindow extends JPanel {
     private final BackgroundAnimator bgAnimator;
     private final EntityAnimator entAnimator;
     private final List<Pair<Entity, Image>> entities;
+    private double widthProportion;
+    private double heightProportion;
 
     /**
      * @param mode the game mode chosen
@@ -67,6 +69,8 @@ public final class GameWindow extends JPanel {
     public void render(final List<Entity> gameEntities, final int score, final int level) {
         this.setFocusIfNotPresent();
         this.entities.clear();
+        widthProportion = (double) this.getWidth() / (double) ViewImpl.SCREEN_WIDTH;
+        heightProportion = (double) this.getHeight() / (double) ViewImpl.SCREEN_HEIGHT;
         gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.getImage(e)))
             .forEach(p -> this.entities.add(p));
         this.repaint();
@@ -74,16 +78,21 @@ public final class GameWindow extends JPanel {
                          .map(e -> (Player) e).collect(Collectors.toList()), score, level);
     }
 
+//    private Entity translateEntity(final Entity entity) {
+//        final Entity entity = new Entity(entity.getID(), entity.);
+//    }
+
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
         g.drawImage(bgAnimator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
         this.entities.forEach(p -> {
             g.drawImage(p.getY(), 
-            (int) p.getX().getHitbox().getMinX(),
-            (int) p.getX().getHitbox().getMinY(), 
-            (int) p.getX().getHitbox().getWidth(), 
-            (int) p.getX().getHitbox().getHeight(), null);
+            (int) (p.getX().getHitbox().getMinX() * this.widthProportion),
+            (int) (p.getX().getHitbox().getMinY() * this.heightProportion), 
+            (int) (p.getX().getHitbox().getWidth() * this.widthProportion), 
+            (int) (p.getX().getHitbox().getHeight() * this.heightProportion), 
+            this);
         });
     }
 }
