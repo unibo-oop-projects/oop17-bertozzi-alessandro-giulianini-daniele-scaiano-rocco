@@ -29,16 +29,6 @@ public class MenuPanel extends GamePanel {
         this.selectionPlayerScreen = new SelectionPlayerPanel(view);
         this.highScoresScreen = new HighScoresPanel(view);
 
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        try {
-            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
-            //col JAR cambia così:
-            //InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
-            //ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is)))
-        } catch (FontFormatException | IOException e1) {
-            System.out.println("Error loading font" + e1);
-        }
-
         this.setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
         this.add(Box.createVerticalGlue());
