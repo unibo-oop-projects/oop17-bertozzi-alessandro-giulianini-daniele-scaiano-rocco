@@ -24,7 +24,7 @@ public final class PowerUpSpawner {
     public PowerUpSpawner() {
         final Random random = new Random();
         this.spawnNuke = random.nextInt(50);
-        this.spawnFreeze = random.nextInt(50);
+        this.spawnFreeze = 1;
     }
 
     /**
@@ -83,7 +83,7 @@ public final class PowerUpSpawner {
         randomNumber = random.nextInt(100);
         if (randomNumber == this.spawnNuke) {
             type = PowerUpType.NUKE;
-        } else if (randomNumber == this.spawnFreeze) {
+        } else if (1 == this.spawnFreeze) {
             type = PowerUpType.FREEZE;
         } else {
             return Optional.empty();
