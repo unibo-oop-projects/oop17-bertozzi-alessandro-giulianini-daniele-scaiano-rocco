@@ -3,10 +3,10 @@ package game.obstacles;
 import java.awt.Rectangle;
 
 import game.Entity;
+import game.GameImpl;
 import game.ID;
 import game.Player;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
  * Abstract root class common to all {@link Obstacle}-decorators instances.
@@ -92,11 +92,11 @@ public abstract class ObstacleDecorator extends Obstacle {
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
-            if (this.getPosition().getX() + Math.floor(this.getHitbox().getWidth() / 2) > ViewImpl.SCREEN_WIDTH
+            if (this.getPosition().getX() + Math.floor(this.getHitbox().getWidth() / 2) > GameImpl.GAMEAREA_WIDTH
                   || this.getPosition().getX() - Math.ceil(this.getHitbox().getWidth() / 2) < 0) {
               this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
           }
-          if (this.getPosition().getY() + Math.floor(this.getHitbox().getHeight() / 2) > ViewImpl.SCREEN_HEIGHT
+          if (this.getPosition().getY() + Math.floor(this.getHitbox().getHeight() / 2) > GameImpl.GAMEAREA_HEIGHT
                   || this.getPosition().getY() - Math.ceil(this.getHitbox().getHeight() / 2) < 0) {
               this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
             }
