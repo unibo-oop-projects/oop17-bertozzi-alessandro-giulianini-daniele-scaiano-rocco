@@ -20,6 +20,9 @@ import game.obstacles.Obstacle;
  */
 public final class GameImpl implements Game {
 
+    public static final int GAMEAREA_WIDTH = 1135;
+    public static final int GAMEAREA_HEIGHT = 640;
+
     private static final int ENEMY_DEAD = 100;
     private static final int LEVEL_CLEARED = 1;
 
