@@ -67,7 +67,7 @@ public class MenuPanel extends GamePanel {
 
     private void displayInstructionPanel() {
         //this.view.getController().getInstructions() ??
-        JOptionPane.showMessageDialog(this, "SinglerPlayer:"
+        JOptionPane.showMessageDialog(this, "Singleplayer:"
                 + "\nPlayer moves by pressing arrow keys. " 
                 + "\nPlayer shots by pressing -."
                 + "\n\nMultiplayer:"
