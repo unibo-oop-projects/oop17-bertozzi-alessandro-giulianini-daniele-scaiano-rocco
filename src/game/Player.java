@@ -33,7 +33,7 @@ public class Player extends Entity {
      */
     public Player(final ID id, final GameImpl game) {
 //        super(new Pair<Integer, Integer>(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 4 * 3), 0, 0, id);
-        super(new Pair<Integer, Integer>(GameImpl.GAMEAREA_HEIGHT / 2, GameImpl.GAMEAREA_HEIGHT / 4 * 3), 0, 0, id);
+        super(new Pair<Integer, Integer>(GameImpl.GAMEAREA_WIDTH / 2, GameImpl.GAMEAREA_HEIGHT / 4 * 3), 0, 0, id);
         if (id == ID.PLAYER2) {
 //            this.getPosition().setX(ViewImpl.SCREEN_WIDTH / 2);
 //            this.getPosition().setY(ViewImpl.SCREEN_HEIGHT / 4);
