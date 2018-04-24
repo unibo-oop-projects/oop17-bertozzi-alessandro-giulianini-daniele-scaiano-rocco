@@ -67,16 +67,25 @@ public final class ImageLoader {
                 this.entityImages.put(ID.PLAYER, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/2ndShip.png");
                 this.entityImages.put(ID.PLAYER2, loadSingleImage(imgURL));
-                imgURL = ImageLoader.class.getResource("/asteroid01.png");
-                this.entityImages.put(ID.BNC_OBSTACLE, loadSingleImage(imgURL));
-                imgURL = ImageLoader.class.getResource("/asteroid02.png");
-                this.entityImages.put(ID.ENL_OBSTACLE, loadSingleImage(imgURL));
+
+                imgURL = ImageLoader.class.getResource("/ob1.png");
                 this.entityImages.put(ID.SMP_OBSTACLE, loadSingleImage(imgURL));
-                this.entityImages.put(ID.ENL_BNC_OBSTACLE, loadSingleImage(imgURL));
-                this.entityImages.put(ID.TML_ENL_BNC_OBSTACLE, loadSingleImage(imgURL));
-                this.entityImages.put(ID.TML_ENL_OBSTACLE, loadSingleImage(imgURL));
-                this.entityImages.put(ID.TML_BNC_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob2.png");
+                this.entityImages.put(ID.BNC_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob3.png");
+                this.entityImages.put(ID.ENL_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob4.png");
                 this.entityImages.put(ID.TML_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob5.png");
+                this.entityImages.put(ID.ENL_BNC_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob6.png");
+                this.entityImages.put(ID.TML_BNC_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob7.png");
+                this.entityImages.put(ID.TML_ENL_OBSTACLE, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/ob8.png");
+                this.entityImages.put(ID.TML_ENL_BNC_OBSTACLE, loadSingleImage(imgURL));
+
+
                 imgURL = ImageLoader.class.getResource("/blueBeam.png");
                 this.bulletImages.put(new Pair<>(ID.BULLET, ID.PLAYER), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/background1.jpg");
