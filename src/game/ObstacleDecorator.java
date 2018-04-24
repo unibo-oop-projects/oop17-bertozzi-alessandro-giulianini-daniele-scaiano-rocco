@@ -121,7 +121,6 @@ public abstract class ObstacleDecorator extends Obstacle {
             if (timer % TIME_RATE == 0) {
                 this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
             }
-            this.getDecorated().updateEntity();
         }
         @Override
         public void collide(final Entity entity) {
