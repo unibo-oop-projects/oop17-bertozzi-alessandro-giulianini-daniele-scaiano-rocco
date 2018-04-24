@@ -4,7 +4,7 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
+//import view.ViewImpl;
 
 /**
  * 
@@ -13,7 +13,8 @@ import view.ViewImpl;
  */
 public class BossEnemy extends AbstractEnemy implements InterfaceEnemy {
 
-	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 3;
+//	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 3;
+        private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 3;
 	private static final ID MYID = ID.BOSS_ENEMY;
 	private static final int VEL = 1;
 	private static final int TIMESHOT = 125;
