@@ -22,10 +22,12 @@ public final class ViewImpl extends JFrame implements View {
      * The width of the main window. 
      */
     public static final int SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().width / 6 * 5;
+
     /**
      * The height of the main window.
      */
     public static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height / 6 * 5;
+
     private final Controller controller;
     private final JPanel mainPanel;
     private final CardLayout cards = new CardLayout();
@@ -40,13 +42,10 @@ public final class ViewImpl extends JFrame implements View {
         this.controller = controller;
         this.currentCards = new ArrayList<>();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(true);        //to change
+        this.setResizable(true);
         this.mainPanel = new JPanel(cards);
         this.mainPanel.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.add(mainPanel);
-//        //this.mainPanel.add(new SwingMenu(this),  "Menu");
-//        this.mainPanel.add(new MenuPanel(this, MenuType.Start),  "Menu");
-//        this.currentCards.add(SwingMenu.TITLE);
         this.switchWindow(new MenuPanel(this, MenuType.Start), MenuPanel.title);
         this.pack();
         this.setLocationRelativeTo(null);

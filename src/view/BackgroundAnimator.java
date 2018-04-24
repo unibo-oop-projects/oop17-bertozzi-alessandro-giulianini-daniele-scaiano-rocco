@@ -11,6 +11,7 @@ import utilities.ImageLoader;
 public class BackgroundAnimator {
     private final ImageLoader loader = ImageLoader.getLoader();
     private final Image image;
+
     /**
      * @param title the title of the window that needs an image.
      */

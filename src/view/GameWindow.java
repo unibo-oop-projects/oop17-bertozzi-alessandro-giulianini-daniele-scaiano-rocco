@@ -20,17 +20,14 @@ import game.Player;
 import utilities.Pair;
 
 /**
- *
+ * The window used during the game. On this window are drawn all the entities while the game is running.
  */
 public final class GameWindow extends JPanel {
-    /**
-     * 
-     */
-    private static final long serialVersionUID = 7717206657244362707L;
     /**
      * An identifier for the panel.
      */
     public static final String TITLE = "Game";
+
     private final HeadUpDisplay hud;
     private final BackgroundAnimator bgAnimator;
     private final EntityAnimator entAnimator;

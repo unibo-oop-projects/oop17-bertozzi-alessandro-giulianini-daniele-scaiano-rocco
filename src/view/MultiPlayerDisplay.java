@@ -17,18 +17,13 @@ import game.Player;
 
 import javax.swing.GroupLayout.Alignment;
 
-
 /**
- *
+ * It displays the health bars for both players.
  */
 public final class MultiPlayerDisplay extends HeadUpDisplay {
 
-    /**
-     * 
-     */
-    private static final long serialVersionUID = -592599701829740770L;
     private static final int MAX_RGB_VALUE = 255;
-    private static final int FONT_SIZE = ViewImpl.SCREEN_HEIGHT / 25;
+    private static final int FONT_PROPORTION = 25;
     private final JTextField player1;
     private final JTextField player2;
     private final JProgressBar pBar1;
@@ -105,7 +100,7 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
      */
     private JTextField setTextField() {
         final JTextField text = new JTextField(20);
-        text.setFont(new Font("arial", 2, FONT_SIZE));
+        text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / FONT_PROPORTION));
         text.setEditable(false);
         text.setForeground(Color.WHITE);
         text.setBorder(BorderFactory.createEmptyBorder());
@@ -117,7 +112,7 @@ public final class MultiPlayerDisplay extends HeadUpDisplay {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        player1.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
-        player2.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
+        player1.setFont(new Font("arial", 2, this.getParent().getHeight() / FONT_PROPORTION));
+        player2.setFont(new Font("arial", 2, this.getParent().getHeight() / FONT_PROPORTION));
     }
 }

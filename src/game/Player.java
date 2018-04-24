@@ -17,7 +17,7 @@ public class Player extends Entity {
 //    private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 20;
 //    private static final int HEIGHT = WIDTH  + WIDTH / 100;
     private static final int WIDTH = GameImpl.GAMEAREA_WIDTH / 20;
-    private static final int HEIGHT = WIDTH  + WIDTH / 100;
+    private static final int HEIGHT = WIDTH + WIDTH / 100;
     private static final int DEFINITLY_NOT_SHOT_COOLDOWN = 20;
     private int health = 100;
     private int shootCD = DEFINITLY_NOT_SHOT_COOLDOWN;

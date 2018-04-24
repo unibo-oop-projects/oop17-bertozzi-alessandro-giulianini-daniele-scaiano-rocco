@@ -1,17 +1,12 @@
 package test;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
-import java.util.List;
 import java.util.stream.IntStream;
 
-import javax.swing.JPanel;
-
-import controller.Controller;
-import game.Entity;
 import game.GameImpl;
 import game.GameMode;
 import game.ID;
@@ -22,12 +17,14 @@ import game.buffs.PowerUp;
 import game.buffs.PowerUpType;
 import utilities.ImageLoader;
 import utilities.Pair;
-import view.View;
 
 /**
  * Miscellaneous tests for ImageLoader and PowerUps.
  */
 public class Test {
+
+    private static final int EXPECTED_X = 5;
+    private static final int EXPECTED_Y = 9;
 
     /**
      * 
@@ -51,14 +48,14 @@ public class Test {
         pu.update();
         pu.setVelocity(1, 1);
         pu.update();
-        assertSame(pu.getPosition().getX(), 3);
-        assertSame(pu.getPosition().getY(), 3);
+        assertEquals(pu.getPosition().getX().intValue(), 3);
+        assertEquals(pu.getPosition().getY().intValue(), 3);
         pu.setVelocity(1, 3);
         pu.update();
         pu.setVelocity(1, 3);
         pu.update();
-        assertSame(pu.getPosition().getX(), 5);
-        assertSame(pu.getPosition().getY(), 9);
+        assertEquals(pu.getPosition().getX().intValue(), EXPECTED_X);
+        assertEquals(pu.getPosition().getY().intValue(), EXPECTED_Y);
         pu.collide(new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.SHIELD, new HighGradeBuff()));
         assertFalse(pu.isActivated());
         final Player player = new Player(ID.PLAYER, new GameImpl(GameMode.SINGLEPLAYER));
@@ -68,7 +65,7 @@ public class Test {
         assertNotNull(pu.getEntityToBuff());
         IntStream.range(0, PowerUp.POWER_UP_LIFETIME + 1).forEach(i -> pu.update());
         assertTrue(pu.isDead());
-        assertSame(player.getShield(), 0);
+        assertEquals(player.getShield(), 0);
     }
 }
 

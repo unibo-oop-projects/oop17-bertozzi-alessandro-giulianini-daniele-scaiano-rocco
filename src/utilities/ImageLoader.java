@@ -25,7 +25,7 @@ import view.GameWindow;
  */
 public final class ImageLoader {
     /**
-     * This is the only istance of this class.
+     * This is the only instance of this class.
      */
     private static final ImageLoader LOADER = new ImageLoader();
 
@@ -84,7 +84,6 @@ public final class ImageLoader {
                 this.entityImages.put(ID.TML_ENL_OBSTACLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/ob8.png");
                 this.entityImages.put(ID.TML_ENL_BNC_OBSTACLE, loadSingleImage(imgURL));
-
 
                 imgURL = ImageLoader.class.getResource("/blueBeam.png");
                 this.bulletImages.put(new Pair<>(ID.BULLET, ID.PLAYER), loadSingleImage(imgURL));
@@ -169,7 +168,7 @@ public final class ImageLoader {
     }
 
     /**
-     * @return the only istance of this class
+     * @return the only instance of this class
      */
     public static ImageLoader getLoader() {
         return ImageLoader.LOADER;

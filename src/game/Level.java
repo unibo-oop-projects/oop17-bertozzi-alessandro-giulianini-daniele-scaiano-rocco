@@ -12,7 +12,7 @@ import game.obstacles.ObstacleFactoryImpl;
 public class Level implements InterfaceLevel {
 
 	private final GameImpl game;
-	private static final int TIME_TO_SPAWN_POWER_UPS = 1000;
+	private static final int TIME_TO_SPAWN_POWER_UPS = 500;
 	private static final int CINQUE = 5;
 	private final PowerUpSpawner puSpawner;
 	private final ObstacleFactory obstacles;
