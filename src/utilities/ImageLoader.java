@@ -19,6 +19,7 @@ import game.SpecialEffect.SpecialEffectType;
 import game.buffs.PowerUpType;
 import view.EndScreen;
 import view.GameWindow;
+import view.MenuPanel;
 
 /**
  * The class that loads all the images used in the game.
@@ -62,7 +63,7 @@ public final class ImageLoader {
      */
     public void findImages() {
                 URL imgURL = ImageLoader.class.getResource("/menuBackground.jpg");
-                this.backgroundImages.put("Menu", loadSingleImage(imgURL));
+                this.backgroundImages.put(MenuPanel.title, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/1stShip.png");
                 this.entityImages.put(ID.PLAYER, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/2ndShip.png");
