@@ -1,4 +1,4 @@
-package game;
+package game.obstacles;
 
 import java.awt.Rectangle;
 import utilities.Pair;

@@ -13,6 +13,7 @@ import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
 import game.enemy.AbstractEnemy;
 import game.enemy.Shoot;
+import game.obstacles.Obstacle;
 
 /**
  * 

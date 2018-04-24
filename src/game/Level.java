@@ -2,6 +2,8 @@ package game;
 
 import game.buffs.PowerUpSpawner;
 import game.enemy.*;
+import game.obstacles.ObstacleFactory;
+import game.obstacles.ObstacleFactoryImpl;
 
 /**
  * Class to manage the level {@link Level} implements {@InterfceLevel}.

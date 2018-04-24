@@ -1,4 +1,4 @@
-package game;
+package game.obstacles;
 
 import java.util.ArrayList;
 import java.util.Iterator;

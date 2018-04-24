@@ -1,5 +1,7 @@
-package game;
+package game.obstacles;
 
+import game.Entity;
+import game.ID;
 import utilities.Pair;
 
 /**

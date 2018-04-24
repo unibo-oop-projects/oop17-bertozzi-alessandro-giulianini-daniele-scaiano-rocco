@@ -1,7 +1,10 @@
-package game;
+package game.obstacles;
 
 import java.awt.Rectangle;
 
+import game.Entity;
+import game.ID;
+import game.Player;
 import utilities.Pair;
 import view.ViewImpl;
 
