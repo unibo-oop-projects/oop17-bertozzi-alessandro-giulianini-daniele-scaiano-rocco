@@ -5,16 +5,16 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
+import game.GameImpl;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
  * An implementation of {@link ObstacleFactory}.
  */
 public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Random rd = new Random(100);
-    private static final int MIN_SIDE_LENGTH = 40;   //ViewImpl.SCREEN_WIDTH / 100;
-    private static final int MAX_SIDE_LENGTH = 80;   //MIN_RADIUS *2;
+    private static final int MIN_SIDE_LENGTH = 40;
+    private static final int MAX_SIDE_LENGTH = 80;
 
     private static final int MIN_VELOCITY = -8;
     private static final int MAX_VELOCITY = 8;
@@ -144,6 +144,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     }
 
     private Pair<Integer, Integer> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
-        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
+//        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
+        return new Pair<Integer, Integer>(this.rd.nextInt(GameImpl.GAMEAREA_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
+
     }
 }
