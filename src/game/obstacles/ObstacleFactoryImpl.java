@@ -16,7 +16,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     private static final int MIN_SIDE_LENGTH = 40;
     private static final int MAX_SIDE_LENGTH = 80;
 
-    private static final int MIN_VELOCITY = -8;
+    private static final int MIN_VELOCITY = 0; //negative cause they spawns at the top 
     private static final int MAX_VELOCITY = 8;
 
     private final Iterator<Integer> radius = rd.ints(MIN_SIDE_LENGTH, MAX_SIDE_LENGTH).iterator();
