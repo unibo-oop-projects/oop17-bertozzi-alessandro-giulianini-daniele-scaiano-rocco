@@ -67,10 +67,12 @@ public class MenuPanel extends GamePanel {
 
     private void displayInstructionPanel() {
         //this.view.getController().getInstructions() ??
-        JOptionPane.showMessageDialog(this, "Player 1 will be able to move by pressing " 
-                + "the arrow keys." 
-                + "\nPlayer 2 will be able to move by pressing" 
-                + "the W,A,S,D keys.");
+        JOptionPane.showMessageDialog(this, "SinglerPlayer:"
+                + "\nPlayer moves by pressing arrow keys. " 
+                + "\nPlayer shots by pressing -."
+                + "\n\nMultiplayer:"
+                + "\nPlayer 1 moves by pressing arrow keys and shots by pressing -. " 
+                + "\nPlayer 2 moves by pressing W, A, S, D keys and shots by pressing W,A,S,D keys.");
     }
 
 }
