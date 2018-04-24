@@ -10,6 +10,7 @@ import game.enemy.*;
 public class Level implements InterfaceLevel {
 
 	private final GameImpl game;
+	private static final int TIME_TO_SPAWN_POWER_UPS = 1000;
 	private static final int CINQUE = 5;
 	private final PowerUpSpawner puSpawner;
 	private final ObstacleFactory obstacles;
@@ -116,9 +117,10 @@ public class Level implements InterfaceLevel {
 	 */
 	@Override
 	public void nextLevelMulti() {
-		if (count == (2 * 2 * CINQUE * CINQUE)) {
+		if (count == (TIME_TO_SPAWN_POWER_UPS)) {
 			createPowerUps();
 			count = 0;
+			level++;
 		}
 		count++;
 	}
