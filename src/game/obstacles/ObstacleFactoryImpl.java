@@ -22,18 +22,6 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     private final Iterator<Integer> radius = rd.ints(MIN_SIDE_LENGTH, MAX_SIDE_LENGTH).iterator();
     private final Iterator<Integer> velocities = rd.ints(MIN_VELOCITY, MAX_VELOCITY).iterator();
 
-//    private static final double MAX_VELOCITY_SIMPLE_OBSTACLE = 0.9;      //da aggiustare con il gameLoop
-//    private static final int MAX_SIMPLE_OBSTACLE_RADIUS = 10; //MIN_RADIUS /2;
-//
-//    private static final double MAX_VELOCITY_BOUNCING_OBSTACLE = 2.5;
-//    private static final int MAX_BOUNCING_OBSTACLE_RADIUS = 10; //MIN_RADIUS /2;
-//
-//    private static final double MAX_VELOCITY_ACCELERATING_OBSTACLE = 10.5;
-//    private static final int MAX_ACCELERATING_OBSTACLE_RADIUS = 10;
-//
-//    private static final double MAX_VELOCITY_TIMELIMITED_OBSTACLE = 0.6;
-//    private static final int MAX_TIMELIMITED_OBSTACLE_RADIUS = 10;
-
     /** {@inheritDoc}*/
     @Override
     public Obstacle createSimpleObstacle() {
@@ -118,7 +106,6 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     }
 
     private Pair<Integer, Integer> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
-//        return new Pair<Integer, Integer>(this.rd.nextInt(ViewImpl.SCREEN_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
         return new Pair<Integer, Integer>(this.rd.nextInt(GameImpl.GAMEAREA_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
 
     }
