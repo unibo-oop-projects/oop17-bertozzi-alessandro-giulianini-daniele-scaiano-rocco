@@ -47,75 +47,49 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     @Override
     public Obstacle createBouncingObstacle() {
         return new ObstacleDecorator.BouncingObstacle(
-                        new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomRadius()));
+                this.createSimpleObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
     public Obstacle createEnlargingObstacle() {
-            return new ObstacleDecorator.EnlargingObstacle(
-                    new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomRadius()));
+        return new ObstacleDecorator.EnlargingObstacle(
+                this.createSimpleObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
     public Obstacle createTimeLimitedObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomRadius()));
+                this.createSimpleObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
     public Obstacle createEnlargingBouncingObstacle() {
         return new ObstacleDecorator.EnlargingObstacle(
-                new ObstacleDecorator.BouncingObstacle(
-                        new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomVelocity(),
-                                                                                this.getRandomRadius())));
+                this.createBouncingObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
     public Obstacle createTimeLimitedEnlargingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                        new ObstacleDecorator.EnlargingObstacle(
-                            new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                            this.getRandomVelocity(),
-                                                                                            this.getRandomVelocity(),
-                                                                                            this.getRandomRadius())));
+                this.createEnlargingBouncingObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
     public Obstacle createTimeLimitedBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                new ObstacleDecorator.BouncingObstacle(
-                        new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                            this.getRandomVelocity(),
-                                                                                            this.getRandomVelocity(),
-                                                                                            this.getRandomRadius())));
+                this.createBouncingObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
     public Obstacle createTimeLimitedEnlargingBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
-                new ObstacleDecorator.EnlargingObstacle(
-                        new ObstacleDecorator.BouncingObstacle(
-                                new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
-                                                                                        this.getRandomVelocity(),
-                                                                                        this.getRandomVelocity(),
-                                                                                        this.getRandomRadius()))));
+                this.createEnlargingBouncingObstacle());
     }
 
     /** {@inheritDoc} */
