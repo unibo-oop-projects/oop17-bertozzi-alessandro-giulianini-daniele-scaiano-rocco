@@ -1,5 +1,7 @@
 package controller;
 
+import javax.swing.SwingUtilities;
+
 import utilities.ImageLoader;
 import view.View;
 import view.ViewImpl;
@@ -12,6 +14,7 @@ public final class Launcher {
      * 
      */
     private Launcher() { }
+
     /**
      * @param args 
      */
@@ -20,6 +23,10 @@ public final class Launcher {
         final Controller controller = new ControllerImpl();
         final View view = new ViewImpl(controller);
         controller.setView(view);
-        view.start();
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                view.start();
+            }
+        });
     }
 }

@@ -1,7 +1,7 @@
 package game;
 
 /**
- *
+ * A basic counter.
  */
 public final class TimerImpl implements Timer {
 

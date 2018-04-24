@@ -1,7 +1,7 @@
 package game.buffs;
 
 /**
- *
+ * The power of a high level buff.
  */
 public final class HighGradeBuff implements BuffingStrategy {
 
@@ -11,5 +11,4 @@ public final class HighGradeBuff implements BuffingStrategy {
     public int multiplyEffect(final int effect) {
         return effect * MULTIPLIER;
     }
-
 }

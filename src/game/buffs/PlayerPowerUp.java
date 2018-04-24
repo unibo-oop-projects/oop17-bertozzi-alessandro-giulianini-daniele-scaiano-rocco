@@ -6,7 +6,7 @@ import utilities.Clamp;
 import utilities.Pair;
 
 /**
- *
+ * A powerUp which affects only a player.
  */
 public final class PlayerPowerUp extends PowerUp {
     private static final int STANDARD_HEALTH_RECOVERY = 20;

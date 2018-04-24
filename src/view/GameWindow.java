@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 
 import controller.KeyInput;
 import game.Entity;
+import game.GameImpl;
 import game.GameMode;
 import game.ID;
 import game.Player;
@@ -69,18 +70,14 @@ public final class GameWindow extends JPanel {
     public void render(final List<Entity> gameEntities, final int score, final int level) {
         this.setFocusIfNotPresent();
         this.entities.clear();
-        widthProportion = (double) this.getWidth() / (double) ViewImpl.SCREEN_WIDTH;
-        heightProportion = (double) this.getHeight() / (double) ViewImpl.SCREEN_HEIGHT;
+        widthProportion = (double) this.getWidth() / (double) GameImpl.GAMEAREA_WIDTH;
+        heightProportion = (double) this.getHeight() / (double) GameImpl.GAMEAREA_HEIGHT;
         gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.getImage(e)))
             .forEach(p -> this.entities.add(p));
         this.repaint();
         hud.render(gameEntities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))
                          .map(e -> (Player) e).collect(Collectors.toList()), score, level);
     }
-
-//    private Entity translateEntity(final Entity entity) {
-//        final Entity entity = new Entity(entity.getID(), entity.);
-//    }
 
     @Override
     public void paintComponent(final Graphics g) {

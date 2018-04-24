@@ -8,7 +8,8 @@ import view.GameWindow;
 import view.View;
 
 /**
- *
+ * This is the controller, it is a filter between the view and the gameLoop. It makes sure the view doesn't access directly
+ * to the main thread of the game.
  */
 public final class ControllerImpl implements Controller {
 

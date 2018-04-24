@@ -10,7 +10,8 @@ import view.EndScreen;
 import view.View;
 
 /**
- *
+ * The main thread of the game, while it runs it calls the game to make every entity update, and make it check for collisions.
+ * The gameLoop communicates with the view to update what is shown on the screen.
  */
 public final class GameLoop implements Runnable { 
 
@@ -62,6 +63,7 @@ public final class GameLoop implements Runnable {
         double delta = 0;
         long timer = System.currentTimeMillis();
         int frames = 0;
+
         while (!this.state.equals(GameLoopState.ENDED)) {
             while (this.state.equals(GameLoopState.PAUSED)) {
                 try {
