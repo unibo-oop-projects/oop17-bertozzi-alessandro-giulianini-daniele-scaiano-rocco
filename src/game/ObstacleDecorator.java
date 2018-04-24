@@ -111,7 +111,7 @@ public abstract class ObstacleDecorator extends Obstacle {
          * @param obstacle a obstacle
          */
         public EnlargingObstacle(final Obstacle obstacle) {
-            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ENL_OBSTACLE : ID.TML_ENL_OBSTACLE);
+            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ENL_OBSTACLE : ID.ENL_BNC_OBSTACLE);
             timer = 0;
         }
         @Override
