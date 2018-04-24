@@ -5,7 +5,7 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
+//import view.ViewImpl;
 
 /**
  * Class to create big enemy {@link BigEnemy} extends the abstract class {@ link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
@@ -13,7 +13,8 @@ import view.ViewImpl;
  */
 public class BigEnemy extends AbstractEnemy implements InterfaceEnemy {
 
-	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 7;
+//	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 7;
+	private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 7;
 	private static final int CMOVIM = 250;
 	private static final ID MYID = ID.BIG_ENEMY;
 	private static final int VEL = 2;
