@@ -3,7 +3,6 @@ package game;
 /**
  * A class with methods to get the current level, to reset the level and to set 
  * the level to the next level {@link Level}.
- * @author Rocco Alessandro Scaiano
  * 
  */
 public interface InterfaceLevel {
@@ -17,8 +16,11 @@ public interface InterfaceLevel {
 	 */
 	void resetLevel();
 	/**
-	 * Method to go to the next level.
+	 * Method to go to the next level in singleplayer.
 	 */
-	void nextLevel();
-	
+	void nextLevelSingle();
+	/**
+	 * Method to go to the next level in multiplayer.
+	 */
+	void nextLevelMulti();
 }

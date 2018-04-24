@@ -3,21 +3,20 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
+import java.awt.GraphicsEnvironment;
 import java.io.File;
 import java.io.IOException;
 
-import javax.imageio.ImageIO;
 import javax.swing.JButton;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 abstract public class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
     private final View view;
     private final String title;
-    private BufferedImage background;
+    private final BackgroundAnimator animator = new BackgroundAnimator("Menu");
 
     //package private should be better
     public static final Dimension BUTTON_SIZE = new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 7);
@@ -26,7 +25,7 @@ abstract public class GamePanel extends JPanel {
         super();
         this.view = view;
         this.title = title;
-        this.loadBackGround();
+        this.loadFont();
     }
 
     public void display() { //title is identifier for CardLayout
@@ -34,10 +33,9 @@ abstract public class GamePanel extends JPanel {
     }
 
     //package private
-    protected JButton prepareButton(final String title, final JPanel panel /*,String pathToImage*/) { //solo qui indicherò il font e l'allineamento/contiene: testo del bottone, layout position, font e aggiunta al pannello ed eventualmente la icona
+    protected JButton prepareButton(final String title, final JPanel panel /*,String pathToImage*/) {
         final JButton button = new JButton(title);
-        button.setMaximumSize(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height / 2));   //to have all equally broad in boxLayout
-        //button.setPreferredSize(new Dimension(BUTTON_SIZE.width,BUTTON_SIZE.height/2) );        //serve per flow layout
+        button.setMaximumSize(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height / 2));
                             //button.setIcon(new ImageIcon(this.loadImage(pathToImage).getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
                             //button.setIcon(new ImageIcon(this.ii.getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
         button.setFont(new Font("BankGothic Md BT", Font.HANGING_BASELINE, BUTTON_SIZE.height / 3));
@@ -49,20 +47,24 @@ abstract public class GamePanel extends JPanel {
 
     @Override
     protected void paintComponent(final Graphics g) { //to draw backGround
-        g.drawImage(this.background, 0, 0, this.getWidth(), this.getHeight(), this);
-    }
-
-    private void loadBackGround() {
-        try {
-            this.background = ImageIO.read(new File("res/menuBackGround.jpg"));
-        } catch (IOException e1) {
-            JOptionPane.showMessageDialog(this, "error in loading image");
-        }
+        g.drawImage(this.animator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
     }
 
     //package private
     protected View getView() {
         return this.view;
+    }
+
+    private void loadFont() {   //to change and put in a static class
+        final GraphicsEnvironment gE = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        try {
+            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
+            //col JAR cambia così:
+            //InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
+            //ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is)))
+        } catch (FontFormatException | IOException e1) {
+            System.out.println("Error loading font" + e1);
+        }
     }
 
 }

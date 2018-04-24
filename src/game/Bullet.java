@@ -16,7 +16,7 @@ public class Bullet extends Entity {
 	private static final int BULLETSIZE = 20;
 	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 40;
 	private static final int HEIGHT = ViewImpl.SCREEN_HEIGHT / 22;
-	private static final int VELOCITY = ViewImpl.SCREEN_HEIGHT / 8;
+	private static final int VELOCITY = ViewImpl.SCREEN_HEIGHT / 50;
 	
 	/**
 	 * basic constructor for the class bullet.
@@ -26,7 +26,7 @@ public class Bullet extends Entity {
 	 */
 	public Bullet(final Integer x, final Integer y, final ID owner) {
 		super(new Pair<Integer, Integer>(x, y), 0, VELOCITY, ID.BULLET);
-		if (owner == ID.PLAYER2) {
+		if (owner == ID.PLAYER) {
 			setVelocity(getVelocity().getX(), getVelocity().getY() * -1);
 		}
 		this.owner = owner;

@@ -81,19 +81,20 @@ public abstract class ObstacleDecorator extends Obstacle {
         @Override
         public void collide(final Entity entity) {
             if (entity instanceof Player) {   //to try, eventually to remove
-              this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
-                               (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
-          }
+                this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
+                        (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
+            }
+            this.getDecorated().collide(entity);
         }
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
-            if (this.getPosition().getX() + this.getHitbox().getWidth() / 2 > ViewImpl.SCREEN_WIDTH
-                  || this.getPosition().getX() - this.getHitbox().getWidth() / 2 <= 0) {
+            if (this.getPosition().getX() + Math.floor(this.getHitbox().getWidth() / 2) > ViewImpl.SCREEN_WIDTH
+                  || this.getPosition().getX() - Math.ceil(this.getHitbox().getWidth() / 2) < 0) {
               this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
           }
-          if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > ViewImpl.SCREEN_HEIGHT
-                  || this.getPosition().getY() - this.getHitbox().getHeight() / 2 <= 0) {
+          if (this.getPosition().getY() + Math.floor(this.getHitbox().getHeight() / 2) > ViewImpl.SCREEN_HEIGHT
+                  || this.getPosition().getY() - Math.ceil(this.getHitbox().getHeight() / 2) < 0) {
               this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
             }
         }
@@ -120,6 +121,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             if (timer % TIME_RATE == 0) {
                 this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
             }
+            this.getDecorated().updateEntity();
         }
         @Override
         public void collide(final Entity entity) {
@@ -146,6 +148,7 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
         @Override
         public void collide(final Entity entity) {      //it dies immediately after colliding with the player
+            this.getDecorated().collide(entity);
             if (entity instanceof Player) { //to try, eventually to remove 
                 this.setDead();
             }

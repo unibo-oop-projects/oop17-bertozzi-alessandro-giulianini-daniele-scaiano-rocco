@@ -1,7 +1,5 @@
 package controller;
 
-import javax.swing.JPanel;
-
 import game.Game;
 import game.GameImpl;
 import game.GameMode;
@@ -17,7 +15,14 @@ public final class ControllerImpl implements Controller {
     private View view;
     private GameLoop gameLoop;
     private Game game;
-    private KeyInput input;
+    private final HighscoreManager highscore;
+
+    /**
+     * 
+     */
+    public ControllerImpl() {
+        this.highscore = new HighscoreManager();
+    }
 
     @Override
     public void setView(final View view) {
@@ -25,15 +30,22 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGame(final GameMode mode) {
+    public void startGame(final GameMode mode) throws IllegalStateException {
+        if (this.view == null) {
+            throw new IllegalStateException();
+        }
+        final KeyInput input;
         this.game = new GameImpl(mode);
-        this.gameLoop = new GameLoop(this.game, this.view);
-        this.input = new KeyInput(game, this);
-        this.game.setInput(this.input);
-        final JPanel window = new GameWindow(mode, this.input); 
-        this.view.switchWindow(window, GameWindow.TITLE);
-        window.requestFocusInWindow();
+        this.gameLoop = new GameLoop(this.game, this.view, this.highscore);
+        input = new KeyInput(game, this);
+        this.game.setInput(input);
+        this.view.switchWindow(new GameWindow(mode, input), GameWindow.TITLE);
         this.gameLoop.start();
+    }
+
+    @Override
+    public HighscoreManager getHighscoreManager() {
+        return this.highscore;
     }
 
     @Override

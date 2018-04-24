@@ -22,11 +22,11 @@ public abstract class PowerUp extends TimedEntity {
     /**
      * Width of a powerUp.
      */
-    public static final int WIDTH = 50;
+    public static final int WIDTH = 60;
     /**
      * Height of a powerUp.
      */
-    public static final int HEIGHT = 50;
+    public static final int HEIGHT = 60;
 
     private final PowerUpType type;
     private boolean activated;
@@ -41,9 +41,10 @@ public abstract class PowerUp extends TimedEntity {
 
      */
     public PowerUp(final ID id, final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final PowerUpType type) {
-        super(position, velocityX, velocityY, id, POWER_UP_LIFETIME);
+        super(position, velocityX, velocityY, id, type.getLifetime());
         this.type = type;
         this.activated = false;
+        this.setHitbox(new Rectangle(this.getPosition().getX() - WIDTH / 2, this.getPosition().getY() - HEIGHT / 2, WIDTH, HEIGHT));
     }
 
     @Override

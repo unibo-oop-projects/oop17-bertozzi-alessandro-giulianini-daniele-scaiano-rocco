@@ -11,6 +11,7 @@ import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.JProgressBar;
 import javax.swing.JTextField;
+import javax.swing.LayoutStyle;
 import javax.swing.SwingConstants;
 
 import game.Player;
@@ -20,8 +21,7 @@ import game.Player;
  */
 public final class SinglePlayerDisplay extends HeadUpDisplay {
  
-    private static final int HEALTH_BAR_MAX_VALUE = 100;
-    private static final int HEALTH_BAR_MIN_VALUE = 0; 
+    private static final int FONT_SIZE = ViewImpl.SCREEN_HEIGHT / 25;
     private final JProgressBar pBar;
     private final JTextField score;
     private final JTextField level;
@@ -32,27 +32,27 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         final GroupLayout group = new GroupLayout(this);
         this.setLayout(group);
         this.setOpaque(false);
-        this.pBar = new JProgressBar(HEALTH_BAR_MIN_VALUE, HEALTH_BAR_MAX_VALUE);
-        this.pBar.setMinimumSize(new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 25));
+        this.pBar = new JProgressBar(0, 100);
         this.pBar.setValue(100);
         this.pBar.setBackground(Color.BLACK);
         this.pBar.setForeground(Color.GREEN);
         this.score = this.setTextFieldProperties();
         this.level = this.setTextFieldProperties();
         group.setAutoCreateContainerGaps(true);
+        group.setAutoCreateGaps(true);
         group.setHorizontalGroup(group.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(this.pBar)
-                .addGap(ViewImpl.SCREEN_WIDTH / 2)
+                .addComponent(this.pBar, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(group.createParallelGroup(Alignment.TRAILING)
-                    .addComponent(this.score)
-                    .addComponent(this.level))
+                    .addComponent(this.score, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                    .addComponent(this.level, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
                 );
         group.setVerticalGroup(group.createSequentialGroup()
                 .addGroup(group.createParallelGroup(Alignment.BASELINE)
-                        .addComponent(this.pBar)
-                        .addComponent(this.score))
-                .addComponent(this.level)
+                        .addComponent(this.pBar, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                        .addComponent(this.score, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
+                .addComponent(this.level, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
                 );
     }
  
@@ -74,7 +74,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
      */
     private JTextField setTextFieldProperties() {
         final JTextField text = new JTextField(10);
-        text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / 25));
+        text.setFont(new Font("arial", 2, FONT_SIZE));
         text.setEditable(false);
         text.setBorder(BorderFactory.createEmptyBorder());
         text.setOpaque(false);
@@ -82,7 +82,11 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
         text.setHorizontalAlignment(SwingConstants.RIGHT);
         return text;
     }
+
     @Override
     public void paintComponent(final Graphics g) {
+        super.paintComponent(g);
+        score.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
+        level.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
     }
 }

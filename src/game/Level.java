@@ -1,66 +1,82 @@
 package game;
 
-import java.util.*;
-
-import utilities.Pair;
+import game.buffs.PowerUpSpawner;
+import game.enemy.*;
 
 /**
- * 
- * @author Rocco Alessandro Scaiano
+ * Class to manage the level {@link Level} implements {@InterfceLevel}.
  *
  */
-public class Level implements InterfaceLevel{
-	
+public class Level implements InterfaceLevel {
+
 	private final GameImpl game;
+	private static final int CINQUE = 5;
+	private final PowerUpSpawner puSpawner;
+	private final ObstacleFactory obstacles;
+	private int myLevel = 1;
 	private int level = 1;
 	private int nEnemy = 2;
+	private int count = 0;
 	private int nObstacle = 1;
-	private final ObstacleFactory asteroits;
-	
+
 	/**
 	 * Classic constructor for Level Class. {@link Level}
 	 * @param game GameImpl
 	 */
-	public Level (final GameImpl game) {
+	public Level(final GameImpl game) {
+		this.puSpawner = new PowerUpSpawner();
 		this.game = game;
-		asteroits = new ObstacleFactoryImpl();
-		createEnemies(nEnemy);
-		createObstacles(nObstacle);
+		this.obstacles = new ObstacleFactoryImpl();
+		if (game.getMode() == GameMode.SINGLEPLAYER) {
+			createSomething();
+		}
+		else {
+			nextLevelMulti();
+		}
 	}
 	
 	/**
 	 * Override of the InterfaceLevel's method.
 	 */
 	@Override
-	public void nextLevel() {
-		level++;
-		nEnemy++;
-		nObstacle++;
-		createEnemies(nEnemy);
-		createObstacles(nObstacle);
+	public void nextLevelSingle() {
 		game.getPlayer().get(0).resetPosition();
+		level++;
+		myLevel++;
+		if (myLevel <= CINQUE) {
+			createSomething();
+		}
+		else {
+			myLevel = 1;
+			nEnemy++;
+			nObstacle++;
+			createSomething();
+		}
 	}
 	
 	/**
 	 * Method for create a number of {@link Enemy} and add to the enemies's list in {@link GameImpl}.
 	 * @param nEnemies int: Number of enemies to create.
 	 */
-	private void createEnemies(final int nEnemies) {
-		for (int i = 0; i < nEnemies; i++) {
-			game.getEnemies().get().add(new Enemy(game));
-		}
-	}
-	
-	/**
-	 * Method for create a number of {@link Obstacles} and add to the obstacles's list in {@link GameImpl}.
-	 * @param nEnemies int: Number of obsacles to create.
-	 */
-	private void createObstacles(final int nObstacles) {
-		for (int i = 0; i < nObstacles; i++) {
-			game.getObstacles().add(asteroits.createBouncingObstacle());
-//			game.getObstacles().add(asteroits.createBouncingObstacle());
-//			game.getObstacles().add(asteroits.createSimpleObstacle());
-//			game.getObstacles().add(asteroits.createTimeLimitedObstacle());
+	private void createSomething() {
+		createPowerUps();
+		switch (myLevel) {
+		case 1: create(nEnemy, ID.BASIC_ENEMY);
+			create(nObstacle, ID.SMP_OBSTACLE);
+			break;
+		case 2: create(nEnemy, ID.FAST_ENEMY);
+			create(nObstacle, ID.BNC_OBSTACLE);
+			break;
+		case 3: create(nEnemy, ID.BIG_ENEMY);
+			create(nObstacle, ID.TML_OBSTACLE);
+			break;
+		case 4: create(nEnemy, ID.SMART_ENEMY);
+			create(nObstacle, ID.ENL_BNC_OBSTACLE);
+			break;
+		case CINQUE: create(1, ID.BOSS_ENEMY);
+		   break;
+		default:
+			break;
 		}
 	}
 
@@ -69,7 +85,7 @@ public class Level implements InterfaceLevel{
 	 */
 	@Override
 	public int getLevel() {
-		return level;
+		return this.level;
 	}
 
 	/**
@@ -77,8 +93,95 @@ public class Level implements InterfaceLevel{
 	 */
 	@Override
 	public void resetLevel() {
-		level = 0;
-		nEnemy = 3;
-		nObstacle = 4;
+	    myLevel = 1;
+            level = 1;
+            nEnemy = 2;
+            nObstacle = 1;
+	}
+	
+	/**
+	 * Method to create power up. {@link PowerUpSpawner}
+	 */
+	private void createPowerUps() {
+		if (game.getMode() == GameMode.SINGLEPLAYER) {
+			game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+			game.setGlobalPowerUp(this.puSpawner.spawnGlobalPowerUp().orElse(null));
+		} else {
+			game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+		}
+    }
+	
+	/**
+	 * Override of the InterfaceLevel's method.
+	 */
+	@Override
+	public void nextLevelMulti() {
+		if (count == (2 * 2 * CINQUE * CINQUE)) {
+			createPowerUps();
+			count = 0;
+		}
+		count++;
+	}
+	
+	/**
+	 * 
+	 * @param number
+	 * @param id
+	 */
+	private void create(final int number, final ID id) {
+		switch (id) {
+		case BASIC_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new BasicEnemy(game).createThisEnemy());
+		}
+			break;
+		case FAST_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new FastEnemy(game).createThisEnemy());
+		}
+			break;
+		case BIG_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new BigEnemy(game).createThisEnemy());
+		}
+			break;
+		case SMART_ENEMY: for (int i = 0; i < number; i++) {
+			game.getEnemies().get().add(new SmartEnemy(game).createThisEnemy());
+		}
+			break;
+		case BOSS_ENEMY: game.getEnemies().get().add(new BossEnemy(game).createThisEnemy());
+			break;
+		case SMP_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createSimpleObstacle());
+		}
+			break;
+		case BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createBouncingObstacle());
+		}
+			break;
+		case ENL_BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createEnlargingBouncingObstacle());
+		}
+			break;
+		case ENL_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createEnlargingObstacle());
+		}
+			break;
+		case TML_ENL_BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedEnlargingBouncingObstacle());
+		}
+			break;
+		case TML_ENL_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedEnlargingObstacle());
+		}
+			break;
+		case TML_BNC_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedBouncingObstacle());
+		}
+			break;
+		case TML_OBSTACLE: for (int i = 0; i < number; i++) {
+			game.getObstacles().add(obstacles.createTimeLimitedObstacle());
+		}
+			break;
+		default: 
+			break;
+		}
 	}
 }
