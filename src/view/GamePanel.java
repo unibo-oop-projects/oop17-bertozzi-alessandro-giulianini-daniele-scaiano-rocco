@@ -8,9 +8,12 @@ import java.awt.Graphics;
 import java.awt.GraphicsEnvironment;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+
+import utilities.ImageLoader;
 
 abstract public class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -58,10 +61,10 @@ abstract public class GamePanel extends JPanel {
     private void loadFont() {   //to change and put in a static class
         final GraphicsEnvironment gE = GraphicsEnvironment.getLocalGraphicsEnvironment();
         try {
-            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
+//            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
             //col JAR cambia così:
-            //InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
-            //ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is)))
+            final InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
+            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, is));
         } catch (FontFormatException | IOException e1) {
             System.out.println("Error loading font" + e1);
         }
