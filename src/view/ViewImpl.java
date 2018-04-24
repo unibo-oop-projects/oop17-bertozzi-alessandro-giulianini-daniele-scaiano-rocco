@@ -72,7 +72,8 @@ public final class ViewImpl extends JFrame implements View {
      */
     private void addWindow(final JPanel window, final String title) {
         if (!this.currentCards.contains(title)) {
-            this.mainPanel.add(window);
+            this.cards.addLayoutComponent(window, title);
+            this.mainPanel.add(window, title);
             this.currentCards.add(title);
         }
     }
