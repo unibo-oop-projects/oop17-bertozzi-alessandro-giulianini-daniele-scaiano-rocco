@@ -5,10 +5,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
+import game.GameImpl;
 import game.ID;
 import utilities.Clamp;
 import utilities.Pair;
-import view.ViewImpl;
+//import view.ViewImpl;
 
 /**
  * The class used to spawn powerUps.
@@ -60,8 +61,10 @@ public final class PowerUpSpawner {
      */
     private Pair<Integer, Integer> generateRandomPosition() {
         final Random random = new Random();
-        final int xPosition = Clamp.clamp(random.nextInt(ViewImpl.SCREEN_WIDTH), 0 + PowerUp.WIDTH / 2, ViewImpl.SCREEN_WIDTH - PowerUp.WIDTH / 2);
-        final int yPosition = Clamp.clamp(random.nextInt(ViewImpl.SCREEN_HEIGHT), 0 + PowerUp.HEIGHT / 2, ViewImpl.SCREEN_HEIGHT - PowerUp.HEIGHT / 2);
+//        final int xPosition = Clamp.clamp(random.nextInt(ViewImpl.SCREEN_WIDTH), 0 + PowerUp.WIDTH / 2, ViewImpl.SCREEN_WIDTH - PowerUp.WIDTH / 2);
+//        final int yPosition = Clamp.clamp(random.nextInt(ViewImpl.SCREEN_HEIGHT), 0 + PowerUp.HEIGHT / 2, ViewImpl.SCREEN_HEIGHT - PowerUp.HEIGHT / 2);
+        final int xPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_WIDTH), 0 + PowerUp.WIDTH / 2, GameImpl.GAMEAREA_WIDTH - PowerUp.WIDTH / 2);
+        final int yPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_HEIGHT), 0 + PowerUp.HEIGHT / 2, GameImpl.GAMEAREA_HEIGHT - PowerUp.HEIGHT / 2);
         return new Pair<Integer, Integer>(xPosition, yPosition);
     }
 

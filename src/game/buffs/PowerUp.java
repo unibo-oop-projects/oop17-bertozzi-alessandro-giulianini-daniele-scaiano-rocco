@@ -4,11 +4,12 @@ import java.awt.Rectangle;
 
 import controller.GameLoop;
 import game.Entity;
+import game.GameImpl;
 import game.ID;
 import game.Player;
 import game.TimedEntity;
 import utilities.Pair;
-import view.ViewImpl;
+//import view.ViewImpl;
 
 /**
  *
@@ -81,11 +82,13 @@ public abstract class PowerUp extends TimedEntity {
      * The code was taken from {@link BouncingObstacle}.
      */
     private void bounce() {
-        if (this.getPosition().getX() + this.getHitbox().getWidth() / 2 > ViewImpl.SCREEN_WIDTH
+//        if (this.getPosition().getX() + this.getHitbox().getWidth() / 2 > ViewImpl.SCREEN_WIDTH
+        if (this.getPosition().getX() + this.getHitbox().getWidth() / 2 > GameImpl.GAMEAREA_WIDTH
                 || this.getPosition().getX() - this.getHitbox().getWidth() / 2 <= 0) {
             this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());
         }
-        if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > ViewImpl.SCREEN_HEIGHT
+//        if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > ViewImpl.SCREEN_HEIGHT
+        if (this.getPosition().getY() + this.getHitbox().getHeight() / 2 > GameImpl.GAMEAREA_HEIGHT
                 || this.getPosition().getY() - this.getHitbox().getHeight() / 2 <= 0) {
             this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());
         }

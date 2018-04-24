@@ -56,7 +56,8 @@ public final class GlobalPowerUp extends PowerUp {
         if (this.getTimeLeft() == this.getType().getLifetime()) {
             this.setPosition(new Pair<>(0, 0));
             this.setVelocity(0, 0);
-            this.setHitbox(new Rectangle(0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
+//            this.setHitbox(new Rectangle(0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT));
+            this.setHitbox(new Rectangle(0, 0, GameImpl.GAMEAREA_WIDTH, GameImpl.GAMEAREA_HEIGHT));
         }
     }
 }
