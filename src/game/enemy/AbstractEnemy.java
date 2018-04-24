@@ -15,8 +15,10 @@ import view.ViewImpl;
  */
 public abstract class AbstractEnemy extends Entity {
 	
-	private static final int WIDTH_X = ViewImpl.SCREEN_WIDTH;
-	private static final int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT;
+//	private static final int WIDTH_X = ViewImpl.SCREEN_WIDTH;
+//	private static final int HEIGHT_Y = ViewImpl.SCREEN_HEIGHT;
+    private static final int WIDTH_X = GameImpl.GAMEAREA_WIDTH;
+    private static final int HEIGHT_Y = GameImpl.GAMEAREA_HEIGHT;
 	private final InterfaceModelEnemy model;
 	private final int vel;
 	private int hit;
@@ -152,13 +154,15 @@ public abstract class AbstractEnemy extends Entity {
 		if (this.getPosition().getX() - hit <= 0) {
 			return DirEnemy.RIGHT;
 		}
-		else if (this.getPosition().getX() + hit >= ViewImpl.SCREEN_WIDTH) {
+//		else if (this.getPosition().getX() + hit >= ViewImpl.SCREEN_WIDTH) {
+		else if (this.getPosition().getX() + hit >= GameImpl.GAMEAREA_WIDTH) {
 			return DirEnemy.LEFT;
 		}
 		else if (this.getPosition().getY() - hit <= 0) {
 			return DirEnemy.UP;
 		}
-		else if (this.getPosition().getY() + hit >= ViewImpl.SCREEN_HEIGHT) {
+//		else if (this.getPosition().getY() + hit >= ViewImpl.SCREEN_HEIGHT) {
+		else if (this.getPosition().getY() + hit >= GameImpl.GAMEAREA_HEIGHT) {
 			return DirEnemy.DOWN;
 		}
 		setHitbox();
