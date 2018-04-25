@@ -5,15 +5,14 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
- * Class to create big enemy {@link BigEnemy} extends the abstract class {@ link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ * Class to create big enemy {@link BigEnemy} extends the abstract class {@ link AbstractEnemy}.
  *
  */
 public class BigEnemy extends AbstractEnemy {
 
-    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 7;
+    private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 7;
     private static final int CMOVIM = 250;
     private static final ID MYID = ID.BIG_ENEMY;
     private static final int VEL = 2;
@@ -59,10 +58,10 @@ public class BigEnemy extends AbstractEnemy {
                 dir  = DirEnemy.LEFT;
             }
         } else if (ran.nextBoolean()) {
-	    dir = DirEnemy.UP;
-	    } else {
-	        dir = DirEnemy.DOWN;
-	    }
+            dir = DirEnemy.UP;
+        } else {
+            dir = DirEnemy.DOWN;
+        }
         return dir;
     }
     /**
@@ -85,7 +84,7 @@ public class BigEnemy extends AbstractEnemy {
             dir = checkPosition(dir);
         }
         if (checkShotgun(shotgun, TIMESHOT)) {
-            createShot(dir, game);
+            createShot(dir, game, MYID);
             shotgun = 0;
         }
     }

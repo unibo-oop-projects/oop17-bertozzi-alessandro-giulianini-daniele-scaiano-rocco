@@ -6,15 +6,14 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
- * Class to create fast enemy {@link FastEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ * Class to create fast enemy {@link FastEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class FastEnemy extends AbstractEnemy {
 
-    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 15;
+    private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 15;
     private static final ID MYID = ID.FAST_ENEMY;
     private static final int VEL = 4;
     private static final int TIMESHOT = 75;
@@ -85,7 +84,7 @@ public class FastEnemy extends AbstractEnemy {
             dir = checkPosition(dir);
         }
         if (checkShotgun(shotgun, TIMESHOT)) {
-            createShot(dir, game);
+            createShot(dir, game, MYID);
             shotgun = 0;
         }
     }

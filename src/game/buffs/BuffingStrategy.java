@@ -1,7 +1,7 @@
 package game.buffs;
 
 /**
- *
+ * A strategy used to determine the power of the buff.
  */
 public interface BuffingStrategy {
     /**

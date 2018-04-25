@@ -7,13 +7,9 @@ import javax.swing.JPanel;
 import game.Player;
 
 /**
- *
+ * Head-up-display.
  */
 public abstract class HeadUpDisplay extends JPanel {
-    /**
-     * 
-     */
-    private static final long serialVersionUID = -4247922448727764774L;
 
     /**
      * Render the display.

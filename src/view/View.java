@@ -8,7 +8,7 @@ import controller.Controller;
 import game.Entity;
 
 /**
- * 
+ * The basic methods needed by the view to communicate with the controller.
  */
 public interface View {
     /**

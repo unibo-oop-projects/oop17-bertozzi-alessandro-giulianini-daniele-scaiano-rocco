@@ -6,7 +6,7 @@ import utilities.Pair;
 import view.EntityAnimator;
 
 /**
- *
+ * A special effect that is spawned when a certain event occurs.
  */
 public final class SpecialEffect extends TimedEntity {
 

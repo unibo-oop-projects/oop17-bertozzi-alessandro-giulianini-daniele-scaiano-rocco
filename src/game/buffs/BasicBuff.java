@@ -1,7 +1,7 @@
 package game.buffs;
 
 /**
- *
+ * The power of a medium level buff.
  */
 public final class BasicBuff implements BuffingStrategy {
 

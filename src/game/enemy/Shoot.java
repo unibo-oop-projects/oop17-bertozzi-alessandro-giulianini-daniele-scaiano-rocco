@@ -2,9 +2,9 @@ package game.enemy;
 
 import java.awt.Rectangle;
 import game.Entity;
+import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
  * Class to create the enemies's shots, implements the interface {@link InterfaceShoot}.
@@ -14,7 +14,7 @@ public class Shoot extends Entity implements InterfaceShoot {
 
     private static final ID MYID = ID.SHOOT;
     private static final int STDVEL = 3;
-    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 25;
+    private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 25;
     private DirEnemy dir;
     private Pair<Integer, Integer> vel; 
     /**
@@ -72,7 +72,7 @@ public class Shoot extends Entity implements InterfaceShoot {
         whichVelocity();
         this.setPosition(new Pair<Integer, Integer>(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY()));
         setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
-        if (this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0 || this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH || this.getPosition().getX() < 0) {
+        if (this.getPosition().getY() >= GameImpl.GAMEAREA_HEIGHT || this.getPosition().getY() < 0 || this.getPosition().getX() >= GameImpl.GAMEAREA_WIDTH || this.getPosition().getX() < 0) {
             this.setDead();
         }
     }

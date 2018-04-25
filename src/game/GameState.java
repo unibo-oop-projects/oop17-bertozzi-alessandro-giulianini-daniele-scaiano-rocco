@@ -8,10 +8,12 @@ public enum GameState {
      * Game running.
      */
     RUNNING,
+
     /**
      * Game ended.
      */
     ENDED,
+
     /**
      * Game lost.
      */

@@ -13,11 +13,22 @@ import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
 import game.enemy.AbstractEnemy;
 import game.enemy.Shoot;
+import game.obstacles.Obstacle;
 
 /**
- * 
+ * The logic core of the game. This class holds every entities present in the game and is responsible for their state.
+ * It updates them and check if there are any collisions. It is also responsible for clearing the dead entities and making levels go on.
  */
 public final class GameImpl implements Game {
+
+    /**
+     * The width of the area where the entities move.
+     */
+    public static final int GAMEAREA_WIDTH = 1600;
+    /**
+     * The height of the area where the entities move.
+     */
+    public static final int GAMEAREA_HEIGHT = 900;
 
     private static final int ENEMY_DEAD = 100;
     private static final int LEVEL_CLEARED = 1;
@@ -92,7 +103,7 @@ public final class GameImpl implements Game {
      * Passing from a level to another.
      */
     public void nextLevel() {
-        if (this.enemies.get().isEmpty()) {
+        if (this.effects.isEmpty() && this.enemies.isPresent() && this.enemies.get().isEmpty() && !this.nuke) {
             this.score += (LEVEL_CLEARED * this.level.getLevel() * this.player1.getHealth() / 10);
             this.clearEntitiesLeft();
             this.level.nextLevelSingle();

@@ -4,16 +4,16 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
+
 
 /**
  * 
- * Class to create boss enemy {@link BossEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ * Class to create boss enemy {@link BossEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class BossEnemy extends AbstractEnemy {
 
-    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 3;
+    private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 3;
     private static final ID MYID = ID.BOSS_ENEMY;
     private static final int VEL = 1;
     private static final int TIMESHOT = 125;
@@ -29,7 +29,6 @@ public class BossEnemy extends AbstractEnemy {
     public BossEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
         this.game = game;
-        this.life = game.getLevel();
         this.done = false;
     }
     /**
@@ -38,6 +37,10 @@ public class BossEnemy extends AbstractEnemy {
      */
     @Override 
     public AbstractEnemy createThisEnemy() {
+        if (this.isDead()) {
+            this.setAlive();
+        }
+        this.life = game.getLevel();
         createEnemy();
         setHitbox();
         return this;
@@ -101,7 +104,7 @@ public class BossEnemy extends AbstractEnemy {
         }
         followPlayer();
         if (checkShotgun(shotgun, TIMESHOT)) {
-            createShot(dir, game);
+            createShot(dir, game, MYID);
             shotgun = 0;
         }
     }

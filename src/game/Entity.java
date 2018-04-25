@@ -77,6 +77,11 @@ public abstract class Entity implements GameObject {
     public void setDead() {
         this.dead = true;
     }
+    
+    /** Method to set the life to alive */
+    public void setAlive() {
+        this.dead = false;
+    }
 
     /**{@link game.GameObject#setHitbox()}. */
     @Override

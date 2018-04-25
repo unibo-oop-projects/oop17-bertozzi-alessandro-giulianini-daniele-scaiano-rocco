@@ -1,7 +1,6 @@
 package view;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.util.List;
@@ -17,14 +16,15 @@ import javax.swing.SwingConstants;
 import game.Player;
 
 /**
- * Head-up-display it displays health-bar and score both for singlePlayer and MultiPlayer.
+ * It displays health-bar, score and level in singlePlayer mode.
  */
 public final class SinglePlayerDisplay extends HeadUpDisplay {
  
-    private static final int FONT_SIZE = ViewImpl.SCREEN_HEIGHT / 25;
+    private static final int FONT_PROPORTION = 25;
     private final JProgressBar pBar;
     private final JTextField score;
     private final JTextField level;
+
     /**
      *
      */
@@ -74,7 +74,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
      */
     private JTextField setTextFieldProperties() {
         final JTextField text = new JTextField(10);
-        text.setFont(new Font("arial", 2, FONT_SIZE));
+        text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / FONT_PROPORTION));
         text.setEditable(false);
         text.setBorder(BorderFactory.createEmptyBorder());
         text.setOpaque(false);
@@ -86,7 +86,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        score.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
-        level.setFont(new Font("arial", 2, this.getParent().getHeight() / 25));
+        score.setFont(new Font("arial", 2, this.getParent().getHeight() / FONT_PROPORTION));
+        level.setFont(new Font("arial", 2, this.getParent().getHeight() / FONT_PROPORTION));
     }
 }

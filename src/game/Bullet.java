@@ -14,9 +14,12 @@ public class Bullet extends Entity {
 	
 	private ID owner;
 	private static final int BULLETSIZE = 20;
-	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 40;
-	private static final int HEIGHT = ViewImpl.SCREEN_HEIGHT / 22;
-	private static final int VELOCITY = ViewImpl.SCREEN_HEIGHT / 50;
+//	private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 40;
+//	private static final int HEIGHT = ViewImpl.SCREEN_HEIGHT / 22;
+//	private static final int VELOCITY = ViewImpl.SCREEN_HEIGHT / 50;
+	private static final int WIDTH = GameImpl.GAMEAREA_WIDTH / 40;
+	private static final int HEIGHT = GameImpl.GAMEAREA_HEIGHT / 22;
+	private static final int VELOCITY = GameImpl.GAMEAREA_HEIGHT / 50;
 	
 	/**
 	 * basic constructor for the class bullet.
@@ -52,8 +55,9 @@ public class Bullet extends Entity {
         getPosition().setX(getPosition().getX() + getVelocity().getX());
         getPosition().setY(getPosition().getY() + getVelocity().getY());
         setHitbox(new Rectangle(this.getPosition().getX() - 10, this.getPosition().getY() - 10, BULLETSIZE, BULLETSIZE));	
-        if (this.getPosition().getY() == ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0) {
-        	this.setDead();
+//        if (this.getPosition().getY() == ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0) {
+        if (this.getPosition().getY() == GameImpl.GAMEAREA_HEIGHT || this.getPosition().getY() < 0) {
+            this.setDead();
         }
 	
 }

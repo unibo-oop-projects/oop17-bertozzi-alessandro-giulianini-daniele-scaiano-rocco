@@ -6,15 +6,15 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
+
 
 /**
- * Class to create basic enemy {@link BasicEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ * Class to create basic enemy {@link BasicEnemy} extends the abstract class {@link AbstractEnemy.
  *
  */
 public class BasicEnemy extends AbstractEnemy {
 
-    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 12;
+    private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 12;
     private static final ID MYID = ID.BASIC_ENEMY;
     private static final int VEL = 1;
     private static final int TIMESHOT = 75;
@@ -86,7 +86,7 @@ public class BasicEnemy extends AbstractEnemy {
             dir = checkPosition(dir);
         }
         if (checkShotgun(shotgun, TIMESHOT)) {
-            createShot(dir, game);
+            createShot(dir, game, MYID);
             shotgun = 0;
         }
     }

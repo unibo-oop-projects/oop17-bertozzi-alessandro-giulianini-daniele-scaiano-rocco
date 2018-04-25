@@ -5,15 +5,19 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
+import game.GameImpl;
 import game.ID;
 import utilities.Clamp;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
  * The class used to spawn powerUps.
  */
 public final class PowerUpSpawner {
+
+    private static final int GLOBAL_POWER_UP_PROBABILITY = 50;
+    private static final int LEVEL_LIMIT_FOR_LOW_GRADE_BUFFS = 10;
+    private static final int LEVEL_LIMIT_FOR_BASIC_BUFFS = 20;
 
     private final int spawnNuke;
     private final int spawnFreeze;
@@ -23,18 +27,21 @@ public final class PowerUpSpawner {
      */
     public PowerUpSpawner() {
         final Random random = new Random();
-        this.spawnNuke = random.nextInt(50);
-        this.spawnFreeze = random.nextInt(50);
+        this.spawnNuke = random.nextInt(GLOBAL_POWER_UP_PROBABILITY);
+        this.spawnFreeze = random.nextInt(GLOBAL_POWER_UP_PROBABILITY);
     }
 
     /**
+     * Generates one to four powerUps of different types.
      * @param level the current level
      * @return a list of randomly generated powerUps
      */
     public List<PlayerPowerUp> spawnPlayerPowerUps(final int level) {
         final List<PlayerPowerUp> list = new ArrayList<>();
         final Random random = new Random();
-        final BuffingStrategy strategy = level < 10 ? new LowGradeBuff() : level < 20 ? new BasicBuff() : new HighGradeBuff();
+        final BuffingStrategy strategy = level < LEVEL_LIMIT_FOR_LOW_GRADE_BUFFS 
+                ? new LowGradeBuff() : level < LEVEL_LIMIT_FOR_BASIC_BUFFS 
+                        ? new BasicBuff() : new HighGradeBuff();
         int randomNumber;
         PowerUpType type;
         int numberOfPowerUpsToSpawn = random.nextInt(3) + 1;
@@ -60,8 +67,8 @@ public final class PowerUpSpawner {
      */
     private Pair<Integer, Integer> generateRandomPosition() {
         final Random random = new Random();
-        final int xPosition = Clamp.clamp(random.nextInt(ViewImpl.SCREEN_WIDTH), 0 + PowerUp.WIDTH / 2, ViewImpl.SCREEN_WIDTH - PowerUp.WIDTH / 2);
-        final int yPosition = Clamp.clamp(random.nextInt(ViewImpl.SCREEN_HEIGHT), 0 + PowerUp.HEIGHT / 2, ViewImpl.SCREEN_HEIGHT - PowerUp.HEIGHT / 2);
+        final int xPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_WIDTH), 0 + PowerUp.WIDTH / 2, GameImpl.GAMEAREA_WIDTH - PowerUp.WIDTH / 2);
+        final int yPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_HEIGHT), 0 + PowerUp.HEIGHT / 2, GameImpl.GAMEAREA_HEIGHT - PowerUp.HEIGHT / 2);
         return new Pair<Integer, Integer>(xPosition, yPosition);
     }
 
@@ -70,17 +77,18 @@ public final class PowerUpSpawner {
      */
     private int generateRandomVelocity() {
         final Random random = new Random();
-        return random.nextInt(5) + 1;
+        return random.nextInt(PowerUpType.values().length) + 1;
     }
 
     /**
-     * @return and optional which could contain a GlobalPowerUp or nothing
+     * Randomly calculates if a globalPowerUp should be spawned or not.
+     * @return an optional which could contain a GlobalPowerUp or nothing
      */
     public Optional<GlobalPowerUp> spawnGlobalPowerUp() {
         final Random random = new Random();
         final int randomNumber;
         final PowerUpType type;
-        randomNumber = random.nextInt(100);
+        randomNumber = random.nextInt(GLOBAL_POWER_UP_PROBABILITY);
         if (randomNumber == this.spawnNuke) {
             type = PowerUpType.NUKE;
         } else if (randomNumber == this.spawnFreeze) {

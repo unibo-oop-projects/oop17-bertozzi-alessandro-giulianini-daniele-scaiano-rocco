@@ -1,7 +1,7 @@
 package game.buffs;
 
 /**
- *
+ * The power of a low level buff.
  */
 public final class LowGradeBuff implements BuffingStrategy {
 
@@ -9,5 +9,4 @@ public final class LowGradeBuff implements BuffingStrategy {
     public int multiplyEffect(final int effect) {
         return effect;
     }
-
 }

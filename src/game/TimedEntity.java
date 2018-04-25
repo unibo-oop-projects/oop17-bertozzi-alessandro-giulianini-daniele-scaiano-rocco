@@ -3,7 +3,7 @@ package game;
 import utilities.Pair;
 
 /**
- *
+ * An entity with a time-limited life.
  */
 public abstract class TimedEntity extends Entity implements Timer {
 

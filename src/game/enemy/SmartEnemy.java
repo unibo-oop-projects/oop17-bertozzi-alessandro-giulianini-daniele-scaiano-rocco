@@ -7,14 +7,14 @@ import utilities.Pair;
 import view.ViewImpl;
 
 /**
- * Class to create smart enemy {@linkSmartEnemy} extends the abstract class {@link AbstractEnemy} and implements the interface {@link InterfaceEnemy}.
+ * Class to create smart enemy {@linkSmartEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class SmartEnemy extends AbstractEnemy {
 
     private static final int VEL = 1;
     private static final ID MYID = ID.SMART_ENEMY;
-    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 12;
+    private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 12;
     private static final int TIMESHOT = 75;
     private final GameImpl game;
     private boolean done;
@@ -99,7 +99,7 @@ public class SmartEnemy extends AbstractEnemy {
         }
         followPlayer();
         if (checkShotgun(shotgun, TIMESHOT)) {
-            createShot(dir, game);
+            createShot(dir, game, MYID);
             shotgun = 0;
         }
     }
