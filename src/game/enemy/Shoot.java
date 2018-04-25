@@ -12,79 +12,75 @@ import view.ViewImpl;
  */
 public class Shoot extends Entity implements InterfaceShoot {
 
-	private static final ID MYID = ID.SHOOT;
-	private static final int STDVEL = 2;
-	private static final int HIT = ViewImpl.SCREEN_HEIGHT / 25;
-	private DirEnemy dir;
-	private Pair<Integer, Integer> vel;
-
-	/**
-	 * Classic constructor for Shoot Class. {@link Shoot}
-	 * @param enemyX Integer: Coordinate X of the enemy that called this class.
-	 * @param enemyY Integer: Coordinate Y of the enemy that called this class.
-	 * @param dir DirEnemy: Direction of the enemy that called this class.
-	 */
-	public Shoot(final Integer enemyX, final Integer enemyY, final DirEnemy dir) {
-		super(new Pair<Integer, Integer>(enemyX, enemyY), 0, 0, MYID);
-		this.dir = dir;
-                this.vel = new Pair<Integer, Integer>(0, 0);
-		whichVelocity();
-		setVelocity(vel.getX(), vel.getY());
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
-	}
-	
-	/**
-	 * Method to check the direction of the shot and to set the velocity.
-	 */
-	private void whichVelocity() {
-		switch (dir) {
-			case UP: vel.setX(0);
-			vel.setY(STDVEL);
-				break;
-			case DOWN: vel.setX(0);
-			vel.setY(-STDVEL);
-				break;
-			case LEFT: vel.setX(-STDVEL);
-			vel.setY(0);
-				break;
-			case RIGHT: vel.setX(STDVEL);
-			vel.setY(0);
-				break;
-			case U_R: vel.setX(STDVEL);
-			vel.setY(STDVEL);
-				break;
-			case U_L: vel.setX(-STDVEL);
-			vel.setY(STDVEL);
-				break;
-			case D_R: vel.setX(STDVEL);
-			vel.setY(-STDVEL);
-				break;
-			case D_L: vel.setX(-STDVEL);
-			vel.setY(-STDVEL);
-				break;
-			default: 
-				break;
-		}
-	}
-
-	/**
-	 * @Overide method of {@link Entity}.
-	 */
-	@Override
-	public void update() {
-		whichVelocity();
-		this.setPosition(new Pair<Integer, Integer>(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY()));
-		setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
-		if (this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0 || this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH || this.getPosition().getX() < 0) {
-			this.setDead();
-		}
-	}
-
-	/**
-	 * @Overide method of {@link Entity}.
-	 */
-	@Override
-	public void collide(final Entity entity) {
-		this.setDead();
-	}
+    private static final ID MYID = ID.SHOOT;
+    private static final int STDVEL = 3;
+    private static final int HIT = ViewImpl.SCREEN_HEIGHT / 25;
+    private DirEnemy dir;
+    private Pair<Integer, Integer> vel; 
+    /**
+     * Classic constructor for Shoot Class. {@link Shoot}
+     * @param enemyX Integer: Coordinate X of the enemy that called this class.
+     * @param enemyY Integer: Coordinate Y of the enemy that called this class.
+     * @param dir DirEnemy: Direction of the enemy that called this class.
+     */
+    public Shoot(final Integer enemyX, final Integer enemyY, final DirEnemy dir) {
+       super(new Pair<Integer, Integer>(enemyX, enemyY), 0, 0, MYID);
+       this.dir = dir;
+       this.vel = new Pair<Integer, Integer>(0, 0);
+       whichVelocity();
+       setVelocity(vel.getX(), vel.getY());
+       setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
+    }
+    /**
+     * Method to check the direction of the shot and to set the velocity.
+     */
+    private void whichVelocity() {
+        switch (dir) {
+        case UP: vel.setX(0);
+        vel.setY(STDVEL);
+        break;
+        case DOWN: vel.setX(0);
+        vel.setY(-STDVEL);
+        break;
+        case LEFT: vel.setX(-STDVEL);
+        vel.setY(0);
+        break;
+        case RIGHT: vel.setX(STDVEL);
+        vel.setY(0);
+        break;
+        case U_R: vel.setX(STDVEL);
+        vel.setY(STDVEL);
+        break;
+        case U_L: vel.setX(-STDVEL);
+        vel.setY(STDVEL);
+        break;
+        case D_R: vel.setX(STDVEL);
+        vel.setY(-STDVEL);
+        break;
+        case D_L: vel.setX(-STDVEL);
+        vel.setY(-STDVEL);
+        break;
+        default: 
+            break;
+        }
+    }
+    /**
+     * @Overide method of {@link Entity}.
+     */
+    @Override
+    public void update() {
+        whichVelocity();
+        this.setPosition(new Pair<Integer, Integer>(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY()));
+        setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
+        if (this.getPosition().getY() >= ViewImpl.SCREEN_HEIGHT || this.getPosition().getY() < 0 || this.getPosition().getX() >= ViewImpl.SCREEN_WIDTH || this.getPosition().getX() < 0) {
+            this.setDead();
+        }
+    }
+    /**
+     * @Overide method of {@link Entity}.
+     */
+    @Override
+    public void collide(final Entity entity) {
+        this.setDead();
+    }
 }
