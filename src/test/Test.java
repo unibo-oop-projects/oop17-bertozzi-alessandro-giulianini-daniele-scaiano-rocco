@@ -13,7 +13,7 @@ import game.ID;
 import game.Player;
 import game.buffs.HighGradeBuff;
 import game.buffs.PlayerPowerUp;
-import game.buffs.PowerUp;
+import game.buffs.PowerUpImpl;
 import game.buffs.PowerUpType;
 import utilities.ImageLoader;
 import utilities.Pair;
@@ -63,7 +63,7 @@ public class Test {
         assertTrue(player.getShield() > 0);
         assertTrue(pu.isActivated());
         assertNotNull(pu.getEntityToBuff());
-        IntStream.range(0, PowerUp.POWER_UP_LIFETIME + 1).forEach(i -> pu.update());
+        IntStream.range(0, PowerUpImpl.POWER_UP_LIFETIME + 1).forEach(i -> pu.update());
         assertTrue(pu.isDead());
         assertEquals(player.getShield(), 0);
     }

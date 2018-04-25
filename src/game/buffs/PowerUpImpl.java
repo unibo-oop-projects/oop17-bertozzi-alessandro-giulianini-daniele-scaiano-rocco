@@ -3,8 +3,8 @@ package game.buffs;
 import java.awt.Rectangle;
 
 import controller.GameLoop;
-import game.Entity;
 import game.GameImpl;
+import game.GameObject;
 import game.ID;
 import game.Player;
 import game.TimedEntity;
@@ -13,7 +13,7 @@ import utilities.Pair;
 /**
  * This class implements the basic behavior of a powerUp.
  */
-public abstract class PowerUp extends TimedEntity {
+public abstract class PowerUpImpl extends TimedEntity implements PowerUp {
 
     /**
      * The standard lifetime of a powerUp.
@@ -40,7 +40,7 @@ public abstract class PowerUp extends TimedEntity {
      * @param type the kind of buff this is
 
      */
-    public PowerUp(final ID id, final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final PowerUpType type) {
+    public PowerUpImpl(final ID id, final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final PowerUpType type) {
         super(position, velocityX, velocityY, id, type.getLifetime());
         this.type = type;
         this.activated = false;
@@ -68,12 +68,12 @@ public abstract class PowerUp extends TimedEntity {
 
     /**
      * Sets the position and the hitbox of the powerUp after it's activation.
+     * It's protected because no-one from outside the package should be able to modify the position nor
+     * the hitbox of the powerUp
      */
     protected abstract void setState();
 
-    /**
-     * Resets everything to the original state.
-     */
+    @Override
     public abstract void reset();
 
     /**
@@ -91,7 +91,9 @@ public abstract class PowerUp extends TimedEntity {
         }
     }
 
-    private void applyBuff() {
+    /**{@link game.buffs.PowerUp#applyBuff()}. */
+    @Override
+    public void applyBuff() {
         if (!this.activated || this.getType().isRequiringUpdate()) {
             this.applyEffect();
             this.activated = true;
@@ -105,7 +107,7 @@ public abstract class PowerUp extends TimedEntity {
 
     /**{@link game.Entity#collide()}. */
     @Override
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
         if (entity instanceof Player) {
             this.player = (Player) entity;
             this.applyBuff();
@@ -128,9 +130,7 @@ public abstract class PowerUp extends TimedEntity {
         return this.player;
     }
 
-    /**
-     * @return whether this powerUp has been activated
-     */
+    @Override
     public final boolean isActivated() {
         return this.activated;
     }

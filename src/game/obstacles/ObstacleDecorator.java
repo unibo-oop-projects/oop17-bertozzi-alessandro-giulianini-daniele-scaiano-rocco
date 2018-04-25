@@ -2,8 +2,8 @@ package game.obstacles;
 
 import java.awt.Rectangle;
 
-import game.Entity;
 import game.GameImpl;
+import game.GameObject;
 import game.ID;
 import game.Player;
 import utilities.Pair;
@@ -22,7 +22,7 @@ public abstract class ObstacleDecorator extends Obstacle {
         this.decorated = obstacle;
     }
     @Override
-    public abstract void collide(Entity entity);
+    public abstract void collide(GameObject entity);
 
     /**{@link game.Entity#getPosition()}. */
     @Override
@@ -82,7 +82,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             super(obstacle, ID.BNC_OBSTACLE);
         }
         @Override
-        public void collide(final Entity entity) {
+        public void collide(final GameObject entity) {
             if (entity instanceof Player) {   //to try, eventually to remove
                 this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
                         (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
@@ -126,7 +126,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             }
         }
         @Override
-        public void collide(final Entity entity) {
+        public void collide(final GameObject entity) {
             this.getDecorated().collide(entity);
         }
     }
@@ -149,7 +149,7 @@ public abstract class ObstacleDecorator extends Obstacle {
             this.timer = TIME_LIFE;
         }
         @Override
-        public void collide(final Entity entity) {      //it dies immediately after colliding with the player
+        public void collide(final GameObject entity) {      //it dies immediately after colliding with the player
             this.getDecorated().collide(entity);
             if (entity instanceof Player) { //to try, eventually to remove 
                 this.setDead();

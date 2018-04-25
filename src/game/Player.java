@@ -81,7 +81,7 @@ public class Player extends Entity {
      * does stuffs if the collide metod is invoked.
      * @param entity 
      */
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
             if (this.shield == 0) {
                 this.health -= DAMAGE_MULTIPLIER * game.getLevel();

@@ -12,17 +12,17 @@ public enum PowerUpType {
     /**
      * Speeds ups the player.
      */
-    SPEED_BOOST(true, (int) (PowerUp.POWER_UP_LIFETIME * 1.5)),
+    SPEED_BOOST(true, (int) (PowerUpImpl.POWER_UP_LIFETIME * 1.5)),
 
     /**
      * Increase the fire rate of the player.
      */
-    FIRE_RATE_BOOST(false, (int) (PowerUp.POWER_UP_LIFETIME * 1.5)),
+    FIRE_RATE_BOOST(false, (int) (PowerUpImpl.POWER_UP_LIFETIME * 1.5)),
 
     /**
      * Protects the player from some damage.
      */
-    SHIELD(true, PowerUp.POWER_UP_LIFETIME),
+    SHIELD(true, PowerUpImpl.POWER_UP_LIFETIME),
 
     /**
      * I don't want to tell what this does. Get one and you'll see.
@@ -34,7 +34,7 @@ public enum PowerUpType {
      * I don't want to tell what this does. Get one and you'll see.
      * It's suddenly cold isn't it.
      */
-    FREEZE(false, PowerUp.POWER_UP_LIFETIME);
+    FREEZE(false, PowerUpImpl.POWER_UP_LIFETIME);
 
     private final boolean requiringUpdate;
     private final int lifetime;

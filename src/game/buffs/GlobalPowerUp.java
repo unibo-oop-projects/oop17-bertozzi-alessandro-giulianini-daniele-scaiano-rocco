@@ -9,7 +9,7 @@ import utilities.Pair;
 /**
  * A powerUp which affect more than a entity.
  */
-public final class GlobalPowerUp extends PowerUp {
+public final class GlobalPowerUp extends PowerUpImpl {
 
     private GameImpl game;
 

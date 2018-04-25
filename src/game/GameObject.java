@@ -15,6 +15,12 @@ public interface GameObject {
     void update();
 
     /**
+     * Notifies this entity that it's colliding with another entity.
+     * @param entity the entity this entity is colliding with
+     */
+    void collide(GameObject entity);
+
+    /**
      * @return the hitbox of the object
      */
     Rectangle getHitbox();
@@ -23,6 +29,11 @@ public interface GameObject {
      * @return whether this object is dead
      */
     boolean isDead();
+
+    /**
+     * @return the current velocity
+     */
+    Pair<Integer, Integer> getVelocity();
  
     /**
      * @return the current position of this object

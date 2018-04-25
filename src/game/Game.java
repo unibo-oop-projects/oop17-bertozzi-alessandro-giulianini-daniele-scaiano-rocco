@@ -17,7 +17,7 @@ public interface Game {
     /**
      * @return all the entities currently in game
      */
-    List<Entity> getEntities();
+    List<GameObject> getEntities();
 
     /**
      * @return the game mode

@@ -1,7 +1,7 @@
 package game.enemy;
 
-import game.Entity;
 import game.GameImpl;
+import game.GameObject;
 import game.ID;
 import utilities.Pair;
 
@@ -111,10 +111,10 @@ public class BossEnemy extends AbstractEnemy {
     }
     /**
      * @Override method of {@link Entity}.
-     * @param entity {@link Entity}.
+     * @param entity {@link GameObject}.
      */
     @Override
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
         switch (entity.getID()) {
         case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
             break;

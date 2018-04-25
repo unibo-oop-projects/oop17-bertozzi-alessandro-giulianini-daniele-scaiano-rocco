@@ -66,7 +66,7 @@ public class Bullet extends Entity {
 	 *sets the bullet to dead when it collides.
 	 *@param entity
 	 */
-	public void collide(final Entity entity) {
+	public void collide(final GameObject entity) {
 		this.setDead();
 	}
 	/**

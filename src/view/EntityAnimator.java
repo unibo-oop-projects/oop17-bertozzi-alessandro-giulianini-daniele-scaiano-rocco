@@ -8,10 +8,10 @@ import java.util.stream.Collectors;
 
 import controller.GameLoop;
 import game.Bullet;
-import game.Entity;
+import game.GameObject;
 import game.SpecialEffect;
 import game.TimedEntity;
-import game.buffs.PowerUp;
+import game.buffs.PowerUpImpl;
 import game.buffs.PowerUpType;
 import utilities.ImageLoader;
 import utilities.Pair;
@@ -25,9 +25,9 @@ public class EntityAnimator {
      */
     public static final int FRAMES_FOR_EACH_IMAGE = GameLoop.FPS / 20;
     private final ImageLoader loader;
-    private final Map<Entity, List<Image>> animations;
-    private final Map<Entity, Integer> currentImage;
-    private final Map<Entity, Integer> timeOfLastImage;
+    private final Map<GameObject, List<Image>> animations;
+    private final Map<GameObject, Integer> currentImage;
+    private final Map<GameObject, Integer> timeOfLastImage;
     private int tick;
 
     /**
@@ -47,7 +47,7 @@ public class EntityAnimator {
      * animation is already started it returns the next image in the sequence
      * 
      */
-    public Image getImage(final Entity e) {
+    public Image getImage(final GameObject e) {
         if (tick > GameLoop.FPS * 10) {
             this.removeUnusedEntities();
             this.tick = 0;
@@ -59,10 +59,10 @@ public class EntityAnimator {
             addIfNotPresent(e);
             return getRightImage(e);
         case POWER_UP :
-            if (!((PowerUp) e).isActivated()) {
-                return loader.getPowerUpImages().get(new Pair<>(e.getID(), ((PowerUp) e).getType())).get(0);
+            if (!((PowerUpImpl) e).isActivated()) {
+                return loader.getPowerUpImages().get(new Pair<>(e.getID(), ((PowerUpImpl) e).getType())).get(0);
             } else {
-                if (((PowerUp) e).getType() != PowerUpType.HEALTH_RECOVERY && ((PowerUp) e).getType() != PowerUpType.NUKE && ((PowerUp) e).getType() != PowerUpType.SHIELD) {
+                if (((PowerUpImpl) e).getType() != PowerUpType.HEALTH_RECOVERY && ((PowerUpImpl) e).getType() != PowerUpType.NUKE && ((PowerUpImpl) e).getType() != PowerUpType.SHIELD) {
                     addIfNotPresent(e);
                     return getRightImage(e);
                 }
@@ -74,7 +74,7 @@ public class EntityAnimator {
     }
 
     private void removeUnusedEntities() {
-        final List<Entity> unusedEntities = this.animations.keySet().stream().filter(e -> e.isDead()).collect(Collectors.toList());
+        final List<GameObject> unusedEntities = this.animations.keySet().stream().filter(e -> e.isDead()).collect(Collectors.toList());
         unusedEntities.forEach(e -> {
             this.animations.remove(e);
             this.currentImage.remove(e);
@@ -82,7 +82,7 @@ public class EntityAnimator {
         });
     }
 
-    private Image getRightImage(final Entity entity) {
+    private Image getRightImage(final GameObject entity) {
         final TimedEntity tEntity = (TimedEntity) entity;
         final int oldTime = timeOfLastImage.get(tEntity);
         final int currentTime = tEntity.getTimeLeft();
@@ -93,12 +93,12 @@ public class EntityAnimator {
         return animations.get(tEntity).get(currentImage.get(tEntity));
     }
 
-    private void addIfNotPresent(final Entity entity) {
+    private void addIfNotPresent(final GameObject entity) {
         if (!this.animations.containsKey(entity)) {
             switch (entity.getID()) {
             case POWER_UP : 
-                this.animations.put(entity, loader.getPowerUpAnimations().get(new Pair<>(entity.getID(), ((PowerUp) entity).getType())));
-                this.timeOfLastImage.put(entity, ((PowerUp) entity).getTimeLeft());
+                this.animations.put(entity, loader.getPowerUpAnimations().get(new Pair<>(entity.getID(), ((PowerUpImpl) entity).getType())));
+                this.timeOfLastImage.put(entity, ((PowerUpImpl) entity).getTimeLeft());
                 break;
             case EFFECT :
                 this.animations.put(entity, loader.getSpecialEffectsAnimations().get(new Pair<>(entity.getID(), ((SpecialEffect) entity).getType())));
