@@ -22,6 +22,7 @@ public class BossEnemy extends AbstractEnemy {
     private boolean done;
     private DirEnemy dir;
     private GameImpl game;
+
     /**
      * Classic constructor for {@link BossEnemy}.
      * @param game {@link GameImpl}.

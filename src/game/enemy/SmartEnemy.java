@@ -4,7 +4,6 @@ import game.Entity;
 import game.GameImpl;
 import game.ID;
 import utilities.Pair;
-import view.ViewImpl;
 
 /**
  * Class to create smart enemy {@linkSmartEnemy} extends the abstract class {@link AbstractEnemy}.
@@ -21,6 +20,7 @@ public class SmartEnemy extends AbstractEnemy {
     private int shotgun = 0;
     private int life = 3;
     private DirEnemy dir;
+
     /**
      * Classic Constructor of {@link SmartEnemy}.
      * @param game {@link GameImpl}.

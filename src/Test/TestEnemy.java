@@ -2,15 +2,18 @@ package test;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNotSame;
-import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import game.GameImpl;
 import game.GameMode;
 import game.ID;
 import game.Player;
-import game.enemy.*;
+import game.enemy.SmartEnemy;
+import game.enemy.FastEnemy;
+import game.enemy.BasicEnemy;
+import game.enemy.BigEnemy;
+import game.enemy.BossEnemy;
+import game.enemy.AbstractEnemy;
 import utilities.Pair;
 
 /**

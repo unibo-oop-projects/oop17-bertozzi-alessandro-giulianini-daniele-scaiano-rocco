@@ -26,6 +26,7 @@ public class BasicEnemy extends AbstractEnemy {
     private int count = 0;
     private boolean done;
     private DirEnemy dir;
+
     /**
      * Classic constructor for {@link BasicEnemy}.
      * @param game {@link GameImpl}.

@@ -24,6 +24,7 @@ public class BigEnemy extends AbstractEnemy {
     private int life = 8;
     private boolean done;
     private DirEnemy dir;
+
     /**
      * Classic constructor for {@link BigEnemy}.
      * @param game {@link GameImpl}.
