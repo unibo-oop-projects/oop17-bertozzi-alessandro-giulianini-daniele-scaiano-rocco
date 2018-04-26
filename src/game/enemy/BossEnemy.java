@@ -16,7 +16,7 @@ public class BossEnemy extends AbstractEnemy {
     private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 3;
     private static final ID MYID = ID.BOSS_ENEMY;
     private static final int VEL = 1;
-    private static final int TIMESHOT = 125;
+    private static final int TIMESHOT = 75;
     private int shotgun = 0;
     private int life = 0;
     private boolean done;

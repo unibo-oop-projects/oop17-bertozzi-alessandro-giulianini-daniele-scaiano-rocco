@@ -70,6 +70,7 @@ public class Shoot extends Entity implements InterfaceShoot {
     @Override
     public void update() {
         whichVelocity();
+        setVelocity(vel.getX(), vel.getY());
         this.setPosition(new Pair<Integer, Integer>(this.getPosition().getX() + vel.getX(), this.getPosition().getY() + vel.getY()));
         setHitbox(new Rectangle(this.getPosition().getX() - (HIT / 2), this.getPosition().getY() - (HIT / 2), HIT, HIT));
         if (this.getPosition().getY() >= GameImpl.GAMEAREA_HEIGHT || this.getPosition().getY() < 0 || this.getPosition().getX() >= GameImpl.GAMEAREA_WIDTH || this.getPosition().getX() < 0) {
@@ -82,5 +83,13 @@ public class Shoot extends Entity implements InterfaceShoot {
     @Override
     public void collide(final Entity entity) {
         this.setDead();
+    }
+    /**
+     * @Override method of {@link InterfaceShoot}.
+     * @param dir {@link DirEnemy}.
+     */
+    @Override
+    public void setDir(final DirEnemy dir) {
+        this.dir = dir;
     }
 }
