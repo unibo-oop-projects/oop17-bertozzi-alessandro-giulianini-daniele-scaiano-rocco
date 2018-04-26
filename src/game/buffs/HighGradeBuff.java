@@ -5,10 +5,10 @@ package game.buffs;
  */
 public final class HighGradeBuff implements BuffingStrategy {
 
-    private static final int MULTIPLIER = 2;
+    private static final double MULTIPLIER = 5;
 
     @Override
     public int multiplyEffect(final int effect) {
-        return effect * MULTIPLIER;
+        return (int) (effect * MULTIPLIER);
     }
 }

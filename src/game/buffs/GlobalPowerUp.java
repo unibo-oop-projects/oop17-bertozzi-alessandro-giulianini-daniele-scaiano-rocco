@@ -27,7 +27,7 @@ public final class GlobalPowerUp extends PowerUpImpl {
     @Override
     protected void applyEffect() {
         if (this.getType().equals(PowerUpType.NUKE)) {
-            this.game.setNuke();
+            this.game.getEnemies().get().forEach(e -> e.setDead());
         } else {
             this.game.setFreeze();
         }
@@ -44,9 +44,6 @@ public final class GlobalPowerUp extends PowerUpImpl {
     public void reset() {
         if (this.getType().equals(PowerUpType.FREEZE)) {
             this.game.setFreeze();
-        } else {
-            this.game.setNuke();
-            this.game.getEnemies().get().forEach(e -> e.setDead());
         }
     }
 
