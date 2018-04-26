@@ -18,14 +18,17 @@ import javax.swing.text.StyleConstants;
 
 import view.MenuPanel.MenuType;
 
+/**
+ * 
+ */
 public class HighScoresPanel extends GamePanel {
 
     private static final long serialVersionUID = 1L;
-    public static final String title = "HighScoresScreen";
+    public static final String TITLE = "HighScoresScreen";
     private final JTextPane jt = new JTextPane();
 
     public HighScoresPanel(final View view) {
-        super(view, HighScoresPanel.title);
+        super(view, HighScoresPanel.TITLE);
 
         jt.setEditable(false);
 
@@ -65,6 +68,6 @@ public class HighScoresPanel extends GamePanel {
     @Override
     public void display() {
         this.updateHighScorePanel();
-        this.getView().switchWindow(this, HighScoresPanel.title);
+        this.getView().switchWindow(this, HighScoresPanel.TITLE);
     }
 }
