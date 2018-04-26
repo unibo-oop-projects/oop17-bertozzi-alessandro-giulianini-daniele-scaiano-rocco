@@ -2,6 +2,7 @@ package controller;
 
 import javax.swing.SwingUtilities;
 
+import utilities.FontLoader;
 import utilities.ImageLoader;
 import view.View;
 import view.ViewImpl;
@@ -20,6 +21,7 @@ public final class Launcher {
      */
     public static void main(final String[] args) {
         ImageLoader.getLoader().findImages();
+        FontLoader.loadFont();
         final Controller controller = new ControllerImpl();
         final View view = new ViewImpl(controller);
         controller.setView(view);

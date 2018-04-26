@@ -28,7 +28,7 @@ abstract public class GamePanel extends JPanel {
         super();
         this.view = view;
         this.title = title;
-        this.loadFont();
+//        this.loadFont();
     }
 
     public void display() { //title is identifier for CardLayout
