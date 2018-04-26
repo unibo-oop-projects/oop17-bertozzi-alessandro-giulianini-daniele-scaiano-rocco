@@ -58,8 +58,8 @@ public class HighScoresPanel extends GamePanel {
     }
 
     private void updateHighScorePanel() {
-        this.jt.setText(this.getView().getController().getHighscoreManager().getHighscores().stream()
-                                                                                            .collect(Collectors.joining("\n"))); 
+        this.getView().getObserver().notify(this, ViewState.HIGHSCORES);
+        this.jt.setText(this.getHighscores().stream().collect(Collectors.joining("\n"))); 
     }
 
     @Override

@@ -43,7 +43,7 @@ public class MenuPanel extends GamePanel {
 
         if (this.type == MenuType.Pause) {
             this.prepareButton("Back To Game", this).addActionListener(e -> {
-                this.getView().getController().resumeGameLoop();
+                this.getView().getObserver().notify(this, ViewState.RESUME);
             });
         }
         this.prepareButton("New Game", this).addActionListener(e -> {
@@ -57,7 +57,7 @@ public class MenuPanel extends GamePanel {
         });
         this.prepareButton("Close", this).addActionListener(e -> {
             if (this.type == MenuType.Pause) {
-                this.getView().getController().abortGameLoop();
+                this.getView().getObserver().notify(this, ViewState.ABORT);
                 //new EndScreen().display();
             }
             Runtime.getRuntime().exit(0);        //System.exit(0);
