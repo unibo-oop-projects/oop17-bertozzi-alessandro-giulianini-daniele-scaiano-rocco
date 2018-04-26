@@ -169,7 +169,7 @@ public abstract class ObstacleDecorator extends Obstacle {
      * Class that model obstacles with a limited range of time before being removed from the game area (dying).
      */
     public static final class ArmouredObstacle extends ObstacleDecorator {
-        private static final int ARMOUR_INITIAL_LIFE = 500;
+        private static final int ARMOUR_INITIAL_LIFE = 2;
         private int armourLife;
         /**
          * creates a {@link TimeLimitedObstacle} instance.
