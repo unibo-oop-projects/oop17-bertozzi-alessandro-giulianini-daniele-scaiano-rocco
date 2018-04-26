@@ -38,11 +38,8 @@ public abstract class Entity implements GameObject {
     @Override
     public abstract void update();
 
-    /**
-     * Notifies this entity that it's colliding with another entity.
-     * @param entity the entity this entity is colliding with
-     */
-    public abstract void collide(Entity entity);
+    @Override
+    public abstract void collide(GameObject entity);
 
     /**{@link game.GameObject#isDead()}. */
     @Override
@@ -67,6 +64,12 @@ public abstract class Entity implements GameObject {
         return this.position;
     }
 
+    /**{@link game.GameObject#getVelocity()}. */
+    @Override
+    public Pair<Integer, Integer> getVelocity() {
+        return this.velocity;
+    }
+
     @Override
     public final void setPosition(final Pair<Integer, Integer> position) {
         this.position = position;
@@ -87,13 +90,6 @@ public abstract class Entity implements GameObject {
     @Override
     public void setHitbox(final Rectangle hitbox) {
         this.hitbox = hitbox;
-    }
-
-    /**
-     * @return the current velocity
-     */
-    public Pair<Integer, Integer> getVelocity() {
-        return this.velocity;
     }
  
     /**

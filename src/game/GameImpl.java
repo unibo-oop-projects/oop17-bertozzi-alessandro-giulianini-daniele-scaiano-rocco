@@ -189,8 +189,8 @@ public final class GameImpl implements Game {
     }
 
     @Override
-    public List<Entity> getEntities() {
-        final List<Entity> temp = new LinkedList<>();
+    public List<GameObject> getEntities() {
+        final List<GameObject> temp = new LinkedList<>();
         temp.add(this.player1);
         if (this.player2.isPresent()) {
             temp.add(this.player2.get());

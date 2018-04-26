@@ -11,7 +11,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import controller.Controller;
-import game.Entity;
+import game.GameObject;
 import view.MenuPanel.MenuType;
 
 /**
@@ -57,7 +57,7 @@ public final class ViewImpl extends JFrame implements View {
     }
 
     @Override
-    public void draw(final List<Entity> gameEntities, final int score, final int level) {
+    public void draw(final List<GameObject> gameEntities, final int score, final int level) {
         final GameWindow window =  (GameWindow) Arrays.stream(this.mainPanel.getComponents())
                                                          .filter(comp -> comp.isVisible())
                                                          .findFirst()

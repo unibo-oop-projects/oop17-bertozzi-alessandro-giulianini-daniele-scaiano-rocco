@@ -1,6 +1,7 @@
 package game.obstacles;
 
 import game.Entity;
+import game.GameObject;
 import game.ID;
 import utilities.Pair;
 
@@ -63,7 +64,7 @@ public abstract class Obstacle extends Entity {
          * @param entity the entity which this obstacle is colliding with.
          */
         @Override
-        public void collide(final Entity entity) { //L'effetto della collisione sul player è gestito nella classe del Player.
+        public void collide(final GameObject entity) { //L'effetto della collisione sul player è gestito nella classe del Player.
             this.life--;
             if (this.life <= 0) {
                 this.setDead();

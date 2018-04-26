@@ -3,6 +3,7 @@ package game.enemy;
 import java.awt.Rectangle;
 import game.Entity;
 import game.GameImpl;
+import game.GameObject;
 import game.ID;
 import utilities.Pair;
 
@@ -81,7 +82,7 @@ public class Shoot extends Entity implements InterfaceShoot {
      * @Overide method of {@link Entity}.
      */
     @Override
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
         this.setDead();
     }
     /**

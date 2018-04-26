@@ -67,8 +67,8 @@ public final class PowerUpSpawner {
      */
     private Pair<Integer, Integer> generateRandomPosition() {
         final Random random = new Random();
-        final int xPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_WIDTH), 0 + PowerUp.WIDTH / 2, GameImpl.GAMEAREA_WIDTH - PowerUp.WIDTH / 2);
-        final int yPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_HEIGHT), 0 + PowerUp.HEIGHT / 2, GameImpl.GAMEAREA_HEIGHT - PowerUp.HEIGHT / 2);
+        final int xPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_WIDTH), 0 + PowerUpImpl.WIDTH / 2, GameImpl.GAMEAREA_WIDTH - PowerUpImpl.WIDTH / 2);
+        final int yPosition = Clamp.clamp(random.nextInt(GameImpl.GAMEAREA_HEIGHT), 0 + PowerUpImpl.HEIGHT / 2, GameImpl.GAMEAREA_HEIGHT - PowerUpImpl.HEIGHT / 2);
         return new Pair<Integer, Integer>(xPosition, yPosition);
     }
 

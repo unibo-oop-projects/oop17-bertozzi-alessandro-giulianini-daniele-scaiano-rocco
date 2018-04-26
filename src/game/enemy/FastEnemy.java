@@ -2,8 +2,8 @@ package game.enemy;
 
 import java.util.Random;
 
-import game.Entity;
 import game.GameImpl;
+import game.GameObject;
 import game.ID;
 import utilities.Pair;
 
@@ -94,7 +94,7 @@ public class FastEnemy extends AbstractEnemy {
      * @param entity {@link Entity}.
      */
     @Override
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
         switch (entity.getID()) {
         case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
             break;

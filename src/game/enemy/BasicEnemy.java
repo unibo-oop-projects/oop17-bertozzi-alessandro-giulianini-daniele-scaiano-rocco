@@ -2,8 +2,8 @@ package game.enemy;
 
 import java.util.Random;
 
-import game.Entity;
 import game.GameImpl;
+import game.GameObject;
 import game.ID;
 import utilities.Pair;
 
@@ -21,9 +21,9 @@ public class BasicEnemy extends AbstractEnemy {
     private static final int CMOVIM = 250;
     private final GameImpl game;
     private final Random ran;
-    private int shotgun = 0;
+    private int shotgun;
     private int life = 3;
-    private int count = 0;
+    private int count;
     private boolean done;
     private DirEnemy dir;
 
@@ -93,10 +93,10 @@ public class BasicEnemy extends AbstractEnemy {
     }
     /**
      * @Override method of {@link Entity}.
-     * @param entity {@link Entity}.
+     * @param entity {@link GameObject}.
      */
     @Override
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
         switch (entity.getID()) {
         case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
             break;

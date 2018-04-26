@@ -56,7 +56,7 @@ public final class SpecialEffect extends TimedEntity {
     }
 
     @Override
-    public void collide(final Entity entity) {
+    public void collide(final GameObject entity) {
     }
 
     /**

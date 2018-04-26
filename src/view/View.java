@@ -5,7 +5,7 @@ import java.util.List;
 import javax.swing.JPanel;
 
 import controller.Controller;
-import game.Entity;
+import game.GameObject;
 
 /**
  * The basic methods needed by the view to communicate with the controller.
@@ -22,7 +22,7 @@ public interface View {
      * @param score the current score
      * @param level the current level
      */
-    void draw(List<Entity> list, int score, int level);
+    void draw(List<GameObject> list, int score, int level);
 
     /**
      * @return the controller bound to the view

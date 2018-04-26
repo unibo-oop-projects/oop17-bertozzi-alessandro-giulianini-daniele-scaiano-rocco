@@ -12,9 +12,9 @@ import java.util.stream.Collectors;
 import javax.swing.JPanel;
 
 import controller.KeyInput;
-import game.Entity;
 import game.GameImpl;
 import game.GameMode;
+import game.GameObject;
 import game.ID;
 import game.Player;
 import utilities.Pair;
@@ -31,7 +31,7 @@ public final class GameWindow extends JPanel {
     private final HeadUpDisplay hud;
     private final BackgroundAnimator bgAnimator;
     private final EntityAnimator entAnimator;
-    private final List<Pair<Entity, Image>> entities;
+    private final List<Pair<GameObject, Image>> entities;
     private double widthProportion;
     private double heightProportion;
 
@@ -64,7 +64,7 @@ public final class GameWindow extends JPanel {
      * @param score the current score
      * @param level the current level
      */
-    public void render(final List<Entity> gameEntities, final int score, final int level) {
+    public void render(final List<GameObject> gameEntities, final int score, final int level) {
         this.setFocusIfNotPresent();
         this.entities.clear();
         widthProportion = (double) this.getWidth() / (double) GameImpl.GAMEAREA_WIDTH;

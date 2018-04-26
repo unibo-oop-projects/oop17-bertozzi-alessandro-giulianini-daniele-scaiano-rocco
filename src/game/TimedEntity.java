@@ -40,5 +40,5 @@ public abstract class TimedEntity extends Entity implements Timer {
     public abstract void update();
 
     @Override
-    public abstract void collide(Entity entity);
+    public abstract void collide(GameObject entity);
 }
