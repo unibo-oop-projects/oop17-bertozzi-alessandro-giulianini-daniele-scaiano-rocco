@@ -34,10 +34,7 @@ public final class PlayerPowerUp extends PowerUpImpl {
         if (this.getType().equals(PowerUpType.HEALTH_RECOVERY)) {
             player.setHealth(Clamp.clamp(player.getHealth() + this.strategy.multiplyEffect(STANDARD_HEALTH_RECOVERY), 0, 100));
         } else if (this.getType().equals(PowerUpType.SPEED_BOOST)) {
-            final int velocityX = player.getVelocity().getX();
-            final int velocityY = player.getVelocity().getY();
-            player.setVelocity(velocityX == 0 ? 0 : velocityX + this.strategy.multiplyEffect(STANDARD_SPEED_BOOST),
-                    velocityY == 0 ? 0 : velocityY + this.strategy.multiplyEffect(STANDARD_SPEED_BOOST));
+            player.setVelocity(player.getVelocity().getX() * STANDARD_SPEED_BOOST, player.getVelocity().getY() * STANDARD_SPEED_BOOST);
         } else if (this.getType().equals(PowerUpType.FIRE_RATE_BOOST)) {
             player.setShotCD(player.getShotCD() - this.strategy.multiplyEffect(STANDARD_FIRE_RATE_BOOST));
         } else {
