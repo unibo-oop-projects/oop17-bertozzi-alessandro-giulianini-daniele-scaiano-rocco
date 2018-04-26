@@ -55,7 +55,7 @@ public abstract class GamePanel extends JPanel {
     }
 
     /**
-     * {@inheritDoc}. This method is overridden in order to draw the background image of all the panels.
+     * {@inheritDoc}. This method is overridden in order to draw the background image of all this subclasses panels.
      */
     @Override
     protected void paintComponent(final Graphics g) { //to draw backGround
