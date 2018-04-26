@@ -63,7 +63,7 @@ public final class ImageLoader {
      */
     public void findImages() {
                 URL imgURL = ImageLoader.class.getResource("/menuBackground.jpg");
-                this.backgroundImages.put(MenuPanel.title, loadSingleImage(imgURL));
+                this.backgroundImages.put(MenuPanel.TITLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/1stShip.png");
                 this.entityImages.put(ID.PLAYER, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/2ndShip.png");

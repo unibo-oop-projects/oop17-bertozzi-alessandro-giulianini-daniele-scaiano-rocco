@@ -50,7 +50,7 @@ public class HighScoresPanel extends GamePanel {
 
         jt.setOpaque(true);
         this.prepareButton("Back", this).addActionListener(e -> {
-            this.getView().switchWindow(this, MenuPanel.title);
+            this.getView().switchWindow(this, MenuPanel.TITLE);
         });
 
         this.add(Box.createVerticalGlue());

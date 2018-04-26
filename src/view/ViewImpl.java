@@ -50,7 +50,7 @@ public final class ViewImpl extends JFrame implements View {
         this.mainPanel = new JPanel(cards);
         this.mainPanel.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.add(mainPanel);
-        this.switchWindow(new MenuPanel(this, MenuType.Start), MenuPanel.title);
+        this.switchWindow(new MenuPanel(this, MenuType.Start), MenuPanel.TITLE);
         this.pack();
         this.setLocationRelativeTo(null);
     }
@@ -91,7 +91,7 @@ public final class ViewImpl extends JFrame implements View {
     @Override
     public void resetToMenu() {
         Arrays.stream(this.mainPanel.getComponents()).skip(1).forEach(p -> this.mainPanel.remove(p));
-        this.currentCards.removeIf(s -> !s.equals(MenuPanel.title));
+        this.currentCards.removeIf(s -> !s.equals(MenuPanel.TITLE));
     }
 
     @Override

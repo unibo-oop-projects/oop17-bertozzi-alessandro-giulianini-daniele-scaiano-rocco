@@ -18,7 +18,7 @@ public abstract class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
     private final View view;
     private final String title;
-    private final BackgroundAnimator animator = new BackgroundAnimator(MenuPanel.title);
+    private final BackgroundAnimator animator = new BackgroundAnimator(MenuPanel.TITLE);
     private final List<String> highscores;
 
     //package private should be better

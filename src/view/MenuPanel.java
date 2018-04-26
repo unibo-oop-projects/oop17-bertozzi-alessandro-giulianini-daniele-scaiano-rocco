@@ -17,14 +17,14 @@ public class MenuPanel extends GamePanel {
     private final GamePanel selectionPlayerScreen;
     private final GamePanel highScoresScreen;
     private final MenuType type;
-    public static final String title = "Menu";
+    public static final String TITLE = "Menu";
 
     enum MenuType {
         Start, Pause;
     }
 
     public MenuPanel(final View view, final MenuType type) {
-        super(view, MenuPanel.title);
+        super(view, MenuPanel.TITLE);
         this.type = type;
         this.selectionPlayerScreen = new SelectionPlayerPanel(view);
         this.highScoresScreen = new HighScoresPanel(view);
