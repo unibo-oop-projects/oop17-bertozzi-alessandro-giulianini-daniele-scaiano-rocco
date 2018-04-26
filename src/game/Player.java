@@ -12,7 +12,7 @@ import utilities.Pair;
  */
 public class Player extends Entity {
 
-    private static final int DAMAGE_MULTIPLIER = 5;
+    private static final int DAMAGE_MULTIPLIER = 2;
     private static final int SHOT_DAMAGE = 5;
 //    private static final int WIDTH = ViewImpl.SCREEN_WIDTH / 20;
 //    private static final int HEIGHT = WIDTH  + WIDTH / 100;

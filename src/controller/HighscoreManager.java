@@ -1,7 +1,9 @@
 package controller;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,28 +17,24 @@ import java.util.Collections;
 public class HighscoreManager {
 
     private static final int LAST_HIGHSCORE_INDEX = 9;
-    private static final String FILE_NAME = "/Highscores.txt";
+    private static final String HOME = System.getProperty("user.home");
+    private static final String SEPARATOR = File.separator;
+    private static final String FILE_NAME = HOME + SEPARATOR + "Highscores.txt";
     private ArrayList<Integer> highscores = new ArrayList<Integer>();
 
     /**
      * reads the file and loads the highscore list.
      */
     private void readFile() {
-        InputStream is = null;
-        InputStreamReader isr = null;
         BufferedReader br = null;
         String s;
         highscores.clear();
         try {
-            is = this.getClass().getResourceAsStream(FILE_NAME);
-            isr = new InputStreamReader(is);
-            br = new BufferedReader(isr);
+            br = new BufferedReader(new FileReader(new File(FILE_NAME)));
             while ((s = br.readLine()) != null) {
                 highscores.add(Integer.parseInt(s));
             }
             br.close();
-            isr.close();
-            is.close();
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -47,7 +45,7 @@ public class HighscoreManager {
      * @param score 
      */
     public void checkHighscores(final int score) {
-        FileWriter fw = null;
+        BufferedWriter bw = null;
         readFile();
         boolean newHighscoreFound = false;
         File file = new File(FILE_NAME);
@@ -64,15 +62,13 @@ public class HighscoreManager {
             for (int i : highscores) {
                 System.out.println(i);
             }
-            if (file.delete()) {
-                System.out.println("file has been deleted.");
-            }
             try {
-                fw = new FileWriter(new File(FILE_NAME));
+                bw = new BufferedWriter(new FileWriter(new File(FILE_NAME)));
                 for (int i = 0; i < highscores.size(); i++) {
-                    fw.write(Integer.toString(highscores.get(i)));
+                    bw.write(Integer.toString(highscores.get(i)));
+                    bw.newLine();
                 }
-                fw.close();
+                bw.close();
             } catch (IOException ex1) {
                     System.out.printf("ERROR writing score to file: %s\n", ex1);
                     }
@@ -85,6 +81,15 @@ public class HighscoreManager {
      */
     public ArrayList<String> getHighscores() {
         ArrayList<String> toBeReturned = new ArrayList<>();
+        File file = new File(FILE_NAME);
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+                initializeHighscores();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
         try {
             highscores.clear();
             readFile();
@@ -97,5 +102,19 @@ public class HighscoreManager {
             System.out.println("There you have your highscores.");
         }
         return toBeReturned;
+    }
+
+    private void initializeHighscores() {
+        BufferedWriter bw = null;
+        try {
+            bw = new BufferedWriter(new FileWriter(new File(FILE_NAME)));
+            for (int i = 0; i < 10; i++) {
+                bw.write(Integer.toString(0));
+                bw.newLine();
+            }
+            bw.close();
+        } catch (IOException ex1) {
+                System.out.printf("ERROR writing score to file: %s\n", ex1);
+        }
     }
 }

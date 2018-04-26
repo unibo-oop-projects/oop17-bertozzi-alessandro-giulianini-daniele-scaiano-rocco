@@ -21,7 +21,7 @@ import utilities.Pair;
 /**
  * Miscellaneous tests for ImageLoader and PowerUps.
  */
-public class Test {
+public class TestPowerUp {
 
     private static final int EXPECTED_X = 5;
     private static final int EXPECTED_Y = 9;
