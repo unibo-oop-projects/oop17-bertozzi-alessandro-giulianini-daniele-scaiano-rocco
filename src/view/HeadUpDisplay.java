@@ -10,6 +10,18 @@ import game.Player;
  * Head-up-display.
  */
 public abstract class HeadUpDisplay extends JPanel {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -6087089490408447208L;
+    /**
+     * Max value for a RGB color.
+     */
+    public static final int MAX_RGB_VALUE = 255;
+    /**
+     * Font proportions.
+     */
+    public static final int FONT_PROPORTION = 25;
 
     /**
      * Render the display.

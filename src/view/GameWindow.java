@@ -24,6 +24,11 @@ import utilities.Pair;
  */
 public final class GameWindow extends JPanel {
     /**
+     * 
+     */
+    private static final long serialVersionUID = 5598583322994584807L;
+
+    /**
      * An identifier for the panel.
      */
     public static final String TITLE = "Game";
@@ -40,6 +45,7 @@ public final class GameWindow extends JPanel {
      * @param input the class that will catch the input from keyboard
      */
     public GameWindow(final GameMode mode, final KeyInput input) {
+        super();
         this.setLayout(new BorderLayout());
         this.bgAnimator = new BackgroundAnimator(GameWindow.TITLE);
         this.entAnimator = new EntityAnimator();

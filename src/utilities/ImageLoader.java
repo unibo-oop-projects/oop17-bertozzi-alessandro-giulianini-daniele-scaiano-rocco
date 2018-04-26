@@ -139,7 +139,6 @@ public final class ImageLoader {
         final int height;
         final int rows;
         final int cols;
-        System.out.println(url.toString());
         if (url.toString().endsWith("explosion.png")) {
             width = 100;
             height = 100;
