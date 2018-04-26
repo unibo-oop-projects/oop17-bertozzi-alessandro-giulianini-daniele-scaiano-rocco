@@ -19,8 +19,10 @@ import game.Player;
  * It displays health-bar, score and level in singlePlayer mode.
  */
 public final class SinglePlayerDisplay extends HeadUpDisplay {
- 
-    private static final int FONT_PROPORTION = 25;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -3360241022702503568L;
     private final JProgressBar pBar;
     private final JTextField score;
     private final JTextField level;
@@ -29,6 +31,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
      *
      */
     public SinglePlayerDisplay() {
+        super();
         final GroupLayout group = new GroupLayout(this);
         this.setLayout(group);
         this.setOpaque(false);
@@ -65,7 +68,8 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
             this.pBar.setForeground(Color.BLUE);
         } else {
             this.pBar.setValue(entity.get(0).getHealth());
-            this.pBar.setForeground(new Color((255 * (100 - this.pBar.getValue()))/100, 255 * this.pBar.getValue()/100, 0));
+            this.pBar.setForeground(new Color((HeadUpDisplay.MAX_RGB_VALUE * (100 - this.pBar.getValue())) / 100, 
+                    HeadUpDisplay.MAX_RGB_VALUE * this.pBar.getValue() / 100, 0));
         }
     }
 
@@ -74,7 +78,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
      */
     private JTextField setTextFieldProperties() {
         final JTextField text = new JTextField(10);
-        text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / FONT_PROPORTION));
+        text.setFont(new Font("arial", 2, ViewImpl.SCREEN_HEIGHT / HeadUpDisplay.FONT_PROPORTION));
         text.setEditable(false);
         text.setBorder(BorderFactory.createEmptyBorder());
         text.setOpaque(false);
@@ -86,7 +90,7 @@ public final class SinglePlayerDisplay extends HeadUpDisplay {
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        score.setFont(new Font("arial", 2, this.getParent().getHeight() / FONT_PROPORTION));
-        level.setFont(new Font("arial", 2, this.getParent().getHeight() / FONT_PROPORTION));
+        score.setFont(new Font("arial", 2, this.getParent().getHeight() / HeadUpDisplay.FONT_PROPORTION));
+        level.setFont(new Font("arial", 2, this.getParent().getHeight() / HeadUpDisplay.FONT_PROPORTION));
     }
 }

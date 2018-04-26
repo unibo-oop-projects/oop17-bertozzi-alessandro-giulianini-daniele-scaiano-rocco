@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
+import java.util.Collections;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -16,7 +18,8 @@ public abstract class GamePanel extends JPanel {
     private static final long serialVersionUID = 1L;
     private final View view;
     private final String title;
-    private final BackgroundAnimator animator = new BackgroundAnimator("Menu");
+    private final BackgroundAnimator animator = new BackgroundAnimator(MenuPanel.title);
+    private final List<String> highscores;
 
     //package private should be better
     /**Size of the Button based to the actual dimension of the screen.*/
@@ -28,6 +31,7 @@ public abstract class GamePanel extends JPanel {
      * @param title identifier for CardLayout.*/
     public GamePanel(final View view, final String title) {
         super();
+        this.highscores = Collections.emptyList();
         this.view = view;
         this.title = title;
     }
@@ -68,17 +72,19 @@ public abstract class GamePanel extends JPanel {
     protected View getView() {
         return this.view;
     }
-//
-//    private void loadFont() {   //to change and put in a static class
-//        final GraphicsEnvironment gE = GraphicsEnvironment.getLocalGraphicsEnvironment();
-//        try {
-////            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("res/bgothm.ttf")));
-//            //col JAR cambia così:
-//            final InputStream is = ImageLoader.class.getResourceAsStream("/bgothm.ttf");
-//            gE.registerFont(Font.createFont(Font.TRUETYPE_FONT, is));
-//        } catch (FontFormatException | IOException e1) {
-//            System.out.println("Error loading font" + e1);
-//        }
-//    }
 
+    /**
+     * @return the list of highscores
+     */
+    public List<String> getHighscores() {
+        return Collections.unmodifiableList(this.highscores);
+    }
+
+    /**
+     * @param highscores the new list of highscores
+     */
+    public void setHighscores(final List<String> highscores) {
+        this.highscores.clear();
+        this.highscores.addAll(highscores);
+    }
 }

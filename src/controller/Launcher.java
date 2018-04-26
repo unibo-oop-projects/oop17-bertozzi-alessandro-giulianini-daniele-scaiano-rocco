@@ -23,8 +23,9 @@ public final class Launcher {
         ImageLoader.getLoader().findImages();
         FontLoader.loadFont();
         final Controller controller = new ControllerImpl();
-        final View view = new ViewImpl(controller);
+        final View view = new ViewImpl();
         controller.setView(view);
+        view.attach(controller);
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 view.start();

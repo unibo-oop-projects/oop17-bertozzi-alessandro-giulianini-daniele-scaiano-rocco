@@ -23,9 +23,21 @@ import game.GameMode;
  */
 public final class EndScreen extends JPanel {
     /**
+     * 
+     */
+    private static final long serialVersionUID = 5230663505241169614L;
+
+    /**
      * A string identifying this panel.
      */
     public static final String TITLE = "End Screen";
+    private static final int BACK_TO_MENU_PROPORTION = 15;
+    private static final int TEXT_PROPORTION = 20;
+    private static final int ROWS = 6;
+    private static final int COLS = 5;
+    private static final int FIRST_BUTTON_POSITION = 12;
+    private static final int SECOND_BUTTON_POSITION = 4;
+
     private static final List<String> NOT_USEFUL = Arrays.asList("You're not that good....", "Try again", 
             "Maybe next time you won't die so miserably", "Why you clicked here?", 
             "Wow, that was a good one.... if you were a monkey", "Looser");
@@ -41,6 +53,7 @@ public final class EndScreen extends JPanel {
      * @param view 
      */
     public EndScreen(final GameMode mode, final boolean player1Won, final int score, final View view) {
+        super();
         this.funnyText = generateRandomText();
         this.backToMenu = new JButton("Back");
         if (mode.equals(GameMode.MULTIPLAYER) && player1Won) {
@@ -58,22 +71,22 @@ public final class EndScreen extends JPanel {
         this.text.setBorder(BorderFactory.createEmptyBorder());
         this.text.setBackground(Color.BLACK);
         this.text.setForeground(Color.BLACK);
-        this.text.addActionListener(e -> JOptionPane.showMessageDialog(this, "You're not that good..."));
+        this.text.addActionListener(e -> JOptionPane.showMessageDialog(this, funnyText));
         this.text.setOpaque(false);
-        this.setLayout(new GridLayout(6, 5));
-        IntStream.range(0,12).forEach(i -> this.add(Box.createRigidArea(new Dimension(0,0))));
+        this.setLayout(new GridLayout(ROWS, COLS));
+        IntStream.range(0, FIRST_BUTTON_POSITION).forEach(i -> this.add(Box.createRigidArea(new Dimension(0, 0))));
         this.add(this.text);
-        IntStream.range(0,4).forEach(i -> this.add(Box.createRigidArea(new Dimension(0,0))));
+        IntStream.range(0, SECOND_BUTTON_POSITION).forEach(i -> this.add(Box.createRigidArea(new Dimension(0, 0))));
         this.add(backToMenu);
-        IntStream.range(0,12).forEach(i -> this.add(Box.createRigidArea(new Dimension(0,0))));
+        IntStream.range(0, FIRST_BUTTON_POSITION).forEach(i -> this.add(Box.createRigidArea(new Dimension(0, 0))));
         this.repaint();
     }
 
     @Override
     public void paintComponent(final Graphics g) {
         super.paintComponent(g);
-        this.backToMenu.setFont(new Font("arial", 2, this.getHeight() / 15));
-        this.text.setFont(new Font("arial", 2, this.getHeight() / 20));
+        this.backToMenu.setFont(new Font("arial", 2, this.getHeight() / BACK_TO_MENU_PROPORTION));
+        this.text.setFont(new Font("arial", 2, this.getHeight() / TEXT_PROPORTION));
         g.drawImage(bgAnimator.loadImage(), 0, 0, this.getWidth(), this.getHeight(), this);
     }
 
@@ -82,7 +95,7 @@ public final class EndScreen extends JPanel {
         if (random.nextInt(1000) == 4) {
             return SECRET;
         } else {
-            return NOT_USEFUL.get(random.nextInt(6));
+            return NOT_USEFUL.get(random.nextInt(NOT_USEFUL.size()));
         }
     }
 }

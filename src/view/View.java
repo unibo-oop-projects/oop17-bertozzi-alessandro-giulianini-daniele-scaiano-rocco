@@ -4,7 +4,7 @@ import java.util.List;
 
 import javax.swing.JPanel;
 
-import controller.Controller;
+import controller.ViewObserver;
 import game.GameObject;
 
 /**
@@ -27,7 +27,7 @@ public interface View {
     /**
      * @return the controller bound to the view
      */
-    Controller getController();
+    ViewObserver getObserver();
 
     /**
      * Switches the window to another one in the cardLayout.
@@ -41,4 +41,10 @@ public interface View {
      * Closes the game bringing the user back to the main menu.
      */
     void resetToMenu();
+
+    /**
+     * Attach the observer to the view.
+     * @param observer 
+     */
+    void attach(ViewObserver observer);
 }
