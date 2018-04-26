@@ -2,8 +2,6 @@ package game;
 
 import java.util.List;
 
-import controller.KeyInput;
-
 /**
  * The basic methods the game will need to work with controller and view.
  */
@@ -59,9 +57,4 @@ public interface Game {
      * @return whether the player1 won the game
      */
     boolean player1Won();
-
-    /**
-     * @param input the class able to catch input from keyboard
-     */
-    void setInput(KeyInput input);
 }

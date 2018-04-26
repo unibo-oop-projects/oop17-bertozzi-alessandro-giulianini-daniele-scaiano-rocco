@@ -5,6 +5,7 @@ import java.lang.reflect.InvocationTargetException;
 import javax.swing.SwingUtilities;
 
 import game.Game;
+import game.GameMode;
 import game.GameState;
 import view.EndScreen;
 import view.View;
@@ -25,16 +26,19 @@ public final class GameLoop implements Runnable {
     private final Game game;
     private final View view;
     private final HighscoreManager highscore;
+    private final KeyInput input;
 
     /**
      * @param game the model of the game
      * @param view the view of the game
      * @param highscore the highscoreManager
+     * @param input the class responsible for converting input into actions
      */
-    public GameLoop(final Game game, final View view, final HighscoreManager highscore) {
+    public GameLoop(final Game game, final View view, final HighscoreManager highscore, final KeyInput input) {
         this.game = game;
         this.view = view;
         this.highscore = highscore;
+        this.input = input;
         this.state = GameLoopState.READY;
     }
  
@@ -77,6 +81,7 @@ public final class GameLoop implements Runnable {
             delta += (now - lastTime) / NANOSECONDS_PER_FRAME;
             lastTime = now;
             while (delta >= 1) {
+                this.input.update();
                 this.game.update();
                 this.game.checkCollisions();
                 delta -= 1;
@@ -107,7 +112,9 @@ public final class GameLoop implements Runnable {
                 frames = 0;
             }
         }
-        this.highscore.checkHighscores(game.getScore());
+        if (this.game.getMode().equals(GameMode.SINGLEPLAYER)) {
+            this.highscore.checkHighscores(game.getScore());
+        }
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
                 public void run() {

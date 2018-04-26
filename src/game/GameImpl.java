@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import controller.KeyInput;
 import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
@@ -41,14 +40,12 @@ public final class GameImpl implements Game {
     private final Optional<List<Obstacle>> asteroids;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
-    private KeyInput input;
     private final InterfaceLevel level;
     private final Optional<List<Shoot>> shoots;
     private final List<PlayerPowerUp> playerPowerUps;
     private Optional<GlobalPowerUp> globalPowerUp;
     private int score;
     private boolean freeze;
-    private boolean nuke;
 
     /**
      * @param mode the gamemode chosen
@@ -78,22 +75,19 @@ public final class GameImpl implements Game {
 
     @Override
     public void update() {
-        if (!this.nuke) {
-            this.input.update();
-            this.playerPowerUps.forEach(pu -> pu.update());
-            this.player1.update();
-            if (this.mode.equals(GameMode.MULTIPLAYER)) {
-                this.player2.get().update();
-                this.level.nextLevelMulti();
-            }
-            if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
-                this.enemies.get().forEach(e -> e.update());
-                this.asteroids.get().forEach(a -> a.update());
-                this.shoots.get().forEach(s -> s.update());
-            }
-            this.bullets.forEach(b -> b.update());
-            this.effects.forEach(e -> e.update());
+        this.playerPowerUps.forEach(pu -> pu.update());
+        this.player1.update();
+        if (this.mode.equals(GameMode.MULTIPLAYER)) {
+            this.player2.get().update();
+            this.level.nextLevelMulti();
         }
+        if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
+            this.enemies.get().forEach(e -> e.update());
+            this.asteroids.get().forEach(a -> a.update());
+            this.shoots.get().forEach(s -> s.update());
+        }
+        this.bullets.forEach(b -> b.update());
+        this.effects.forEach(e -> e.update());
         if (this.mode.equals(GameMode.SINGLEPLAYER) && this.globalPowerUp.isPresent()) {
             this.globalPowerUp.get().update();
         }
@@ -103,7 +97,7 @@ public final class GameImpl implements Game {
      * Passing from a level to another.
      */
     public void nextLevel() {
-        if (this.effects.isEmpty() && this.enemies.isPresent() && this.enemies.get().isEmpty() && !this.nuke) {
+        if (this.effects.isEmpty() && this.enemies.isPresent() && this.enemies.get().isEmpty()) {
             this.score += (LEVEL_CLEARED * this.level.getLevel() * this.player1.getHealth() / 10);
             this.clearEntitiesLeft();
             this.level.nextLevelSingle();
@@ -300,17 +294,5 @@ public final class GameImpl implements Game {
      */
     public void setFreeze() {
         this.freeze = !this.freeze;
-    }
-
-    /**
-     * Sets or unsets nuke.
-     */
-    public void setNuke() {
-        this.nuke = !this.nuke;
-    }
-
-    @Override
-    public void setInput(final KeyInput input) {
-        this.input = input;
     }
 }
