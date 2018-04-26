@@ -165,6 +165,32 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
     }
 
+    /**
+     * Class that model obstacles with a limited range of time before being removed from the game area (dying).
+     */
+    public static final class ArmouredObstacle extends ObstacleDecorator {
+        private static final int ARMOUR_INITIAL_LIFE = 500;
+        private int armourLife;
+        /**
+         * creates a {@link TimeLimitedObstacle} instance.
+         * @param obstacle obstacle
+         */
+        public ArmouredObstacle(final Obstacle obstacle) {
+            super(obstacle, 
+                    obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
+                            :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
+                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_ENL_BNC_OBSTACLE : ID.TML_ENL_OBSTACLE);
+            this.armourLife = ARMOUR_INITIAL_LIFE;
+        }
+        @Override
+        public void collide(final GameObject entity) {
+            this.armourLife--;
+            if (this.armourLife <= 0) {
+                this.getDecorated().collide(entity);
+            }
+        }
+    }
+
 //
 //    public static final class CircularMovingVel extends ObstacleDecorator { //per fargli cambiare v bisogna assegnarlo solo ad un simple che non cambia la vlocità
 //        private double x=0;
