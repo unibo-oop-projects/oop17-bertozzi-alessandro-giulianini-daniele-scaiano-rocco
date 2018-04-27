@@ -16,12 +16,12 @@ public final class PlayerPowerUp extends PowerUpImpl {
     private final BuffingStrategy strategy;
 
     /**
-     * @param id 
-     * @param position 
-     * @param velocityX 
-     * @param velocityY 
-     * @param type 
-     * @param strategy the strategy used to calculate how powerful the powerUp needs to be
+     * @param id id of this powerUp.
+     * @param position position of this powerUp.
+     * @param velocityX velocity X of this powerUp.
+     * @param velocityY velocity Y of this powerUp.
+     * @param type type of this powerUp.
+     * @param strategy the strategy used to calculate how powerful the powerUp needs to be.
      */
     public PlayerPowerUp(final ID id, final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final PowerUpType type, final BuffingStrategy strategy) {
         super(id, position, velocityX, velocityY, type);

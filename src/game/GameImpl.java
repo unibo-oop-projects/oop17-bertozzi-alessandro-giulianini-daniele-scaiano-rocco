@@ -11,7 +11,7 @@ import game.SpecialEffect.SpecialEffectType;
 import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
 import game.enemy.AbstractEnemy;
-import game.enemy.Shoot;
+import game.enemy.Shot;
 import game.obstacles.Obstacle;
 
 /**
@@ -41,7 +41,7 @@ public final class GameImpl implements Game {
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private final InterfaceLevel level;
-    private final Optional<List<Shoot>> shoots;
+    private final Optional<List<Shot>> shots;
     private final List<PlayerPowerUp> playerPowerUps;
     private Optional<GlobalPowerUp> globalPowerUp;
     private int score;
@@ -64,10 +64,10 @@ public final class GameImpl implements Game {
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
             this.enemies = Optional.empty();
-            this.shoots = Optional.empty();
+            this.shots = Optional.empty();
         } else {
             this.player2 = Optional.empty();
-            this.shoots = Optional.of(new ArrayList<>());
+            this.shots = Optional.of(new ArrayList<>());
             this.enemies = Optional.of(new ArrayList<>());
         }
         this.level = new Level(this);
@@ -84,7 +84,7 @@ public final class GameImpl implements Game {
         if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
             this.enemies.get().forEach(e -> e.update());
             this.asteroids.get().forEach(a -> a.update());
-            this.shoots.get().forEach(s -> s.update());
+            this.shots.get().forEach(s -> s.update());
         }
         this.bullets.forEach(b -> b.update());
         this.effects.forEach(e -> e.update());
@@ -107,7 +107,7 @@ public final class GameImpl implements Game {
     private void clearEntitiesLeft() {
         this.asteroids.get().forEach(a -> a.setDead());
         this.bullets.forEach(b -> b.setDead());
-        this.shoots.get().forEach(s -> s.setDead());
+        this.shots.get().forEach(s -> s.setDead());
         this.enemies.get().forEach(e -> e.setDead());
         this.effects.forEach(e -> e.setDead());
         this.playerPowerUps.stream().filter(pu -> pu.isActivated()).forEach(pu -> pu.reset());
@@ -133,7 +133,7 @@ public final class GameImpl implements Game {
                     this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
             this.checkForCollisions(this.asteroids.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
                     this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
-            this.checkForCollisions(Arrays.asList(this.player1), this.shoots.get().stream().collect(Collectors.toList()));
+            this.checkForCollisions(Arrays.asList(this.player1), this.shots.get().stream().collect(Collectors.toList()));
             if (this.globalPowerUp.isPresent() && !this.globalPowerUp.get().isActivated() && this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
                 this.globalPowerUp.get().setGame(this);
                 this.globalPowerUp.get().collide(this.player1);
@@ -172,7 +172,7 @@ public final class GameImpl implements Game {
             deadEnemies.forEach(e -> this.enemies.get().remove(e));
             final List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).collect(Collectors.toList());
             deadObstacles.forEach(o -> this.asteroids.get().remove(o));
-            this.shoots.get().removeIf(s -> s.isDead());
+            this.shots.get().removeIf(s -> s.isDead());
             if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isDead()) {
                 this.globalPowerUp = Optional.empty();
             }
@@ -196,8 +196,8 @@ public final class GameImpl implements Game {
         if (this.asteroids.isPresent()) {
             temp.addAll(this.asteroids.get());
         }
-        if (this.shoots.isPresent()) {
-            temp.addAll(this.shoots.get());
+        if (this.shots.isPresent()) {
+            temp.addAll(this.shots.get());
         }
         temp.addAll(this.playerPowerUps);
         temp.addAll(this.effects);
@@ -258,11 +258,11 @@ public final class GameImpl implements Game {
     }
 
     /**
-     * @return the list of enemies's shoots in the game
+     * @return the list of enemies's shots in the game
      */
-    public List<Shoot> getShoots() {
+    public List<Shot> getShots() {
         if (this.mode.equals(GameMode.SINGLEPLAYER)) {
-            return this.shoots.get();
+            return this.shots.get();
         } else {
             return null;
         }

@@ -1,8 +1,9 @@
 package game.enemy;
 
 /**
+ * 
  * A class with methods to check the position of the enemies, to delete the coordinates's enemies,
- * to add a number to the coordinate's enemies {@link ModelEnemy}
+ * to add a number to the coordinate's enemies {@link ModelEnemy}.
  * 
  */
 public interface InterfaceModelEnemy {

@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.Image;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +26,6 @@ public class EntityAnimator {
      */
     public static final int FRAMES_FOR_EACH_IMAGE = GameLoop.FPS / 20;
     private final ImageLoader loader;
-    private final Map<GameObject, List<Image>> animations;
     private final Map<GameObject, Integer> currentImage;
     private final Map<GameObject, Integer> timeOfLastImage;
     private int tick;
@@ -36,7 +36,6 @@ public class EntityAnimator {
     public EntityAnimator() {
         this.tick = 0;
         this.loader = ImageLoader.getLoader();
-        this.animations = new HashMap<>();
         this.currentImage = new HashMap<>();
         this.timeOfLastImage = new HashMap<>();
     }
@@ -47,7 +46,7 @@ public class EntityAnimator {
      * animation is already started it returns the next image in the sequence
      * 
      */
-    public Image getImage(final GameObject e) {
+    public Image loadImage(final GameObject e) {
         if (tick > GameLoop.FPS * 10) {
             this.removeUnusedEntities();
             this.tick = 0;
@@ -74,9 +73,8 @@ public class EntityAnimator {
     }
 
     private void removeUnusedEntities() {
-        final List<GameObject> unusedEntities = this.animations.keySet().stream().filter(e -> e.isDead()).collect(Collectors.toList());
+        final List<GameObject> unusedEntities = this.currentImage.keySet().stream().filter(e -> e.isDead()).collect(Collectors.toList());
         unusedEntities.forEach(e -> {
-            this.animations.remove(e);
             this.currentImage.remove(e);
             this.timeOfLastImage.remove(e);
         });
@@ -86,22 +84,30 @@ public class EntityAnimator {
         final TimedEntity tEntity = (TimedEntity) entity;
         final int oldTime = timeOfLastImage.get(tEntity);
         final int currentTime = tEntity.getTimeLeft();
+        final List<Image> images = new ArrayList<>();
+        switch (entity.getID()) {
+        case POWER_UP : 
+            images.addAll(loader.getPowerUpAnimations().get(new Pair<>(entity.getID(), ((PowerUpImpl) entity).getType())));
+            break;
+        case EFFECT :
+            images.addAll(loader.getSpecialEffectsAnimations().get(new Pair<>(entity.getID(), ((SpecialEffect) entity).getType())));
+            break;
+        default : System.out.println("Error in getting the right image");
+        }
         if (oldTime - currentTime > FRAMES_FOR_EACH_IMAGE) {
             timeOfLastImage.put(tEntity, oldTime - FRAMES_FOR_EACH_IMAGE);
-            currentImage.put(tEntity, (currentImage.get(tEntity) + 1) % animations.get(tEntity).size());
+            currentImage.put(tEntity, (currentImage.get(tEntity) + 1) % images.size());
         }
-        return animations.get(tEntity).get(currentImage.get(tEntity));
+        return images.get(currentImage.get(entity));
     }
 
     private void addIfNotPresent(final GameObject entity) {
-        if (!this.animations.containsKey(entity)) {
+        if (!this.currentImage.containsKey(entity)) {
             switch (entity.getID()) {
             case POWER_UP : 
-                this.animations.put(entity, loader.getPowerUpAnimations().get(new Pair<>(entity.getID(), ((PowerUpImpl) entity).getType())));
                 this.timeOfLastImage.put(entity, ((PowerUpImpl) entity).getTimeLeft());
                 break;
             case EFFECT :
-                this.animations.put(entity, loader.getSpecialEffectsAnimations().get(new Pair<>(entity.getID(), ((SpecialEffect) entity).getType())));
                 this.timeOfLastImage.put(entity, ((SpecialEffect) entity).getTimeLeft());
                 break;
             default : System.out.println("Error in addIfNotPresent");

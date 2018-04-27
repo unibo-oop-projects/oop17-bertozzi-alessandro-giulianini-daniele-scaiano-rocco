@@ -14,11 +14,11 @@ public final class GlobalPowerUp extends PowerUpImpl {
     private GameImpl game;
 
     /**
-     * @param id 
-     * @param position 
-     * @param velocityX 
-     * @param velocityY 
-     * @param type 
+     * @param id id of this powerUp
+     * @param position position of this powerUp
+     * @param velocityX x velocity of this powerUp
+     * @param velocityY y velocity of this powerUp
+     * @param type type of this powerUp
      */
     public GlobalPowerUp(final ID id, final Pair<Integer, Integer> position, final int velocityX, final int velocityY, final PowerUpType type) {
         super(id, position, velocityX, velocityY, type);

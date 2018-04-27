@@ -75,7 +75,7 @@ public final class GameWindow extends JPanel {
         this.entities.clear();
         widthProportion = (double) this.getWidth() / (double) GameImpl.GAMEAREA_WIDTH;
         heightProportion = (double) this.getHeight() / (double) GameImpl.GAMEAREA_HEIGHT;
-        gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.getImage(e)))
+        gameEntities.stream().filter(e -> e.getHitbox() != null).map(e -> new Pair<>(e, entAnimator.loadImage(e)))
             .forEach(p -> this.entities.add(p));
         this.repaint();
         hud.render(gameEntities.stream().filter(e -> e.getID().equals(ID.PLAYER) || e.getID().equals(ID.PLAYER2))

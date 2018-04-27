@@ -7,7 +7,7 @@ import game.ID;
 import utilities.Pair;
 
 /**
- * Class to create big enemy {@link BigEnemy} extends the abstract class {@ link AbstractEnemy}.
+ * Class to create big enemy {@link BigEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class BigEnemy extends AbstractEnemy {
@@ -19,8 +19,8 @@ public class BigEnemy extends AbstractEnemy {
     private static final int TIMESHOT = 100;
     private final Random ran;
     private final GameImpl game;
-    private int shotgun = 0;
-    private int count = 0;
+    private int shotgun;
+    private int count;
     private int life = 8;
     private boolean done;
     private DirEnemy dir;
@@ -34,20 +34,20 @@ public class BigEnemy extends AbstractEnemy {
         this.game = game;
         this.done = false;
         ran = new Random();
-        dir = randomMovement();
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override
     public AbstractEnemy createThisEnemy() {
         createEnemy();
         setHitbox();
+        dir = randomMovement();
         return this;
     }
     /**
-     * @Override method of {@link InteraceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link DirEnemy}.
      */
     @Override
@@ -66,7 +66,7 @@ public class BigEnemy extends AbstractEnemy {
         return dir;
     }
     /**
-    * @Override method of {@link Entity}.
+    * Method of {@link game.Entity}.
     */
     @Override
     public void update() {
@@ -90,8 +90,8 @@ public class BigEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link GameObject}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -106,7 +106,7 @@ public class BigEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {

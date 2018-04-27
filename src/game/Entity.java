@@ -86,7 +86,7 @@ public abstract class Entity implements GameObject {
         this.dead = false;
     }
 
-    /**{@link game.GameObject#setHitbox()}. */
+    /**{@link game.GameObject#setHitbox(Rectangle hitbox)}. */
     @Override
     public void setHitbox(final Rectangle hitbox) {
         this.hitbox = hitbox;

@@ -20,34 +20,34 @@ public class FastEnemy extends AbstractEnemy {
     private static final int CMOVIM = 100;
     private final Random ran;
     private final GameImpl game;
-    private int shotgun = 0;
-    private int count = 0;
+    private int shotgun;
+    private int count;
     private boolean done;
     private DirEnemy dir;
 
     /**
      * Classic constructor for {@link FastEnemy}.
-     * @param game {@link GameImpl}.
+     * @param game {@link game.GameImpl}.
      */
     public FastEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
         this.game = game;
         this.done = false;
         ran = new Random();
-        dir = randomMovement();
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override
     public AbstractEnemy createThisEnemy() {
         createEnemy();
         setHitbox();
+        dir = randomMovement();
         return this;
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link DirEnemy}.
      */
     @Override
@@ -66,7 +66,7 @@ public class FastEnemy extends AbstractEnemy {
         return dir;
     }
     /**
-     * @Override method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void update() {
@@ -90,8 +90,8 @@ public class FastEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link Entity}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.Entity}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -103,7 +103,7 @@ public class FastEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {

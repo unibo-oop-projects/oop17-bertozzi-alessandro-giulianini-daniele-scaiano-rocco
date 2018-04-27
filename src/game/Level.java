@@ -11,7 +11,7 @@ import game.obstacles.ObstacleFactory;
 import game.obstacles.ObstacleFactoryImpl;
 
 /**
- * Class to manage the level {@link Level} implements {@InterfceLevel}.
+ * Class to manage the level {@link Level} implements {@link InterfaceLevel}.
  *
  */
 public class Level implements InterfaceLevel {
@@ -23,9 +23,9 @@ public class Level implements InterfaceLevel {
     private final ObstacleFactory obstacles;
     private final AbstractEnemy bossEnemy;
     private int myLevel = 1;
-    private int level = 1;
+    private int currentLevel = 1;
     private int nEnemy = 2;
-    private int count = 0;
+    private int count;
     private int nObstacle = 1;
 
     /**
@@ -40,16 +40,16 @@ public class Level implements InterfaceLevel {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
             createSomething();
         } else {
-            nextLevelMulti();
+            count++;
         }
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public void nextLevelSingle() {
         game.getPlayer().get(0).resetPosition();
-        level++;
+        currentLevel++;
         myLevel++;
         if (myLevel <= LEVELBOSS) {
             createSomething();
@@ -61,8 +61,7 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * Method for create a number of {@link Enemy} and add to the enemies's list in {@link GameImpl}.
-     * @param nEnemies int: Number of enemies to create.
+     * Method for create a number of {@link game.enemy.InterfaceEnemy} and to create a number of {@link game.obstacles.Obstacle}.
      */
     private void createSomething() {
         createPowerUps();
@@ -86,47 +85,47 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public int getLevel() {
-        return this.level;
+        return this.currentLevel;
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public void resetLevel() {
         myLevel = 1;
-        level = 1;
+        currentLevel = 1;
         nEnemy = 2;
         nObstacle = 1;
     }
     /**
-     * Method to create power up. {@link PowerUpSpawner}
+     * Method to create power up. {@link game.buffs.PowerUpSpawner}
      */
     private void createPowerUps() {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
-            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.currentLevel));
             game.setGlobalPowerUp(this.puSpawner.spawnGlobalPowerUp().orElse(null));
         } else {
-            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.currentLevel));
         }
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public void nextLevelMulti() {
         if (count == (TIME_TO_SPAWN_POWER_UPS)) {
             createPowerUps();
             count = 0;
-            level++;
+            currentLevel++;
         }
         count++;
     }
     /**
-     * 
+     * Method to create enemy {@link game.enemy.Interface} or obstacles {@link game.obstacles.Obstacle}.
      * @param number
      * @param id
      */

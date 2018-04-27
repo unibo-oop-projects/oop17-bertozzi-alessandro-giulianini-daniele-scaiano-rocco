@@ -44,7 +44,7 @@ public interface View {
 
     /**
      * Attach the observer to the view.
-     * @param observer 
+     * @param observer observer to attach to this view
      */
     void attach(ViewObserver observer);
 }

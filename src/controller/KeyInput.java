@@ -28,8 +28,8 @@ public class KeyInput extends KeyAdapter {
 	
 	/**
 	 * standard constructor for the KeyInput.
-	 * @param game 
-	 * @param controller 
+	 * @param game {@link game.GameImpl}.
+	 * @param controller {@link Controller}.
 	 */
 	public KeyInput(final Game game, final Controller controller) {
 		this.game = game;
@@ -49,7 +49,7 @@ public class KeyInput extends KeyAdapter {
 	
 	/**
 	 * checks if any player presses any key and saves it in the appropriate slot in the boolean array.
-	 * @param e
+	 * @param e event.
 	 */
 	public void keyPressed(final KeyEvent e) {
 	    int key = e.getKeyCode();
@@ -92,7 +92,7 @@ public class KeyInput extends KeyAdapter {
 
 	/**
 	 * checks if any key is released.
-	 * @param e
+	 * @param e event.
 	 */
 	public void keyReleased(final KeyEvent e) {
 	    int key = e.getKeyCode();

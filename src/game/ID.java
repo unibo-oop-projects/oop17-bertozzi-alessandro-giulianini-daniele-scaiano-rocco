@@ -20,57 +20,57 @@ public enum ID {
     BULLET,
 
     /**
-     * A basic enemy {@link BasicEnemy}.
+     * A basic enemy {@link game.enemy.BasicEnemy}.
      */
     BASIC_ENEMY,
 
     /**
-     * A smart enemy {@link SmartEnemy}.
+     * A smart enemy {@link game.enemy.SmartEnemy}.
      */
     SMART_ENEMY,
 
     /**
-     * A big enemy {@link BigEnemy}.
+     * A big enemy {@link game.enemy.BigEnemy}.
      */
     BIG_ENEMY,
 
     /**
-     * A fast enemy {@link FastEnemy}.
+     * A fast enemy {@link game.enemy.FastEnemy}.
      */
     FAST_ENEMY,
 
     /**
-     * A boss enemy {@link BossEnemy}.
+     * A boss enemy {@link game.enemy.BossEnemy}.
      */
     BOSS_ENEMY,
 
     /**
-     * An enemy's shot {@link ShootEnemy}.
+     * An enemy's shot {@link game.enemy.Shot}.
      */
     SHOOT,
 
-    /** {@link Obstacle.SimpleObstacle}.*/
+    /** {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     SMP_OBSTACLE,
 
-    /**{@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.BouncingObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     BNC_OBSTACLE,
 
-    /**{@link ObstacleDecorator.EnlargingObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.EnlargingObstacle} {@link game.obstacles.ObstacleDecorator.BouncingObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     ENL_BNC_OBSTACLE,
 
-    /**{@link ObstacleDecorator.EnlargingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.EnlargingObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     ENL_OBSTACLE,
 
-    /**{@link ObstacleDecorator.TimeLimitedDamageObstacle} {@link ObstacleDecorator.EnlargingObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.TimeLimitedObstacle} {@link game.obstacles.ObstacleDecorator.EnlargingObstacle} {@link game.obstacles.ObstacleDecorator.BouncingObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     TML_ENL_BNC_OBSTACLE,
 
-    /**{@link ObstacleDecorator.TimeLimitedDamageObstacle} {@link ObstacleDecorator.EnlargingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.TimeLimitedObstacle} {@link game.obstacles.ObstacleDecorator.EnlargingObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     TML_ENL_OBSTACLE,
 
-    /**{@link ObstacleDecorator.TimeLimitedObstacle} {@link ObstacleDecorator.BouncingObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.TimeLimitedObstacle} {@link game.obstacles.ObstacleDecorator.BouncingObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     TML_BNC_OBSTACLE,
 
-    /**{@link ObstacleDecorator.TimeLimitedObstacle} {@link Obstacle.SimpleObstacle}.*/
+    /**{@link game.obstacles.ObstacleDecorator.TimeLimitedObstacle} {@link game.obstacles.Obstacle.SimpleObstacle}.*/
     TML_OBSTACLE,
 
     /**

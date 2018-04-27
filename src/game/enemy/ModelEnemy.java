@@ -9,9 +9,9 @@ import java.util.List;
  */
 public class ModelEnemy implements InterfaceModelEnemy {
 
-    private List<Integer> listEnemyX;
-    private List<Integer> listEnemyY;
-    private int hit;
+    private final List<Integer> listEnemyX;
+    private final List<Integer> listEnemyY;
+    private final int hit;
     /**
      * Classic constructor of {@link ModelEnemy}.
      * @param hit hitbox.
@@ -22,12 +22,12 @@ public class ModelEnemy implements InterfaceModelEnemy {
         listEnemyY = new LinkedList<>();
     }
     /**
-     * @Override method of {@link InterfaceModelEnemy}.
+     * Method of {@link InterfaceModelEnemy}.
      * @param n number to check.
      */
     @Override
     public boolean busyX(final int n) {
-        for (int x : listEnemyX) {
+        for (final int x : listEnemyX) {
             if (x == n || (x >= n - hit && x <= n + hit)) {
                 return true;
             }
@@ -35,12 +35,12 @@ public class ModelEnemy implements InterfaceModelEnemy {
         return false;
     }
     /**
-     * @Override method of {@link InterfaceModelEnemy}.
+     * Method of {@link InterfaceModelEnemy}.
      * @param n number to check.
      */
     @Override
     public boolean busyY(final int n) {
-        for (int x : listEnemyY) {
+        for (final int x : listEnemyY) {
             if (x == n || (x >= n - hit && x <= n + hit)) {
                 return true;
             }
@@ -48,7 +48,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
         return false;
     }
     /**
-     * @Override method of {@link InterfaceModelEnemy}.
+     * Method of {@link InterfaceModelEnemy}.
      */
     @Override
     public void deleteList() {
@@ -56,8 +56,8 @@ public class ModelEnemy implements InterfaceModelEnemy {
         listEnemyY.clear();
     }
     /**
-    * @Override method of {@link InterfaceModelEnemy}.
-    * @param list 
+    * Method of {@link InterfaceModelEnemy}.
+    * @param list list to add the number n to
     * @param n number to check.
     */
     @Override

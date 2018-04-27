@@ -17,23 +17,21 @@ public class BossEnemy extends AbstractEnemy {
     private static final ID MYID = ID.BOSS_ENEMY;
     private static final int VEL = 1;
     private static final int TIMESHOT = 75;
-    private int shotgun = 0;
-    private int life = 0;
-    private boolean done;
+    private final GameImpl game;
+    private int shotgun;
+    private int life;
     private DirEnemy dir;
-    private GameImpl game;
 
     /**
      * Classic constructor for {@link BossEnemy}.
-     * @param game {@link GameImpl}.
+     * @param game {@link game.GameImpl}.
      */
     public BossEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
         this.game = game;
-        this.done = false;
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override 
@@ -43,17 +41,18 @@ public class BossEnemy extends AbstractEnemy {
         }
         this.life = game.getLevel();
         createEnemy();
+        deleteList();
         setHitbox();
         return this;
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {
         dir = null;
-        int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
-        int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
+        final int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
+        final int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
         if (this.getPosition().getX() == kingX) {
             if (kingY >= this.getPosition().getY()) {
                 this.getPosition().setY(this.getPosition().getY() + VEL);
@@ -94,15 +93,11 @@ public class BossEnemy extends AbstractEnemy {
         setHitbox();
     }
     /**
-     * @Override method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void update() {
         shotgun++;
-        if (!done) {
-            deleteList();
-            done = true;
-        }
         followPlayer();
         if (checkShotgun(shotgun, TIMESHOT)) {
             createShot(dir, game, MYID);
@@ -110,8 +105,8 @@ public class BossEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link GameObject}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -126,7 +121,7 @@ public class BossEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public DirEnemy randomMovement() {

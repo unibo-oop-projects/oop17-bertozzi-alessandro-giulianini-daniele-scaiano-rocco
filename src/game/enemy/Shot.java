@@ -1,5 +1,4 @@
 package game.enemy;
-
 import java.awt.Rectangle;
 import game.Entity;
 import game.GameImpl;
@@ -8,23 +7,23 @@ import game.ID;
 import utilities.Pair;
 
 /**
- * Class to create the enemies's shots, implements the interface {@link InterfaceShoot}.
+ * Class to create the enemies's shots, implements the interface {@link InterfaceShot}.
  *
  */
-public class Shoot extends Entity implements InterfaceShoot {
+public class Shot extends Entity implements InterfaceShot {
 
     private static final ID MYID = ID.SHOOT;
     private static final int STDVEL = 3;
     private static final int HIT = GameImpl.GAMEAREA_HEIGHT / 25;
+    private final Pair<Integer, Integer> vel; 
     private DirEnemy dir;
-    private Pair<Integer, Integer> vel; 
     /**
-     * Classic constructor for Shoot Class. {@link Shoot}
+     * Classic constructor for Shoot Class. {@link Shot}
      * @param enemyX Integer: Coordinate X of the enemy that called this class.
      * @param enemyY Integer: Coordinate Y of the enemy that called this class.
      * @param dir DirEnemy: Direction of the enemy that called this class.
      */
-    public Shoot(final Integer enemyX, final Integer enemyY, final DirEnemy dir) {
+    public Shot(final Integer enemyX, final Integer enemyY, final DirEnemy dir) {
        super(new Pair<Integer, Integer>(enemyX, enemyY), 0, 0, MYID);
        this.dir = dir;
        this.vel = new Pair<Integer, Integer>(0, 0);
@@ -66,7 +65,7 @@ public class Shoot extends Entity implements InterfaceShoot {
         }
     }
     /**
-     * @Overide method of {@link Entity}.
+     *Method of {@link game.Entity}.
      */
     @Override
     public void update() {
@@ -79,14 +78,14 @@ public class Shoot extends Entity implements InterfaceShoot {
         }
     }
     /**
-     * @Overide method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void collide(final GameObject entity) {
         this.setDead();
     }
     /**
-     * @Override method of {@link InterfaceShoot}.
+     * Method of {@link InterfaceShot}.
      * @param dir {@link DirEnemy}.
      */
     @Override
@@ -94,3 +93,4 @@ public class Shoot extends Entity implements InterfaceShoot {
         this.dir = dir;
     }
 }
+
