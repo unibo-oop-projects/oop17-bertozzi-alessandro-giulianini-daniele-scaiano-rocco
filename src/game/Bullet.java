@@ -8,7 +8,7 @@ import view.ViewImpl;
 
 /**
  * creating the class bullet which extends entity.
- *
+ * 
  */
 public class Bullet extends Entity {
 	
