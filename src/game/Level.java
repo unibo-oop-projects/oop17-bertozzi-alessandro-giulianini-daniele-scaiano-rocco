@@ -11,7 +11,7 @@ import game.obstacles.ObstacleFactory;
 import game.obstacles.ObstacleFactoryImpl;
 
 /**
- * Class to manage the level {@link Level} implements {@InterfceLevel}.
+ * Class to manage the level {@link Level} implements {@link InterfaceLevel}.
  *
  */
 public class Level implements InterfaceLevel {
@@ -44,7 +44,7 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public void nextLevelSingle() {
@@ -61,8 +61,7 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * Method for create a number of {@link Enemy} and add to the enemies's list in {@link GameImpl}.
-     * @param nEnemies int: Number of enemies to create.
+     * Method for create a number of {@link game.enemy.InterfaceEnemy} and to create a number of {@link game.obstacles.Obstacle}.
      */
     private void createSomething() {
         createPowerUps();
@@ -86,14 +85,14 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public int getLevel() {
         return this.currentLevel;
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public void resetLevel() {
@@ -103,7 +102,7 @@ public class Level implements InterfaceLevel {
         nObstacle = 1;
     }
     /**
-     * Method to create power up. {@link PowerUpSpawner}
+     * Method to create power up. {@link game.buffs.PowerUpSpawner}
      */
     private void createPowerUps() {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
@@ -114,7 +113,7 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * @Override method of {@link InterfaceLevel}.
+     * Method of {@link InterfaceLevel}.
      */
     @Override
     public void nextLevelMulti() {
@@ -126,7 +125,7 @@ public class Level implements InterfaceLevel {
         count++;
     }
     /**
-     * 
+     * Method to create enemy {@link game.enemy.Interface} or obstacles {@link game.obstacles.Obstacle}.
      * @param number
      * @param id
      */
