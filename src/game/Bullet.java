@@ -23,9 +23,9 @@ public class Bullet extends Entity {
 	
 	/**
 	 * basic constructor for the class bullet.
-	 * @param x 
-	 * @param y 
-	 * @param owner 
+	 * @param x starting x position
+	 * @param y starting y position
+	 * @param owner the id of the owner of this bullet
 	 */
 	public Bullet(final Integer x, final Integer y, final ID owner) {
 		super(new Pair<Integer, Integer>(x, y), 0, VELOCITY, ID.BULLET);
@@ -35,13 +35,14 @@ public class Bullet extends Entity {
 		this.owner = owner;
 		setHitbox(new Rectangle(this.getPosition().getX() - BULLETSIZE, this.getPosition().getY() - BULLETSIZE, WIDTH, HEIGHT));
 	}
+
 	/**
 	 * alternative constructor.
-	 * @param x 
-	 * @param y 
-	 * @param velX 
-	 * @param velY 
-	 * @param owner 
+	 * @param x starting x position
+	 * @param y starting y position
+	 * @param velX x velocity of the bullet
+	 * @param velY y velocity of the bullet
+	 * @param owner the id of the owner of this bullet
 	 */
 	public Bullet(final Integer x, final Integer y, final int velX, final int velY, final ID owner) {
 		super(new Pair<Integer, Integer>(x, y), velX, velY, ID.BULLET);
@@ -64,14 +65,14 @@ public class Bullet extends Entity {
 
 	/**
 	 * sets the bullet to dead when it collides.
-	 * @param entity 
+	 * @param entity the gameObject this entity is colliding with
 	 */
 	public void collide(final GameObject entity) {
 		this.setDead();
 	}
 	/**
 	 * returns the owner of the bullet.
-	 * @return owner 
+	 * @return owner the owner of this bullet
 	 */
 	public ID getOwner() {
 		return this.owner;
