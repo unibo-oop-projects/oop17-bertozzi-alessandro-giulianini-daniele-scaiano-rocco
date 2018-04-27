@@ -1,9 +1,10 @@
 package view;
 
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import javax.swing.Box;
@@ -25,11 +26,13 @@ public class HighScoresPanel extends GamePanel {
      * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
     public static final String TITLE = "HighScoresScreen";
     private final JTextPane jt = new JTextPane();
+    private final List<String> highscores;
 
     /**Constructs a JPanel that displays best scores reached by the user during the game.
      * @param view the view this panel is associated to.*/
     public HighScoresPanel(final View view) {
         super(view, HighScoresPanel.TITLE);
+        this.highscores = new ArrayList<>();
 
         jt.setEditable(false);
 
@@ -69,7 +72,15 @@ public class HighScoresPanel extends GamePanel {
     }
 
     private void updateHighScorePanel() {
-        this.getView().getObserver().notify(this, ViewState.HIGHSCORES);        //a mio parere questa chiamata va nell'EndScreen, dopo che il giocatore setta un nuovo highscore. non qua.
-        this.jt.setText(this.getHighscores().stream().collect(Collectors.joining("\n"))); 
+        this.getView().getObserver().update(this, ViewState.HIGHSCORES);        //a mio parere questa chiamata va nell'EndScreen, dopo che il giocatore setta un nuovo highscore. non qua.
+        this.jt.setText(this.highscores.stream().collect(Collectors.joining("\n"))); 
+    }
+
+    /**
+     * @param highscores the new list of highscores
+     */
+    public void setHighscores(final List<String> highscores) {
+        this.highscores.clear();
+        this.highscores.addAll(highscores);
     }
 }

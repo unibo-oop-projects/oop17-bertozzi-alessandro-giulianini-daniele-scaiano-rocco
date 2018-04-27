@@ -17,9 +17,9 @@ public final class Launcher {
     private Launcher() { }
 
     /**
-     * 
+     * @param args the list of arguments of the main method
      */
-    public static void main() {
+    public static void main(final String[] args) {
         ImageLoader.getLoader().findImages();
         FontLoader.loadFont();
         final Controller controller = new ControllerImpl();
