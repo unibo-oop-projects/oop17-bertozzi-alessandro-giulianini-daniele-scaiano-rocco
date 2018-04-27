@@ -23,9 +23,9 @@ public class Bullet extends Entity {
 	
 	/**
 	 * basic constructor for the class bullet.
-	 * @param x
-	 * @param y
-	 * @param owner
+	 * @param x 
+	 * @param y 
+	 * @param owner 
 	 */
 	public Bullet(final Integer x, final Integer y, final ID owner) {
 		super(new Pair<Integer, Integer>(x, y), 0, VELOCITY, ID.BULLET);
@@ -37,11 +37,11 @@ public class Bullet extends Entity {
 	}
 	/**
 	 * alternative constructor.
-	 * @param x
-	 * @param y
-	 * @param velX
-	 * @param velY
-	 * @param owner
+	 * @param x 
+	 * @param y 
+	 * @param velX 
+	 * @param velY 
+	 * @param owner 
 	 */
 	public Bullet(final Integer x, final Integer y, final int velX, final int velY, final ID owner) {
 		super(new Pair<Integer, Integer>(x, y), velX, velY, ID.BULLET);
@@ -63,15 +63,15 @@ public class Bullet extends Entity {
 }
 
 	/**
-	 *sets the bullet to dead when it collides.
-	 *@param entity
+	 * sets the bullet to dead when it collides.
+	 * @param entity 
 	 */
 	public void collide(final GameObject entity) {
 		this.setDead();
 	}
 	/**
 	 * returns the owner of the bullet.
-	 * @return owner
+	 * @return owner 
 	 */
 	public ID getOwner() {
 		return this.owner;

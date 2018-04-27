@@ -91,7 +91,7 @@ public final class EndScreen extends JPanel {
     }
 
     private String generateRandomText() {
-        Random random = new Random();
+        final Random random = new Random();
         if (random.nextInt(1000) == 4) {
             return SECRET;
         } else {

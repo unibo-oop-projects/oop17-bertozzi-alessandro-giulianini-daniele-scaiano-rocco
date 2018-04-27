@@ -6,8 +6,8 @@ import game.ID;
 import utilities.Pair;
 
 /**
- * Class that models obstacles in the game. Obstacle is an {@link Entity} that moves inside the gameArea causing damages to the 
- * {@link Player} instance. Unlike {@link Enemy}, obstacle is not able to chase the Player neither to shot at him. To check collisions 
+ * Class that models obstacles in the game. Obstacle is an {@link game.Entity} that moves inside the gameArea causing damages to the 
+ * {@link game.Player} instance. Unlike {@link game.enemy.InterfaceEnemy}, obstacle is not able to chase the Player neither to shot at him. To check collisions 
  * obstacles are represented over the game area by a square shape (@link ObstacleHitBox}).
  */
 public abstract class Obstacle extends Entity {

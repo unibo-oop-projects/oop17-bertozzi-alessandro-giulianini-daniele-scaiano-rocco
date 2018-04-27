@@ -1,4 +1,3 @@
-
 package game;
 
 import java.awt.Rectangle;
@@ -171,6 +170,4 @@ public class Player extends Entity {
     public int getShotReadyIn() {
         return this.shotReadyIn;
     }
-
-
 }

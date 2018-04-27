@@ -68,7 +68,6 @@ public final class ImageLoader {
                 this.entityImages.put(ID.PLAYER, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/2ndShip.png");
                 this.entityImages.put(ID.PLAYER2, loadSingleImage(imgURL));
-
                 imgURL = ImageLoader.class.getResource("/ob1.png");
                 this.entityImages.put(ID.SMP_OBSTACLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/ob2.png");
@@ -85,7 +84,6 @@ public final class ImageLoader {
                 this.entityImages.put(ID.TML_ENL_OBSTACLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/ob8.png");
                 this.entityImages.put(ID.TML_ENL_BNC_OBSTACLE, loadSingleImage(imgURL));
-
                 imgURL = ImageLoader.class.getResource("/blueBeam.png");
                 this.bulletImages.put(new Pair<>(ID.BULLET, ID.PLAYER), loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/background1.jpg");
