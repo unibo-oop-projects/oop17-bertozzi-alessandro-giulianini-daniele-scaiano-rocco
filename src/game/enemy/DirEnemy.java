@@ -2,7 +2,7 @@
 package game.enemy;
 
 /**
- * Class for the enemies's direction. {@link Basic DirEnemy} {@link BigEnemy} {@link BossEnemy} {@link FastEnemy} {@link SmartEnemy}
+ * Class for the enemies's direction. {@link BasicEnemy} {@link BigEnemy} {@link BossEnemy} {@link FastEnemy} {@link SmartEnemy}
  * 
  */
 

@@ -22,7 +22,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
         listEnemyY = new LinkedList<>();
     }
     /**
-     * @Override method of {@link InterfaceModelEnemy}.
+     * Method of {@link InterfaceModelEnemy}.
      * @param n number to check.
      */
     @Override
@@ -35,7 +35,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
         return false;
     }
     /**
-     * @Override method of {@link InterfaceModelEnemy}.
+     * Method of {@link InterfaceModelEnemy}.
      * @param n number to check.
      */
     @Override
@@ -48,7 +48,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
         return false;
     }
     /**
-     * @Override method of {@link InterfaceModelEnemy}.
+     * Method of {@link InterfaceModelEnemy}.
      */
     @Override
     public void deleteList() {
@@ -57,7 +57,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
     }
     /**
     * @Override method of {@link InterfaceModelEnemy}.
-    * @param list 
+    * @param list list to add the number n to
     * @param n number to check.
     */
     @Override

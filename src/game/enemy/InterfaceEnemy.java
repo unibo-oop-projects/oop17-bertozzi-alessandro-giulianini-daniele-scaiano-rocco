@@ -2,7 +2,7 @@ package game.enemy;
 
 /**
  * Class for the public method of {@link BasicEnemy}, {@link SmartEnemy}, {@link BigEnemy},
- * {@link fastEnemy}, {@link BossEnemy}.
+ * {@link FastEnemy}, {@link BossEnemy}.
  */
 public interface InterfaceEnemy {
     /**
