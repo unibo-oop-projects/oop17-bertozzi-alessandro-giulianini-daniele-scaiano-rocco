@@ -21,7 +21,7 @@ import game.enemy.AbstractEnemy;
 import utilities.Pair;
 
 /**
- * Class to test the enemy and their shots, {@link BasicEnemy}, {@link FastEnemy}, {@link BigEnemy}, {@link SmartEnemy}, {@link BossEnemy} and {@link Shoot}.
+ * Class to test the enemy and their shots, {@link BasicEnemy}, {@link FastEnemy}, {@link BigEnemy}, {@link SmartEnemy}, {@link BossEnemy} and {@link Shot}.
  *
  */
 public class TestEnemy {
