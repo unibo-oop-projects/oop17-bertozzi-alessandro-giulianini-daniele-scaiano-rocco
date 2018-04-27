@@ -27,7 +27,7 @@ public class FastEnemy extends AbstractEnemy {
 
     /**
      * Classic constructor for {@link FastEnemy}.
-     * @param game {@link GameImpl}.
+     * @param game {@link game.GameImpl}.
      */
     public FastEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
@@ -36,7 +36,7 @@ public class FastEnemy extends AbstractEnemy {
         ran = new Random();
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override
@@ -47,7 +47,7 @@ public class FastEnemy extends AbstractEnemy {
         return this;
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link DirEnemy}.
      */
     @Override
@@ -66,7 +66,7 @@ public class FastEnemy extends AbstractEnemy {
         return dir;
     }
     /**
-     * @Override method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void update() {
@@ -90,8 +90,8 @@ public class FastEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link Entity}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.Entity}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -103,7 +103,7 @@ public class FastEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {

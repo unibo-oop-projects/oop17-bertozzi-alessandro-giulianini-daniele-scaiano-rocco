@@ -105,7 +105,7 @@ public abstract class PowerUpImpl extends TimedEntity implements PowerUp {
      */
     protected abstract void applyEffect();
 
-    /**{@link game.Entity#collide()}. */
+    /**{@link game.Entity#collide(GameObject entity)}.*/
     @Override
     public void collide(final GameObject entity) {
         if (entity instanceof Player) {

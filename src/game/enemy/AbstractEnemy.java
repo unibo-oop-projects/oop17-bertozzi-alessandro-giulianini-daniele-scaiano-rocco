@@ -9,7 +9,7 @@ import utilities.Pair;
 
 /**
  * Abstract class implements {@link InterfaceEnemy} to create entity for all the enemies. {@link BasicEnemy}, {@link SmartEnemy}, {@link BigEnemy},
- * {@link fastEnemy}, {@link BossEnemy}.
+ * {@link FastEnemy}, {@link BossEnemy}.
  *
  */
 public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
@@ -71,9 +71,9 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
     }
     /**
      * Method to create the enemi's shots with {@link Shot}.
-     * @param dir {@link dir}.
-     * @param game {@link game}.
-     * @param id {@link ID}.
+     * @param dir {@link DirEnemy}.
+     * @param game {@link game.GameImpl}.
+     * @param id {@link game.GameImpl}.
      */
     protected void createShot(final DirEnemy dir, final GameImpl game, final ID id) {
         if (id == ID.BOSS_ENEMY) {
@@ -138,8 +138,8 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
     }
     /**
      * Method to check the variable ShotGun.
-     * @param shotgun 
-     * @param timeShot 
+     * @param shotgun variable to shot.
+     * @param timeShot time to shot.
      * @return boolean: true if the shot {@link Shot} can be create, false otherwise.
      */
     protected boolean checkShotgun(final int shotgun, final int timeShot) {

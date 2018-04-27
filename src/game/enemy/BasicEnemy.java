@@ -9,7 +9,7 @@ import utilities.Pair;
 
 
 /**
- * Class to create basic enemy {@link BasicEnemy} extends the abstract class {@link AbstractEnemy.
+ * Class to create basic enemy {@link BasicEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class BasicEnemy extends AbstractEnemy {
@@ -29,7 +29,7 @@ public class BasicEnemy extends AbstractEnemy {
 
     /**
      * Classic constructor for {@link BasicEnemy}.
-     * @param game {@link GameImpl}.
+     * @param game {@link game.GameImpl}.
      */
     public BasicEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
@@ -38,7 +38,7 @@ public class BasicEnemy extends AbstractEnemy {
         ran = new Random();
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override 
@@ -49,7 +49,7 @@ public class BasicEnemy extends AbstractEnemy {
         return this;
     }
     /**
-     * @Override method of {@link InteraceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link DirEnemy}.
      */
     @Override
@@ -68,7 +68,7 @@ public class BasicEnemy extends AbstractEnemy {
         return dir;
     }
     /**
-    * @Override method of {@link Entity}.
+    * Method of {@link game.Entity}.
     */
     @Override
     public void update() {
@@ -92,8 +92,8 @@ public class BasicEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link GameObject}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -108,7 +108,7 @@ public class BasicEnemy extends AbstractEnemy {
         }
     }
     /**
-    * @Override method of {@link InterfaceEnemy}.
+    * Method of {@link InterfaceEnemy}.
     */
     @Override
     public void followPlayer() {

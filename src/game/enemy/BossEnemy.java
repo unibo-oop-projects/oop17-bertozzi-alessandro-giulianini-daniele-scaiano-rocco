@@ -24,14 +24,14 @@ public class BossEnemy extends AbstractEnemy {
 
     /**
      * Classic constructor for {@link BossEnemy}.
-     * @param game {@link GameImpl}.
+     * @param game {@link game.GameImpl}.
      */
     public BossEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
         this.game = game;
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override 
@@ -46,7 +46,7 @@ public class BossEnemy extends AbstractEnemy {
         return this;
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {
@@ -93,7 +93,7 @@ public class BossEnemy extends AbstractEnemy {
         setHitbox();
     }
     /**
-     * @Override method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void update() {
@@ -105,8 +105,8 @@ public class BossEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link GameObject}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -121,7 +121,7 @@ public class BossEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public DirEnemy randomMovement() {

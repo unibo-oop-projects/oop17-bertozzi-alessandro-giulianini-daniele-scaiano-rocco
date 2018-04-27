@@ -7,7 +7,7 @@ import game.ID;
 import utilities.Pair;
 
 /**
- * Class to create the enemies's shots, implements the interface {@link InterfaceShoot}.
+ * Class to create the enemies's shots, implements the interface {@link InterfaceShot}.
  *
  */
 public class Shot extends Entity implements InterfaceShot {
@@ -18,7 +18,7 @@ public class Shot extends Entity implements InterfaceShot {
     private final Pair<Integer, Integer> vel; 
     private DirEnemy dir;
     /**
-     * Classic constructor for Shoot Class. {@link Shoot}
+     * Classic constructor for Shoot Class. {@link Shot}
      * @param enemyX Integer: Coordinate X of the enemy that called this class.
      * @param enemyY Integer: Coordinate Y of the enemy that called this class.
      * @param dir DirEnemy: Direction of the enemy that called this class.
@@ -65,7 +65,7 @@ public class Shot extends Entity implements InterfaceShot {
         }
     }
     /**
-     * @Overide method of {@link Entity}.
+     *Method of {@link game.Entity}.
      */
     @Override
     public void update() {
@@ -78,14 +78,14 @@ public class Shot extends Entity implements InterfaceShot {
         }
     }
     /**
-     * @Overide method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void collide(final GameObject entity) {
         this.setDead();
     }
     /**
-     * @Override method of {@link InterfaceShoot}.
+     * Method of {@link InterfaceShot}.
      * @param dir {@link DirEnemy}.
      */
     @Override
