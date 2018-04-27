@@ -42,7 +42,7 @@ public class HighscoreManager {
 
     /**
      * checks if the passed score is an actual highscores.
-     * @param score 
+     * @param score : the final score.
      */
     public void checkHighscores(final int score) {
         BufferedWriter bw = null;
