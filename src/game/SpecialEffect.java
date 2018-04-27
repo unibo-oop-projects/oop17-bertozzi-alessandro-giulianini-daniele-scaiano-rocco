@@ -37,8 +37,8 @@ public final class SpecialEffect extends TimedEntity {
 
     /**
      * @param id the {@link ID} of the Entity
-     * @param position 
-     * @param hitbox 
+     * @param position position of this powerUp
+     * @param hitbox hitbox of this powerUp
      * @param type the type of this effect
      */
     public SpecialEffect(final ID id, final Pair<Integer, Integer> position, final Rectangle hitbox, final SpecialEffectType type) {

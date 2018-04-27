@@ -27,8 +27,8 @@ public class Player extends Entity {
 
     /**
      * standard constructor for player class.
-     * @param id 
-     * @param game 
+     * @param id id of the player
+     * @param game game this player is bounded with 
      */
     public Player(final ID id, final GameImpl game) {
 //        super(new Pair<Integer, Integer>(ViewImpl.SCREEN_WIDTH / 2, ViewImpl.SCREEN_HEIGHT / 4 * 3), 0, 0, id);
@@ -42,7 +42,6 @@ public class Player extends Entity {
         this.game = game;
         setHitbox(new Rectangle(this.getPosition().getX(), this.getPosition().getY(), WIDTH, HEIGHT));
     }
-
 
     /**
      * updates the position of the player and checks if it's regular.
@@ -70,16 +69,13 @@ public class Player extends Entity {
 
     /**
      * returns the hps of the current player.
-     * @return health
+     * @return health health of the player
      */
     public int getHealth() {
         return this.health;
     }
 
-    /**
-     * does stuffs if the collide metod is invoked.
-     * @param entity 
-     */
+    @Override
     public void collide(final GameObject entity) {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
             if (this.shield == 0) {
