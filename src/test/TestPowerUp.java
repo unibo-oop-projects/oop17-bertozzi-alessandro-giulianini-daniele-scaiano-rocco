@@ -6,7 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.util.stream.IntStream;
-
+import org.junit.Test;
 import game.GameImpl;
 import game.GameMode;
 import game.ID;
@@ -29,7 +29,7 @@ public class TestPowerUp {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testImageManagement() {
         final ImageLoader loader = ImageLoader.getLoader();
         assertNotNull(loader);
@@ -40,7 +40,7 @@ public class TestPowerUp {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testPowerUpBasics() {
         final PlayerPowerUp pu = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.SHIELD, new HighGradeBuff());
         pu.update();
