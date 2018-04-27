@@ -1,8 +1,8 @@
 package utilities;
 
 /**
- * @param <X>
- * @param <Y>
+ * @param <X> the type of the first element of this pair
+ * @param <Y> the type of the first element of this pair
  */
 public final class Pair<X, Y> {
 
