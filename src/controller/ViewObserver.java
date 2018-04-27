@@ -16,5 +16,5 @@ public interface ViewObserver {
      * @param panel the panel that notifies a change
      * @param state the state of the view
      */
-    void notify(GamePanel panel, ViewState state);
+    void update(GamePanel panel, ViewState state);
 }

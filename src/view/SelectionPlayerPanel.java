@@ -48,7 +48,7 @@ public class SelectionPlayerPanel extends GamePanel {
         this.add(modes);
 
         final ActionListener al = e -> {
-            this.getView().getObserver().notify(this, GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()).equals(GameMode.SINGLEPLAYER) ? ViewState.START_SINGLEPLAYER : ViewState.START_MULTIPLAYER);
+            this.getView().getObserver().update(this, GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()).equals(GameMode.SINGLEPLAYER) ? ViewState.START_SINGLEPLAYER : ViewState.START_MULTIPLAYER);
         };
         this.prepareButton(GameMode.SINGLEPLAYER.name(), modes).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), modes).addActionListener(al);
