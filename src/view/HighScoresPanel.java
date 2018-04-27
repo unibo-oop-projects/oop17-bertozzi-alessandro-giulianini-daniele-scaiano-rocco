@@ -22,7 +22,7 @@ public class HighScoresPanel extends GamePanel {
     private static final long serialVersionUID = 1L;
 
     /**String used to identify HishScoresPanel instance and to put it in the JFrame. It is needed as JPanel in
-     * View are supposed to be managed by {@link java.awt.CardLayout}. It has to be public because it must be accessed from outside this class.*/
+     * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
     public static final String TITLE = "HighScoresScreen";
     private final JTextPane jt = new JTextPane();
 

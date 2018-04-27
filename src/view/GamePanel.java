@@ -10,7 +10,7 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-/**Root abstract class common to {@link MenuPanel}, {@link SelectionPlayerPanel}, {@link HighScoresPanel}. It gathers 
+/**Root class common to {@link MenuPanel}, {@link SelectionPlayerPanel}, {@link HighScoresPanel}. It gathers 
  * all their common-features (JComponent sizes, button character styles and fonts, background images) so that future
  * changes in font or style of these classes will affect this one.*/
 
@@ -23,10 +23,11 @@ public abstract class GamePanel extends JPanel {
 
     //package private should be better
     /**Size of the Button based to the actual dimension of the screen.*/
+    
     public static final Dimension BUTTON_SIZE = new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 7);
 
     /**Constructs a GamePanel associated to the specified view and the title. Title is needed because GamePanel 
-     * subclasses are thought to be added to a JPanel managed by a {@link java.awt.CardLayout}.
+     * subclasses are thought to be added to a JPanel managed by a {@link CardLayout}.
      * @param view View instance to associate to this JPanel.
      * @param title identifier for CardLayout.*/
     public GamePanel(final View view, final String title) {
