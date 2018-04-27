@@ -33,8 +33,8 @@ public abstract class PowerUpImpl extends TimedEntity implements PowerUp {
     private Player player;
 
     /**
-     * @param id 
-     * @param position 
+     * @param id id of this powerUp
+     * @param position position of this powerUp
      * @param velocityX the velocity along the x axis
      * @param velocityY the velocity along the y axis
      * @param type the kind of buff this is

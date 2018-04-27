@@ -56,7 +56,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
         listEnemyY.clear();
     }
     /**
-    * @Override method of {@link InterfaceModelEnemy}.
+    * Method of {@link InterfaceModelEnemy}.
     * @param list list to add the number n to
     * @param n number to check.
     */
