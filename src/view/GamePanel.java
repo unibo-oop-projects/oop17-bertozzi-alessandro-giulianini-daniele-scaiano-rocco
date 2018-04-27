@@ -10,7 +10,7 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-/**Root class common to {@link MenuPanel}, {@link SelectionPlayerPanel}, {@link HighScoresPanel}. It gathers 
+/**Root abstract class common to {@link MenuPanel}, {@link SelectionPlayerPanel}, {@link HighScoresPanel}. It gathers 
  * all their common-features (JComponent sizes, button character styles and fonts, background images) so that future
  * changes in font or style of these classes will affect this one.*/
 
