@@ -8,7 +8,7 @@ import utilities.ImageLoader;
 /**
  * Class used to get the right image for the background of a window.
  */
-public final class BackgroundAnimator {
+public class BackgroundAnimator {
     private final ImageLoader loader = ImageLoader.getLoader();
     private final Image image;
 

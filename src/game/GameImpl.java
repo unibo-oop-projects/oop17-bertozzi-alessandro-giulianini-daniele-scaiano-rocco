@@ -37,7 +37,7 @@ public final class GameImpl implements Game {
     private final Player player1;
     private final Optional<Player> player2;
     private final Optional<List<AbstractEnemy>> enemies;
-    private final Optional<List<Obstacle>> asteroids;
+    private final Optional<List<Obstacle>> obstacles;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private final InterfaceLevel level;
@@ -60,7 +60,7 @@ public final class GameImpl implements Game {
         this.player1 = new Player(ID.PLAYER, this);
         this.playerPowerUps = new ArrayList<>();
         this.globalPowerUp = Optional.empty();
-        this.asteroids = Optional.of(new ArrayList<>());
+        this.obstacles = Optional.of(new ArrayList<>());
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.player2 = Optional.of(new Player(ID.PLAYER2, this));
             this.enemies = Optional.empty();
@@ -83,7 +83,7 @@ public final class GameImpl implements Game {
         }
         if (this.mode.equals(GameMode.SINGLEPLAYER) && !this.freeze) {
             this.enemies.get().forEach(e -> e.update());
-            this.asteroids.get().forEach(a -> a.update());
+            this.obstacles.get().forEach(a -> a.update());
             this.shots.get().forEach(s -> s.update());
         }
         this.bullets.forEach(b -> b.update());
@@ -105,7 +105,7 @@ public final class GameImpl implements Game {
     }
 
     private void clearEntitiesLeft() {
-        this.asteroids.get().forEach(a -> a.setDead());
+        this.obstacles.get().forEach(a -> a.setDead());
         this.bullets.forEach(b -> b.setDead());
         this.shots.get().forEach(s -> s.setDead());
         this.enemies.get().forEach(e -> e.setDead());
@@ -121,7 +121,7 @@ public final class GameImpl implements Game {
 
     @Override
     public void checkCollisions() {
-        this.checkForCollisions(Arrays.asList(this.player1), this.asteroids.get().stream().collect(Collectors.toList()));
+        this.checkForCollisions(Arrays.asList(this.player1), this.obstacles.get().stream().collect(Collectors.toList()));
         if (this.mode.equals(GameMode.MULTIPLAYER)) {
             this.checkForCollisions(Arrays.asList(this.player1), this.bullets.stream().filter(b -> b.getOwner() != this.player1.getID()).collect(Collectors.toList()));
             this.checkForCollisions(Arrays.asList(this.player2.get()), this.bullets.stream().filter(b -> b.getOwner() != this.player2.get().getID()).collect(Collectors.toList()));
@@ -131,7 +131,7 @@ public final class GameImpl implements Game {
             this.checkForCollisions(Arrays.asList(this.player1), this.enemies.get().stream().collect(Collectors.toList()));
             this.checkForCollisions(this.enemies.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
                     this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
-            this.checkForCollisions(this.asteroids.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
+            this.checkForCollisions(this.obstacles.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
                     this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
             this.checkForCollisions(Arrays.asList(this.player1), this.shots.get().stream().collect(Collectors.toList()));
             if (this.globalPowerUp.isPresent() && !this.globalPowerUp.get().isActivated() && this.globalPowerUp.get().getHitbox().intersects(this.player1.getHitbox())) {
@@ -170,8 +170,8 @@ public final class GameImpl implements Game {
                     .peek(e -> this.effects.add(new SpecialEffect(ID.EFFECT, e.getPosition(), e.getHitbox(), SpecialEffectType.EXPLOSION)))
                     .collect(Collectors.toList());
             deadEnemies.forEach(e -> this.enemies.get().remove(e));
-            final List<Obstacle> deadObstacles = this.asteroids.get().stream().filter(a -> a.isDead()).collect(Collectors.toList());
-            deadObstacles.forEach(o -> this.asteroids.get().remove(o));
+            final List<Obstacle> deadObstacles = this.obstacles.get().stream().filter(a -> a.isDead()).collect(Collectors.toList());
+            deadObstacles.forEach(o -> this.obstacles.get().remove(o));
             this.shots.get().removeIf(s -> s.isDead());
             if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isDead()) {
                 this.globalPowerUp = Optional.empty();
@@ -193,8 +193,8 @@ public final class GameImpl implements Game {
         if (this.enemies.isPresent()) {
             temp.addAll(this.enemies.get());
         }
-        if (this.asteroids.isPresent()) {
-            temp.addAll(this.asteroids.get());
+        if (this.obstacles.isPresent()) {
+            temp.addAll(this.obstacles.get());
         }
         if (this.shots.isPresent()) {
             temp.addAll(this.shots.get());
@@ -272,7 +272,7 @@ public final class GameImpl implements Game {
      * @return the list of obstacles currently in game
      */
     public List<Obstacle> getObstacles() {
-        return this.asteroids.get();
+        return this.obstacles.get();
     }
 
     /**
