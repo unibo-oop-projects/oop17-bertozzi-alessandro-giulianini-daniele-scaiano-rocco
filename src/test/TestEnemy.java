@@ -6,6 +6,8 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
 
+import org.junit.Test;
+
 import game.GameImpl;
 import game.GameMode;
 import game.ID;
@@ -30,7 +32,7 @@ public class TestEnemy {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testBasicEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy basic = new BasicEnemy(game);
@@ -48,7 +50,7 @@ public class TestEnemy {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testFastEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy fast = new FastEnemy(game);
@@ -66,7 +68,7 @@ public class TestEnemy {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testBigEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy big = new BigEnemy(game);
@@ -84,7 +86,7 @@ public class TestEnemy {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testSmartEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy smart = new SmartEnemy(game);
@@ -116,7 +118,7 @@ public class TestEnemy {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testBossEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy boss = new BossEnemy(game);
@@ -148,7 +150,7 @@ public class TestEnemy {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testShoot() {
         final Shot shot = new Shot(6, 6, DirEnemy.UP);
         assertNotNull(shot);
