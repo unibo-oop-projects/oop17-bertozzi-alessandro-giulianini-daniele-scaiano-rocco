@@ -47,10 +47,10 @@ public final class EndScreen extends JPanel {
     private final JButton text;
     private final String funnyText;
     /**
-     * @param mode the gameMode played
-     * @param player1Won the result of the game
-     * @param score 
-     * @param view 
+     * @param mode gameMode played
+     * @param player1Won result of the game
+     * @param score score achieved in this game
+     * @param view view that displays this panel
      */
     public EndScreen(final GameMode mode, final boolean player1Won, final int score, final View view) {
         super();

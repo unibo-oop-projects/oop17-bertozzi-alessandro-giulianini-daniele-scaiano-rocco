@@ -6,7 +6,7 @@ import game.ID;
 import utilities.Pair;
 
 /**
- * Class to create smart enemy {@linkSmartEnemy} extends the abstract class {@link AbstractEnemy}.
+ * Class to create smart enemy {@link SmartEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class SmartEnemy extends AbstractEnemy {
@@ -31,7 +31,7 @@ public class SmartEnemy extends AbstractEnemy {
         this.done = false;
     }
     /**
-     * Method of {@link InterfaccEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override
@@ -41,7 +41,7 @@ public class SmartEnemy extends AbstractEnemy {
         return this;
     }
     /**
-     * @Override method of {@Ilink InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {
@@ -88,7 +88,7 @@ public class SmartEnemy extends AbstractEnemy {
         setHitbox();
     }
     /**
-     * @Override method of {@link Entity}.
+     * Method of {@link game.Entity}.
      */
     @Override
     public void update() {
@@ -104,8 +104,8 @@ public class SmartEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link GameObject}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -120,7 +120,7 @@ public class SmartEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@Ilink InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public DirEnemy randomMovement() {

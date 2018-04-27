@@ -7,7 +7,7 @@ import game.ID;
 import utilities.Pair;
 
 /**
- * Class to create big enemy {@link BigEnemy} extends the abstract class {@ link AbstractEnemy}.
+ * Class to create big enemy {@link BigEnemy} extends the abstract class {@link AbstractEnemy}.
  *
  */
 public class BigEnemy extends AbstractEnemy {
@@ -36,7 +36,7 @@ public class BigEnemy extends AbstractEnemy {
         ran = new Random();
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link AbstractEnemy}.
      */
     @Override
@@ -47,7 +47,7 @@ public class BigEnemy extends AbstractEnemy {
         return this;
     }
     /**
-     * @Override method of {@link InteraceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      * @return {@link DirEnemy}.
      */
     @Override
@@ -66,7 +66,7 @@ public class BigEnemy extends AbstractEnemy {
         return dir;
     }
     /**
-    * @Override method of {@link Entity}.
+    * Method of {@link game.Entity}.
     */
     @Override
     public void update() {
@@ -90,8 +90,8 @@ public class BigEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link Entity}.
-     * @param entity {@link GameObject}.
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
      */
     @Override
     public void collide(final GameObject entity) {
@@ -106,7 +106,7 @@ public class BigEnemy extends AbstractEnemy {
         }
     }
     /**
-     * @Override method of {@link InterfaceEnemy}.
+     * Method of {@link InterfaceEnemy}.
      */
     @Override
     public void followPlayer() {
