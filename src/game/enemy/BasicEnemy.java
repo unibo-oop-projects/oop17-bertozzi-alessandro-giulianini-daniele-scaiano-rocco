@@ -36,7 +36,6 @@ public class BasicEnemy extends AbstractEnemy {
         this.game = game;
         this.done = false;
         ran = new Random();
-        dir = randomMovement();
     }
     /**
      * @Override method of {@link InterfaceEnemy}.
@@ -46,6 +45,7 @@ public class BasicEnemy extends AbstractEnemy {
     public AbstractEnemy createThisEnemy() {
         createEnemy();
         setHitbox();
+        dir = randomMovement();
         return this;
     }
     /**

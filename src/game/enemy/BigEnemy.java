@@ -19,8 +19,8 @@ public class BigEnemy extends AbstractEnemy {
     private static final int TIMESHOT = 100;
     private final Random ran;
     private final GameImpl game;
-    private int shotgun = 0;
-    private int count = 0;
+    private int shotgun;
+    private int count;
     private int life = 8;
     private boolean done;
     private DirEnemy dir;
@@ -34,7 +34,6 @@ public class BigEnemy extends AbstractEnemy {
         this.game = game;
         this.done = false;
         ran = new Random();
-        dir = randomMovement();
     }
     /**
      * @Override method of {@link InterfaceEnemy}.
@@ -44,6 +43,7 @@ public class BigEnemy extends AbstractEnemy {
     public AbstractEnemy createThisEnemy() {
         createEnemy();
         setHitbox();
+        dir = randomMovement();
         return this;
     }
     /**

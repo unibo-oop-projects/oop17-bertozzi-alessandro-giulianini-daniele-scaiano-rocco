@@ -17,7 +17,7 @@ public class SmartEnemy extends AbstractEnemy {
     private static final int TIMESHOT = 75;
     private final GameImpl game;
     private boolean done;
-    private int shotgun = 0;
+    private int shotgun;
     private int life = 3;
     private DirEnemy dir;
 
@@ -46,8 +46,8 @@ public class SmartEnemy extends AbstractEnemy {
     @Override
     public void followPlayer() {
         dir = null;
-        int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
-        int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
+        final int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
+        final int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
         if (this.getPosition().getX() == kingX) {
             if (kingY >= this.getPosition().getY()) {
                 this.getPosition().setY(this.getPosition().getY() + VEL);

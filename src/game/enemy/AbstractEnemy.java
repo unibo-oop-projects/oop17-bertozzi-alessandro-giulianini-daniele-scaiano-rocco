@@ -18,8 +18,7 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
     private static final int HEIGHT_Y = GameImpl.GAMEAREA_HEIGHT;
     private final InterfaceModelEnemy model;
     private final int vel;
-    private int hit;
-    private double number = 0.0;
+    private final int hit;
     private boolean done;
 
     /**
@@ -42,6 +41,7 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
      * @return {@link AbstractEnemy}.
      */
     protected AbstractEnemy createEnemy() {
+        double number;
         do {
             number = ThreadLocalRandom.current().nextDouble(0, WIDTH_X);
         } while ((number > WIDTH_X / 3 && number < (WIDTH_X * 2) / 3) || model.busyX((int) number));
@@ -51,6 +51,7 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
             number = ThreadLocalRandom.current().nextDouble(0, HEIGHT_Y);
         } while ((number > HEIGHT_Y / 4 && number < (HEIGHT_Y * 3) / 4) || model.busyY((int) number));
         this.getPosition().setY((int) number);
+        done = false;
         return this;
     }
     /**
@@ -69,7 +70,7 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
         setHitbox(new Rectangle(this.getPosition().getX() - (hit / 2), this.getPosition().getY() - (hit / 2), hit, hit));
     }
     /**
-     * Method to create the enemi's shots with {@link Shoot}.
+     * Method to create the enemi's shots with {@link Shot}.
      * @param dir {@link dir}.
      * @param game {@link game}.
      * @param id {@link ID}.
@@ -77,58 +78,58 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
     protected void createShot(final DirEnemy dir, final GameImpl game, final ID id) {
         if (id == ID.BOSS_ENEMY) {
             switch (dir) {
-            case UP: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + vel, dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, DirEnemy.U_R));
-            game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, DirEnemy.U_L));
+            case UP: game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() + vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, DirEnemy.U_R));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, DirEnemy.U_L));
             break;
-            case DOWN: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() - vel, dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, DirEnemy.D_R));
-            game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, DirEnemy.D_L));
+            case DOWN: game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() - vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, DirEnemy.D_R));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, DirEnemy.D_L));
             break;
-            case LEFT: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY(), dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, DirEnemy.U_L));
-            game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, DirEnemy.D_L));
+            case LEFT: game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY(), dir));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, DirEnemy.U_L));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, DirEnemy.D_L));
             break;
-            case RIGHT: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY(), dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, DirEnemy.U_R));
-            game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, DirEnemy.D_R));
+            case RIGHT: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY(), dir));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, DirEnemy.U_R));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, DirEnemy.D_R));
             break;
-            case U_R: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + vel, DirEnemy.UP));
-            game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY(), DirEnemy.RIGHT));
+            case U_R: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() + vel, DirEnemy.UP));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY(), DirEnemy.RIGHT));
             break;
-            case U_L: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + vel, DirEnemy.UP));
-            game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY(), DirEnemy.LEFT));
+            case U_L: game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() + vel, DirEnemy.UP));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY(), DirEnemy.LEFT));
             break;
-            case D_R: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() - vel, DirEnemy.DOWN));
-            game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY(), DirEnemy.RIGHT));
+            case D_R: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() - vel, DirEnemy.DOWN));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY(), DirEnemy.RIGHT));
             break;
-            case D_L: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, dir));
-            game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() - vel, DirEnemy.DOWN));
-            game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY(), DirEnemy.LEFT));
+            case D_L: game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() - vel, DirEnemy.DOWN));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY(), DirEnemy.LEFT));
             break;
             default: 
                 break;
             }
         } else {
             switch (dir) {
-            case UP: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() + vel, dir));
+            case UP: game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() + vel, dir));
             break;
-            case DOWN: game.getShoots().add(new Shoot(this.getPosition().getX(), this.getPosition().getY() - vel, dir));
+            case DOWN: game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() - vel, dir));
             break;
-            case LEFT: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY(), dir));
+            case LEFT: game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY(), dir));
             break;
-            case RIGHT: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY(), dir));
+            case RIGHT: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY(), dir));
             break;
-            case U_R: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, dir));
+            case U_R: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, dir));
             break;
-            case U_L: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, dir));
+            case U_L: game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, dir));
             break;
-            case D_R: game.getShoots().add(new Shoot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, dir));
+            case D_R: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, dir));
             break;
-            case D_L: game.getShoots().add(new Shoot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, dir));
+            case D_L: game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() - vel, dir));
             break;
             default: 
                 break;
@@ -136,10 +137,10 @@ public abstract class AbstractEnemy extends Entity implements InterfaceEnemy {
         }
     }
     /**
-     * Method to check the variable shootGun.
+     * Method to check the variable ShotGun.
      * @param shotgun 
      * @param timeShot 
-     * @return boolean: true if the shot {@link Shoot} can be create, false otherwise.
+     * @return boolean: true if the shot {@link Shot} can be create, false otherwise.
      */
     protected boolean checkShotgun(final int shotgun, final int timeShot) {
         return shotgun == timeShot ? true : false;

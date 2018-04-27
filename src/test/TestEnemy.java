@@ -3,6 +3,7 @@ package test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
 
 import game.GameImpl;
@@ -15,7 +16,7 @@ import game.enemy.BasicEnemy;
 import game.enemy.BigEnemy;
 import game.enemy.BossEnemy;
 import game.enemy.DirEnemy;
-import game.enemy.Shoot;
+import game.enemy.Shot;
 import game.enemy.AbstractEnemy;
 import utilities.Pair;
 
@@ -37,8 +38,8 @@ public class TestEnemy {
         basic.createThisEnemy();
         assertNotNull(basic);
         final Pair<Integer, Integer> position = basic.getPosition();
-        assertTrue(position != player.getPosition());
-        assertFalse(position == new Pair<Integer, Integer>(0, 0));
+        assertNotSame(position, player.getPosition());
+        assertNotSame(position, new Pair<Integer, Integer>(0, 0));
         basic.setDead();
         assertTrue(basic.isDead());
         basic.setAlive();
@@ -51,11 +52,12 @@ public class TestEnemy {
     public void testFastEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy fast = new FastEnemy(game);
+        final Player player = new Player(ID.PLAYER, game);
         fast.createThisEnemy();
         assertNotNull(fast);
         final Pair<Integer, Integer> position = fast.getPosition();
-        assertTrue(position != new Player(ID.PLAYER, game).getPosition());
-        assertFalse(position == new Pair<Integer, Integer>(0, 0));
+        assertNotSame(position, player.getPosition());
+        assertNotSame(position, new Pair<Integer, Integer>(0, 0));
         fast.setDead();
         assertTrue(fast.isDead());
         fast.setAlive();
@@ -68,11 +70,12 @@ public class TestEnemy {
     public void testBigEnemy() {
         final GameImpl game = new GameImpl(GameMode.SINGLEPLAYER);
         final AbstractEnemy big = new BigEnemy(game);
+        final Player player = new Player(ID.PLAYER, game);
         big.createThisEnemy();
         assertNotNull(big);
         final Pair<Integer, Integer> position = big.getPosition();
-        assertTrue(position != new Player(ID.PLAYER, game).getPosition());
-        assertFalse(position == new Pair<Integer, Integer>(0, 0));
+        assertNotSame(position, player.getPosition());
+        assertNotSame(position, new Pair<Integer, Integer>(0, 0));
         big.setDead();
         assertTrue(big.isDead());
         big.setAlive();
@@ -89,9 +92,9 @@ public class TestEnemy {
         smart.createThisEnemy();
         assertNotNull(smart);
         final Pair<Integer, Integer> position = smart.getPosition();
-        assertTrue(position != player.getPosition());
-        assertFalse(position == new Pair<Integer, Integer>(0, 0));
-        //smart.update();
+        assertNotSame(position, player.getPosition());
+        assertNotSame(position, new Pair<Integer, Integer>(0, 0));
+        smart.update();
         if (position.getX() > player.getPosition().getX()) {
             position.setX(position.getX() + smart.getVelocity().getX());
             assertEquals(position.getX(), smart.getPosition().getX());
@@ -121,8 +124,8 @@ public class TestEnemy {
         boss.createThisEnemy();
         assertNotNull(boss);
         final Pair<Integer, Integer> position = boss.getPosition();
-        assertTrue(position != player.getPosition());
-        assertFalse(position == new Pair<Integer, Integer>(0, 0));
+        assertNotSame(position, player.getPosition());
+        assertNotSame(position, new Pair<Integer, Integer>(0, 0));
         boss.update();
         if (position.getX() > player.getPosition().getX()) {
             position.setX(position.getX() + boss.getVelocity().getX());
@@ -147,7 +150,7 @@ public class TestEnemy {
      */
     @org.junit.Test
     public void testShoot() {
-        final Shoot shot = new Shoot(6, 6, DirEnemy.UP);
+        final Shot shot = new Shot(6, 6, DirEnemy.UP);
         assertNotNull(shot);
         assertEquals(new Pair<Integer, Integer>(0, 3), shot.getVelocity());
         assertEquals(new Pair<Integer, Integer>(EXPECTED, EXPECTED), shot.getPosition());

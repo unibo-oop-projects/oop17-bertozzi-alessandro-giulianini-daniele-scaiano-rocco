@@ -9,9 +9,9 @@ import java.util.List;
  */
 public class ModelEnemy implements InterfaceModelEnemy {
 
-    private List<Integer> listEnemyX;
-    private List<Integer> listEnemyY;
-    private int hit;
+    private final List<Integer> listEnemyX;
+    private final List<Integer> listEnemyY;
+    private final int hit;
     /**
      * Classic constructor of {@link ModelEnemy}.
      * @param hit hitbox.
@@ -27,7 +27,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
      */
     @Override
     public boolean busyX(final int n) {
-        for (int x : listEnemyX) {
+        for (final int x : listEnemyX) {
             if (x == n || (x >= n - hit && x <= n + hit)) {
                 return true;
             }
@@ -40,7 +40,7 @@ public class ModelEnemy implements InterfaceModelEnemy {
      */
     @Override
     public boolean busyY(final int n) {
-        for (int x : listEnemyY) {
+        for (final int x : listEnemyY) {
             if (x == n || (x >= n - hit && x <= n + hit)) {
                 return true;
             }

@@ -17,11 +17,10 @@ public class BossEnemy extends AbstractEnemy {
     private static final ID MYID = ID.BOSS_ENEMY;
     private static final int VEL = 1;
     private static final int TIMESHOT = 75;
-    private int shotgun = 0;
-    private int life = 0;
-    private boolean done;
+    private final GameImpl game;
+    private int shotgun;
+    private int life;
     private DirEnemy dir;
-    private GameImpl game;
 
     /**
      * Classic constructor for {@link BossEnemy}.
@@ -30,7 +29,6 @@ public class BossEnemy extends AbstractEnemy {
     public BossEnemy(final GameImpl game) {
         super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
         this.game = game;
-        this.done = false;
     }
     /**
      * @Override method of {@link InterfaceEnemy}.
@@ -43,6 +41,7 @@ public class BossEnemy extends AbstractEnemy {
         }
         this.life = game.getLevel();
         createEnemy();
+        deleteList();
         setHitbox();
         return this;
     }
@@ -52,8 +51,8 @@ public class BossEnemy extends AbstractEnemy {
     @Override
     public void followPlayer() {
         dir = null;
-        int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
-        int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
+        final int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
+        final int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
         if (this.getPosition().getX() == kingX) {
             if (kingY >= this.getPosition().getY()) {
                 this.getPosition().setY(this.getPosition().getY() + VEL);
@@ -99,10 +98,6 @@ public class BossEnemy extends AbstractEnemy {
     @Override
     public void update() {
         shotgun++;
-        if (!done) {
-            deleteList();
-            done = true;
-        }
         followPlayer();
         if (checkShotgun(shotgun, TIMESHOT)) {
             createShot(dir, game, MYID);

@@ -23,9 +23,9 @@ public class Level implements InterfaceLevel {
     private final ObstacleFactory obstacles;
     private final AbstractEnemy bossEnemy;
     private int myLevel = 1;
-    private int level = 1;
+    private int currentLevel = 1;
     private int nEnemy = 2;
-    private int count = 0;
+    private int count;
     private int nObstacle = 1;
 
     /**
@@ -40,7 +40,7 @@ public class Level implements InterfaceLevel {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
             createSomething();
         } else {
-            nextLevelMulti();
+            count++;
         }
     }
     /**
@@ -49,7 +49,7 @@ public class Level implements InterfaceLevel {
     @Override
     public void nextLevelSingle() {
         game.getPlayer().get(0).resetPosition();
-        level++;
+        currentLevel++;
         myLevel++;
         if (myLevel <= LEVELBOSS) {
             createSomething();
@@ -90,7 +90,7 @@ public class Level implements InterfaceLevel {
      */
     @Override
     public int getLevel() {
-        return this.level;
+        return this.currentLevel;
     }
     /**
      * @Override method of {@link InterfaceLevel}.
@@ -98,7 +98,7 @@ public class Level implements InterfaceLevel {
     @Override
     public void resetLevel() {
         myLevel = 1;
-        level = 1;
+        currentLevel = 1;
         nEnemy = 2;
         nObstacle = 1;
     }
@@ -107,10 +107,10 @@ public class Level implements InterfaceLevel {
      */
     private void createPowerUps() {
         if (game.getMode() == GameMode.SINGLEPLAYER) {
-            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.currentLevel));
             game.setGlobalPowerUp(this.puSpawner.spawnGlobalPowerUp().orElse(null));
         } else {
-            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.level));
+            game.getPlayerPowerUps().addAll(this.puSpawner.spawnPlayerPowerUps(this.currentLevel));
         }
     }
     /**
@@ -121,7 +121,7 @@ public class Level implements InterfaceLevel {
         if (count == (TIME_TO_SPAWN_POWER_UPS)) {
             createPowerUps();
             count = 0;
-            level++;
+            currentLevel++;
         }
         count++;
     }
