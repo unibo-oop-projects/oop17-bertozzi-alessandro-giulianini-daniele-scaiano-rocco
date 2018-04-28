@@ -60,17 +60,15 @@ public class MenuPanel extends GamePanel {
         if (this.type == MenuType.Pause) {
             this.prepareButton("Back To Game", this).addActionListener(e -> {
                 this.getView().getObserver().update(this, ViewState.RESUME);
-                this.getView().switchWindow(this, GameWindow.TITLE);   //è già inserita, switcho e basta, sono a posto
-                //this.getView().switchWindow(this, MenuPanel.TITLE); 
-                //this.highScoresScreen.display();
+                this.getView().switchWindow(this, GameWindow.TITLE);
                 this.getView().start();
             });
         }
         this.prepareButton("New Game", this).addActionListener(e -> {
         if (this.type == MenuType.Pause) {
-                this.getView().getObserver().update(this, ViewState.ABORT); //abortisco questo,non ho bisogno di fare nulla, sarà il quit che fa ritornare nel menu
+                this.getView().getObserver().update(this, ViewState.ABORT);
             } else {
-                this.selectionPlayerScreen.display();       //con questo nell'action listener del bottone istanzio un nuovo mondo
+                this.selectionPlayerScreen.display();
             }
         });
         this.prepareButton("Instructions", this).addActionListener(e -> {
@@ -84,15 +82,13 @@ public class MenuPanel extends GamePanel {
         this.prepareButton("Close", this).addActionListener(e -> {
             if (this.type == MenuType.Pause) {
                 this.getView().getObserver().update(this, ViewState.ABORT);
-                //new EndScreen().display();
             }
-            Runtime.getRuntime().exit(0);        //System.exit(0);
+            Runtime.getRuntime().exit(0);
         });
         this.add(Box.createVerticalGlue());
     }
 
     private void displayInstructionPanel() {
-        //this.view.getController().getInstructions() ??
         JOptionPane.showMessageDialog(this, "Singleplayer:"
                 + "\nPlayer moves by pressing arrow keys. " 
                 + "\nPlayer shots by pressing L key."

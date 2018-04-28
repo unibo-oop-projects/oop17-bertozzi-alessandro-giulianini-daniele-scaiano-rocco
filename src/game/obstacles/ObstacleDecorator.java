@@ -52,17 +52,17 @@ public abstract class ObstacleDecorator extends Obstacle {
     /**{@link game.Entity#isDead()}. */
     @Override
     public boolean isDead() {
-        return this.decorated.isDead();         //strategy
+        return this.decorated.isDead();
     }
     @Override
     /**{@link game.Entity#setDead()}. */
     public void setDead() {
-        this.decorated.setDead();       //strategy
+        this.decorated.setDead();
     }
     /**{@link Obstacle#updateEntity()}. */
     @Override
     public void updateEntity() {
-        this.decorated.updateEntity();      //strategy
+        this.decorated.updateEntity();
     }
     /** @return encapsulated obstacle.*/
     protected Obstacle getDecorated() {
@@ -174,80 +174,4 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
     }
 
-    /**
-     * Class that model obstacles with a limited range of time before being removed from the game area (dying).
-     */
-    public static final class ArmouredObstacle extends ObstacleDecorator {
-        private static final int ARMOUR_INITIAL_LIFE = 2;
-        private int armourLife;
-        /**
-         * creates a {@link TimeLimitedObstacle} instance.
-         * @param obstacle obstacle
-         */
-        public ArmouredObstacle(final Obstacle obstacle) {
-            super(obstacle, 
-                    obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
-                            :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
-                                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.TML_ENL_BNC_OBSTACLE : ID.TML_ENL_OBSTACLE);
-            this.armourLife = ARMOUR_INITIAL_LIFE;
-        }
-        @Override
-        public void collide(final GameObject entity) {
-            this.armourLife--;
-            if (this.armourLife <= 0) {
-                this.getDecorated().collide(entity);
-            }
-        }
-    }
-
-//
-//    public static final class CircularMovingVel extends ObstacleDecorator { //per fargli cambiare v bisogna assegnarlo solo ad un simple che non cambia la vlocità
-//        private double x=0;
-//        Pair<Double, Double> decoratedInitialVelocity;
-//        /**
-//         * creates a {@link CircularMoving} instance.
-//         * @param obstacle a obstacle
-//         */
-//        public CircularMovingVel(final Obstacle obstacle) {
-//            super(obstacle, obstacle instanceof SimpleObstacle ? ID.ACC_BNC_OBSTACLE : ID.ACC_BNC_OBSTACLE/*ID.SMP_OBSTACLE : ID.TML_OBSTACLE*/);
-//            this.decoratedInitialVelocity = new Pair<Double, Double>(obstacle.getVelocity().getX(),obstacle.getVelocity().getY());
-//        }
-//        @Override
-//        public void collide(Entity entity) {
-//            this.getDecorated().collide(entity);
-//        }
-//        @Override
-//        public void updateEntity() {
-//            System.out.println("velocity:" + this.getVelocity());
-//            x+=0.1;
-//            this.setVelocity(/*Math.round*/Math.round(5*Math.cos(x) ) + this.decoratedInitialVelocity.getX(), /*Math.round*/Math.round(5*Math.sin(x)) + this.decoratedInitialVelocity.getY());
-//            this.getDecorated().updateEntity();
-//        }
-//    }
-
-//    to eventually add..
-//    /**
-//     * Obstacle class that causes multiple damages during a collision with the player.
-//     */
-//    public static final class MultipleDamageObstacle extends ObstacleDecorator {
-//        /**
-//         * creates a {@link MultipleDamageObstacle} instance.
-//         * @param obstacle obstacle
-//         */
-//        public MultipleDamageObstacle(final Obstacle obstacle) {
-//            super(obstacle, 
-//                    obstacle instanceof SimpleObstacle ? ID.MUL_OBSTACLE
-//                    :  obstacle instanceof BouncingObstacle ? ID.MUL_MOV_OBSTACLE
-//                    : ((ObstacleDecorator) obstacle).getDecorated() instanceof BouncingObstacle ? ID.MUL_VUL_MOV_OBSTACLE : ID.MUL_VUL_OBSTACLE);
-//        }
-//        @Override
-//        public void collide(final Entity entity) {
-//        }
-//        @Override
-//        public void updateEntity() {
-//            this.getDecorated().updateEntity();
-//        }
-//        /*When the player collides with a MultipleDamageObstacle, it gets multi-damaged by only recognizing its ID. There's no
-//         * need to change this class behavior because checkCollision by the player-side is performed by the player itself.*/
-//    }
 }

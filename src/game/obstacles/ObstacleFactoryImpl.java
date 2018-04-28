@@ -16,10 +16,10 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
     private static final int MIN_SIDE_LENGTH = 40;
     private static final int MAX_SIDE_LENGTH = 80;
 
-    private static final int MIN_VELOCITY = 0; //negative cause they spawns at the top 
+    private static final int MIN_VELOCITY = 0; //positive cause they spawns at the top 
     private static final int MAX_VELOCITY = 8;
 
-    private final Iterator<Integer> radius = rd.ints(MIN_SIDE_LENGTH, MAX_SIDE_LENGTH).iterator();
+    private final Iterator<Integer> sideLength = rd.ints(MIN_SIDE_LENGTH, MAX_SIDE_LENGTH).iterator();
     private final Iterator<Integer> velocities = rd.ints(MIN_VELOCITY, MAX_VELOCITY).iterator();
 
     /** {@inheritDoc}*/
@@ -28,7 +28,7 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         return new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                     this.getRandomVelocity(),
                                                                                     this.getRandomVelocity(),
-                                                                                    this.getRandomRadius());
+                                                                                    this.getRandomSideLength());
     }
 
     /** {@inheritDoc}*/
@@ -86,14 +86,14 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         final List<Obstacle> list = new ArrayList<>();
         final int vx = this.getRandomVelocity();
         final int vy = this.getRandomVelocity();
-        final int radius = this.getRandomRadius();
+        final int sideLength = this.getRandomSideLength();
         final Pair<Integer, Integer> position = this.getRandomGameSpaceLocation();
-        final int distance = distanceCoefficient * radius;
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, radius)));      //centro
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() + distance), vx, vy, radius)));     //sopra
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() - distance, position.getY()), vx, vy, radius)));     //sx
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() + distance, position.getY()), vx, vy, radius)));     //dx
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() - distance), vx, vy, radius)));     //sotto
+        final int distance = distanceCoefficient * sideLength;
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, sideLength)));      //centro
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() + distance), vx, vy, sideLength)));     //sopra
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() - distance, position.getY()), vx, vy, sideLength)));     //sx
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() + distance, position.getY()), vx, vy, sideLength)));     //dx
+        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() - distance), vx, vy, sideLength)));     //sotto
         return list;
     }
 
@@ -101,11 +101,11 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
         return this.velocities.next();
     }
 
-    private int getRandomRadius() {
-        return this.radius.next();
+    private int getRandomSideLength() {
+        return this.sideLength.next();
     }
 
-    private Pair<Integer, Integer> getRandomGameSpaceLocation() { //to improve (now it spawns only on the top of the gameArea)
+    private Pair<Integer, Integer> getRandomGameSpaceLocation() {
         return new Pair<Integer, Integer>(this.rd.nextInt(GameImpl.GAMEAREA_WIDTH - 2 * MAX_SIDE_LENGTH) + MAX_SIDE_LENGTH, MAX_SIDE_LENGTH);
 
     }

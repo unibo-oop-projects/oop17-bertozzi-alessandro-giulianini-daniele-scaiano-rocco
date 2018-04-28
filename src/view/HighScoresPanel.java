@@ -10,7 +10,6 @@ import java.util.stream.Collectors;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
-//import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
@@ -61,7 +60,6 @@ public class HighScoresPanel extends GamePanel {
         });
 
         this.add(Box.createVerticalGlue());
-        //this.updateHighScorePanel();
     }
 
     /**Displays the panel after getting the scores refreshed. */
@@ -72,7 +70,7 @@ public class HighScoresPanel extends GamePanel {
     }
 
     private void updateHighScorePanel() {
-        this.getView().getObserver().update(this, ViewState.HIGHSCORES);        //a mio parere questa chiamata va nell'EndScreen, dopo che il giocatore setta un nuovo highscore. non qua.
+        this.getView().getObserver().update(this, ViewState.HIGHSCORES);
         this.jt.setText(this.highscores.stream().collect(Collectors.joining("\n"))); 
     }
 

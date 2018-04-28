@@ -18,7 +18,6 @@ public abstract class GamePanel extends JPanel {
     private final String title;
     private final BackgroundAnimator animator = new BackgroundAnimator(MenuPanel.TITLE);
 
-    //package private should be better
     /**Size of the Button based to the actual dimension of the screen.*/
     public static final Dimension BUTTON_SIZE = new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 7);
 
@@ -37,7 +36,6 @@ public abstract class GamePanel extends JPanel {
         this.view.switchWindow(this, this.title);
     }
 
-    //package private
     /**
      *@param title text to set the button to.
      *@param panel panel to add the button to.
@@ -45,8 +43,6 @@ public abstract class GamePanel extends JPanel {
     protected JButton prepareButton(final String title, final JPanel panel /*,String pathToImage*/) {
         final JButton button = new JButton(title);
         button.setMaximumSize(new Dimension(BUTTON_SIZE.width, BUTTON_SIZE.height / 2));
-                            //button.setIcon(new ImageIcon(this.loadImage(pathToImage).getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
-                            //button.setIcon(new ImageIcon(this.ii.getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)) );
         button.setFont(new Font("BankGothic Md BT", Font.HANGING_BASELINE, BUTTON_SIZE.height / 3));
         button.setBackground(Color.WHITE);
         button.setAlignmentX(CENTER_ALIGNMENT);

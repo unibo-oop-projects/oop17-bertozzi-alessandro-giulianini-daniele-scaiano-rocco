@@ -34,7 +34,7 @@ public class SelectionPlayerPanel extends GamePanel {
 
         final JLabel title = new JLabel("Select player Mode");
         title.setAlignmentX(CENTER_ALIGNMENT);
-        title.setFont(new Font("BankGothic Md BT", Font.BOLD, BUTTON_SIZE.height * 2 / 3)); //oppure /2
+        title.setFont(new Font("BankGothic Md BT", Font.BOLD, BUTTON_SIZE.height * 2 / 3));
         title.setForeground(Color.WHITE);
 
         this.add(title);
@@ -53,7 +53,7 @@ public class SelectionPlayerPanel extends GamePanel {
         this.prepareButton(GameMode.SINGLEPLAYER.name(), modes).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), modes).addActionListener(al);
         this.prepareButton("back", this).addActionListener(e -> {
-            this.getView().switchWindow(this, MenuPanel.TITLE);     //questo è il titolo che ho messo nel costruttore del Menu
+            this.getView().switchWindow(this, MenuPanel.TITLE);
         });
         this.add(Box.createVerticalGlue());
     }

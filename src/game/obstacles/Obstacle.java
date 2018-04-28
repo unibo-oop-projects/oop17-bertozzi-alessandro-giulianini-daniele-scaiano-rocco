@@ -34,8 +34,8 @@ public abstract class Obstacle extends Entity {
      */
     @Override
     public void update() {
-        this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX()/**dt*/);
-        this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY()/**dt*/);
+        this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+        this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
         ((ObstacleHitBox) (this.getHitbox())).updateHitBox(this.getPosition());
         this.updateEntity();
     }

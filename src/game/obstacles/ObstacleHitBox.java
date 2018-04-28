@@ -34,7 +34,6 @@ public class ObstacleHitBox extends Rectangle {
      * : {@link game.GameImpl#GAMEAREA_WIDTH}, {@link game.GameImpl#GAMEAREA_HEIGHT}.
      */
     public boolean isOutOfGameArea() {
-//        final Rectangle gameArea = new Rectangle(0, 0, ViewImpl.SCREEN_WIDTH, ViewImpl.SCREEN_HEIGHT);
         final Rectangle gameArea = new Rectangle(0, 0, GameImpl.GAMEAREA_WIDTH, GameImpl.GAMEAREA_HEIGHT);
         return !gameArea.contains(this) && !gameArea.intersects(this);
     }
