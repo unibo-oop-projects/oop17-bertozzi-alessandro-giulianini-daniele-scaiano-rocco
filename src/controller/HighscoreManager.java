@@ -75,7 +75,7 @@ public class HighscoreManager {
             }
             try {
                 bw = new BufferedWriter(new FileWriter(new File(FILE_NAME)));
-                for (int i = 0; i < highscores.size(); i++) {
+                for (int i = 0; i <= LAST_HIGHSCORE_INDEX; i++) {
                     bw.write(Integer.toString(highscores.get(i)));
                     bw.newLine();
                 }
