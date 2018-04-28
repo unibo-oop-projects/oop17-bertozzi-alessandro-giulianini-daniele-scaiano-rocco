@@ -13,10 +13,18 @@ import javax.swing.JPanel;
 
 import game.GameMode;
 
+/**
+ * Panel displayed after clicking "newGame" button. It submits to the user the opportunity to enter the SinglePlayer
+ * mode or the MultiPlayer mode, eventually to return to the previous (starting) panel.
+ */
 public class SelectionPlayerPanel extends GamePanel {
 
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Constructs a SelectionPlayerPanel instance attached to the view.
+     * @param view the View instance associated with the game.
+     */
     public SelectionPlayerPanel(final View view) {
         super(view, "SelectionPlayerPanel");
 
@@ -40,7 +48,7 @@ public class SelectionPlayerPanel extends GamePanel {
         this.add(modes);
 
         final ActionListener al = e -> {
-            this.getView().getObserver().notify(this, GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()).equals(GameMode.SINGLEPLAYER) ? ViewState.START_SINGLEPLAYER : ViewState.START_MULTIPLAYER);
+            this.getView().getObserver().update(this, GameMode.valueOf(GameMode.class, ((JButton) (e.getSource())).getText()).equals(GameMode.SINGLEPLAYER) ? ViewState.START_SINGLEPLAYER : ViewState.START_MULTIPLAYER);
         };
         this.prepareButton(GameMode.SINGLEPLAYER.name(), modes).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), modes).addActionListener(al);

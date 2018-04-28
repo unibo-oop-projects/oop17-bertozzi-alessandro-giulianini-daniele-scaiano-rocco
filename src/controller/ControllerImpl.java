@@ -6,6 +6,7 @@ import game.GameMode;
 import game.GameState;
 import view.GamePanel;
 import view.GameWindow;
+import view.HighScoresPanel;
 import view.View;
 import view.ViewState;
 
@@ -49,39 +50,24 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void abortGameLoop() {
-        if (this.gameLoop != null) {
-            this.gameLoop.abort();
-        }
-    }
-
-    @Override
-    public void pauseGameLoop() {
-        this.gameLoop.stop();
-    }
-
-    @Override
-    public void resumeGameLoop() {
-        this.gameLoop.resume();
-    }
-
-    @Override
     public GameState checkGameState() {
         return this.game.getState();
     }
 
     @Override
-    public void notify(final GamePanel panel, final ViewState state) {
-        if (state.equals(ViewState.HIGHSCORES)) {
-            panel.setHighscores(highscore.getHighscores());
+    public void update(final GamePanel panel, final ViewState state) {
+        if (state.equals(ViewState.HIGHSCORES) && panel instanceof HighScoresPanel) {
+            ((HighScoresPanel) panel).setHighscores(highscore.getHighscores());
         } else if (state.equals(ViewState.RESUME)) {
             this.gameLoop.resume();
         } else if (state.equals(ViewState.ABORT)) {
             this.gameLoop.abort();
         } else if (state.equals(ViewState.START_SINGLEPLAYER)) {
             this.startGame(GameMode.SINGLEPLAYER);
+        } else if (state.equals(ViewState.PAUSE)) {
+            this.gameLoop.stop();
         } else {
-            this.startGame(GameMode.SINGLEPLAYER);
+            this.startGame(GameMode.MULTIPLAYER);
         }
     }
 

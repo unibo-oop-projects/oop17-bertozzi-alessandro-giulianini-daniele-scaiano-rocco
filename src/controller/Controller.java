@@ -14,21 +14,6 @@ public interface Controller extends ViewObserver {
     void setView(View view);
 
     /**
-     * Stops the gameLoop.
-     */
-    void abortGameLoop();
-
-    /**
-     * Pauses the game.
-     */
-    void pauseGameLoop();
-
-    /**
-     * Resumes the game.
-     */
-    void resumeGameLoop();
-
-    /**
      * Checks if the game is running, paused or ended.
      * @return the state of the game
      */

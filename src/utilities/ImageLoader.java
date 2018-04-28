@@ -90,11 +90,15 @@ public final class ImageLoader {
                 this.backgroundImages.put(GameWindow.TITLE, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/bulletSpeedUp.png");
                 this.powerUpAnimations.put(new Pair<>(ID.POWER_UP, PowerUpType.FIRE_RATE_BOOST), loadMultipleImages(imgURL));
-                imgURL = ImageLoader.class.getResource("/enemy.png");
+                imgURL = ImageLoader.class.getResource("/basicEnemy.png");
                 this.entityImages.put(ID.BASIC_ENEMY, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/smartEnemy.png");
                 this.entityImages.put(ID.SMART_ENEMY, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/bigEnemy.png");
                 this.entityImages.put(ID.BIG_ENEMY, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/fastEnemy.png");
                 this.entityImages.put(ID.FAST_ENEMY, loadSingleImage(imgURL));
+                imgURL = ImageLoader.class.getResource("/bossEnemy.png");
                 this.entityImages.put(ID.BOSS_ENEMY, loadSingleImage(imgURL));
                 imgURL = ImageLoader.class.getResource("/explosion.png");
                 this.specialEffectsAnimations.put(new Pair<>(ID.EFFECT, SpecialEffectType.EXPLOSION), loadMultipleImages(imgURL));
@@ -157,7 +161,7 @@ public final class ImageLoader {
             final BufferedImage img = ImageIO.read(url);
             IntStream.rangeClosed(0, rows).forEach(i -> IntStream.rangeClosed(0, cols).forEach(j -> {
                 list.add(img.getSubimage(j * width, i * height, width, height));
-                System.out.println("Loaded" + i + " " + j);
+//                System.out.println("Loaded" + i + " " + j);
             }));
         } catch (final IOException e) {
             System.out.println("Error loading SpriteSheet");

@@ -7,7 +7,7 @@ public enum PowerUpType {
     /**
      * Regenerates some health to the player.
      */
-    HEALTH_RECOVERY(false, 1),
+    HEALTH_RECOVERY(false, 0),
 
     /**
      * Speeds ups the player.
@@ -28,7 +28,7 @@ public enum PowerUpType {
      * I don't want to tell what this does. Get one and you'll see.
      * Caution. It's a nuclear weapon.
      */
-    NUKE(false, 1),
+    NUKE(false, 0),
 
     /**
      * I don't want to tell what this does. Get one and you'll see.

@@ -49,7 +49,7 @@ public abstract class Obstacle extends Entity {
      * Class that models the simplest version of an obstacle: vulnerable, moving, but not bouncing against the edges and other entities.
      */
     public static class SimpleObstacle extends Obstacle {
-        private static final int SIMPLE_OBSTACLE_LIFE = 5;
+        private static final int SIMPLE_OBSTACLE_LIFE = 3;
         private int life = SIMPLE_OBSTACLE_LIFE;
         /**Constructs a {@link SimpleObstacle} with the specified position, velocity and with a square hitBox with a side sideLength long.
          * @param position to place the object.
