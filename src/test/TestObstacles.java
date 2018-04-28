@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 import game.ID;
-import game.obstacles.Obstacle;
+import game.obstacles.AbstractObstacle;
 import game.obstacles.ObstacleDecorator;
 import game.obstacles.ObstacleFactory;
 import game.obstacles.ObstacleFactoryImpl;
@@ -47,13 +47,13 @@ public class TestObstacles {
         assertEquals("velocity direction should be switched.", velocityBeforeCollision.getY().intValue(), -velocityAfterCollision.getY().intValue());     //poi da togliere il delta..
     }
 
-    private Obstacle createObstacleCrossingGameArea() {
+    private AbstractObstacle createObstacleCrossingGameArea() {
         final int xCoordNearBoundary = 5;
         final int yCoordNearBoundary = 5;
         final int velocityX = -10;
         final int velocityY = 8;
         final Pair<Integer, Integer> position = new Pair<>(xCoordNearBoundary, yCoordNearBoundary);
-        return new Obstacle.SimpleObstacle(position, 0, velocityX, velocityY);
+        return new AbstractObstacle.SimpleObstacle(position, 0, velocityX, velocityY);
     }
 
     /**
@@ -61,7 +61,7 @@ public class TestObstacles {
      */
     @Test
     public void testTimeLimitedObstacle() {
-        final Obstacle to = OF.createTimeLimitedObstacle();
+        final AbstractObstacle to = OF.createTimeLimitedObstacle();
         final int timeLife = 600;
         Stream.iterate(0, i -> i + 1).limit(timeLife).forEach(x -> to.update());
         assertTrue("Obstacle should be dead.", to.isDead());
@@ -72,7 +72,7 @@ public class TestObstacles {
      */
     @Test
     public void testEnlargingObstacle() {
-        final Obstacle eo = OF.createEnlargingObstacle();
+        final AbstractObstacle eo = OF.createEnlargingObstacle();
         final Rectangle previousHitbox = eo.getHitbox();
         final int timeRate = 200;
         Stream.iterate(0, i -> i + 1).limit(timeRate).forEach(x -> eo.update());
@@ -85,7 +85,7 @@ public class TestObstacles {
      */
     @Test
     public void testTimeLimitedEnlargingObstacle() {
-        final Obstacle eo = OF.createTimeLimitedEnlargingObstacle();
+        final AbstractObstacle eo = OF.createTimeLimitedEnlargingObstacle();
         final Rectangle previousHitbox = eo.getHitbox();
         final int time = 500;
         Stream.iterate(0, i -> i + 1).limit(time).forEach(x -> eo.update());

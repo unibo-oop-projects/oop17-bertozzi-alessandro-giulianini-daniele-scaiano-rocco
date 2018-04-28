@@ -9,15 +9,15 @@ import game.Player;
 import utilities.Pair;
 
 /**
- * Abstract root class common to all {@link Obstacle}-decorators instances.
+ * Abstract root class common to all {@link AbstractObstacle}-decorators instances.
  */
-public abstract class ObstacleDecorator extends Obstacle {
-    private final Obstacle decorated;
-    /** Constructor used by all {@link ObstacleDecorator} subclasses. Subclasses allow to create a hierarchy of {@link Obstacle}s
+public abstract class ObstacleDecorator extends AbstractObstacle {
+    private final AbstractObstacle decorated;
+    /** Constructor used by all {@link ObstacleDecorator} subclasses. Subclasses allow to create a hierarchy of {@link AbstractObstacle}s
      * with different behaviors by simply composing subclasses instances each responsible of one specific feature.
      * @param obstacle a obstacle. 
      * @param id id*/
-    public ObstacleDecorator(final Obstacle obstacle, final ID id) {
+    public ObstacleDecorator(final AbstractObstacle obstacle, final ID id) {
         super(id);
         this.decorated = obstacle;
     }
@@ -59,13 +59,13 @@ public abstract class ObstacleDecorator extends Obstacle {
     public void setDead() {
         this.decorated.setDead();
     }
-    /**{@link Obstacle#updateEntity()}. */
+    /**{@link AbstractObstacle#updateEntity()}. */
     @Override
     public void updateEntity() {
         this.decorated.updateEntity();
     }
     /** @return encapsulated obstacle.*/
-    protected Obstacle getDecorated() {
+    protected AbstractObstacle getDecorated() {
         return this.decorated;
     }
 
@@ -78,7 +78,7 @@ public abstract class ObstacleDecorator extends Obstacle {
          * creates a {@link BouncingObstacle} instance.
          * @param obstacle an obstacle
          */
-        public BouncingObstacle(final Obstacle obstacle) {
+        public BouncingObstacle(final AbstractObstacle obstacle) {
             super(obstacle, ID.BNC_OBSTACLE);
         }
         @Override
@@ -119,7 +119,7 @@ public abstract class ObstacleDecorator extends Obstacle {
          * creates a {@link ObstacleDecorator.EnlargingObstacle} instance.
          * @param obstacle a obstacle
          */
-        public EnlargingObstacle(final Obstacle obstacle) {
+        public EnlargingObstacle(final AbstractObstacle obstacle) {
             super(obstacle, obstacle instanceof SimpleObstacle ? ID.ENL_OBSTACLE : ID.ENL_BNC_OBSTACLE);
             timer = 0;
         }
@@ -150,7 +150,7 @@ public abstract class ObstacleDecorator extends Obstacle {
          * creates a {@link TimeLimitedObstacle} instance.
          * @param obstacle obstacle
          */
-        public TimeLimitedObstacle(final Obstacle obstacle) {
+        public TimeLimitedObstacle(final AbstractObstacle obstacle) {
             super(obstacle, 
                     obstacle instanceof SimpleObstacle ? ID.TML_OBSTACLE
                             :  obstacle instanceof BouncingObstacle ? ID.TML_BNC_OBSTACLE
