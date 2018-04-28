@@ -53,7 +53,7 @@ public class SelectionPlayerPanel extends GamePanel {
         this.prepareButton(GameMode.SINGLEPLAYER.name(), modes).addActionListener(al);
         this.prepareButton(GameMode.MULTIPLAYER.name(), modes).addActionListener(al);
         this.prepareButton("back", this).addActionListener(e -> {
-            this.getView().switchWindow(this, "Menu");     //questo è il titolo che ho messo nel costruttore del Menu
+            this.getView().switchWindow(this, MenuPanel.TITLE);     //questo è il titolo che ho messo nel costruttore del Menu
         });
         this.add(Box.createVerticalGlue());
     }
