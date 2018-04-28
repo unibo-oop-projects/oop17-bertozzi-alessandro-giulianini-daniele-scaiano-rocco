@@ -26,7 +26,7 @@ public final class EndScreen extends JPanel {
     /**
      * 
      */
-    private static final long serialVersionUID = 5230663505241169614L;
+    private static final long serialVersionUID = -3071972695129617473L;
 
     /**
      * A string identifying this panel.
