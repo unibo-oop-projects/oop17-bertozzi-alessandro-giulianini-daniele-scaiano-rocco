@@ -8,6 +8,7 @@ import game.Game;
 import game.GameMode;
 import game.GameState;
 import view.EndScreen;
+import view.MenuPanel;
 import view.View;
 
 /**
@@ -27,6 +28,7 @@ public final class GameLoop implements Runnable {
     private final View view;
     private final HighscoreManager highscore;
     private final KeyInput input;
+    private final MenuPanel pauseMenu;
 
     /**
      * @param game the model of the game
@@ -40,6 +42,7 @@ public final class GameLoop implements Runnable {
         this.highscore = highscore;
         this.input = input;
         this.state = GameLoopState.READY;
+        this.pauseMenu = new MenuPanel(view, MenuType.Pause);
     }
  
     /**
@@ -69,6 +72,9 @@ public final class GameLoop implements Runnable {
         int frames = 0;
 
         while (!this.state.equals(GameLoopState.ENDED)) {
+            if (this.state.equals(GameLoopState.PAUSED)) {
+                this.view.switchWindow(this.pauseMenu, MenuPanel.TITLE_PAUSE);
+            }
             while (this.state.equals(GameLoopState.PAUSED)) {
                 try {
                     Thread.sleep((long) (NANOSECONDS_PER_FRAME / NANO_TO_MILLI));

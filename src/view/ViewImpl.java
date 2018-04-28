@@ -68,23 +68,14 @@ public final class ViewImpl extends JFrame implements View {
                                                          .get();
         window.render(gameEntities, score, level);
     }
-    /**
-     * Adds a new Window to the cardLayout.
-     * 
-     * @param window the new Window to be added
-     * @param title a String identifying the new Window
-     */
-    private void addWindow(final JPanel window, final String title) {
-        if (!this.currentCards.contains(title)) {
-            this.cards.addLayoutComponent(window, title);
-            this.mainPanel.add(window, title);
-            this.currentCards.add(title);
-        }
-    }
 
     @Override
     public void switchWindow(final JPanel window, final String title) {
-        this.addWindow(window, title);
+        if (!this.currentCards.contains(title)) {
+            this.currentCards.add(title);
+            this.cards.addLayoutComponent(window, title);
+            this.mainPanel.add(window, title);
+        }
         this.cards.show(this.mainPanel, title);
     }
 
