@@ -126,14 +126,17 @@ public abstract class ObstacleDecorator extends Obstacle {
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
-            timer++;
-            if (timer % TIME_RATE == 0) {
-                this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
-            }
+            this.enlarge();
         }
         @Override
         public void collide(final GameObject entity) {
             this.getDecorated().collide(entity);
+        }
+        private void enlarge() {
+            timer++;
+            if (timer % TIME_RATE == 0) {
+                this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
+            }
         }
     }
 
@@ -155,15 +158,15 @@ public abstract class ObstacleDecorator extends Obstacle {
             this.timer = TIME_LIFE;
         }
         @Override
-        public void collide(final GameObject entity) {      //it dies immediately after colliding with the player
+        public void collide(final GameObject entity) {
             this.getDecorated().collide(entity);
-            if (entity instanceof Player) { //to try, eventually to remove 
-                this.setDead();
-            }
         }
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
+            this.decreaseTimeLife();
+        }
+        private void decreaseTimeLife() {
             timer--;
             if (timer <= 0) {
                 this.setDead();
