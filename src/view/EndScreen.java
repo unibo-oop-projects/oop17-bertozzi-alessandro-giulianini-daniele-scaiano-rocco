@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import game.GameMode;
+import game.Player;
 
 /**
  *
@@ -48,18 +49,22 @@ public final class EndScreen extends JPanel {
     private final String funnyText;
     /**
      * @param mode gameMode played
-     * @param player1Won result of the game
+     * @param player the player/s that played this game
      * @param score score achieved in this game
      * @param view view that displays this panel
      */
-    public EndScreen(final GameMode mode, final boolean player1Won, final int score, final View view) {
+    public EndScreen(final GameMode mode, final List<Player> player, final int score, final View view) {
         super();
         this.funnyText = generateRandomText();
         this.backToMenu = new JButton("Back");
-        if (mode.equals(GameMode.MULTIPLAYER) && player1Won) {
-            this.text = new JButton("Player 1 Won");
-        } else if (mode.equals(GameMode.MULTIPLAYER) && !player1Won) {
-            this.text = new JButton("Player 2 Won");
+        if (mode.equals(GameMode.MULTIPLAYER)) {
+            if (player.get(0).getHealth() > 0 && player.get(1).getHealth() > 0) {
+                this.text = new JButton("You quitted");
+            } else if (player.get(0).getHealth() > 0) {
+                this.text = new JButton("Player 1 Won");
+            } else {
+                this.text = new JButton("Player 2 Won");
+            }
         } else {
             this.text = new JButton("Score: " + score);
         }

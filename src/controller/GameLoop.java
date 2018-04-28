@@ -125,7 +125,8 @@ public final class GameLoop implements Runnable {
         try {
             SwingUtilities.invokeAndWait(new Runnable() {
                 public void run() {
-                    GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), GameLoop.this.game.player1Won(), GameLoop.this.game.getScore(), GameLoop.this.view), EndScreen.TITLE);
+                    GameLoop.this.view.switchWindow(new EndScreen(GameLoop.this.game.getMode(), 
+                            GameLoop.this.game.getPlayer(), GameLoop.this.game.getScore(), GameLoop.this.view), EndScreen.TITLE);
                 }
             });
         } catch (InvocationTargetException | InterruptedException e) {

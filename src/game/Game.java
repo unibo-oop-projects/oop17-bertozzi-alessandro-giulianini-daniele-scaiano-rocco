@@ -52,9 +52,4 @@ public interface Game {
      * @return the list of bullets
      */
     List<Bullet> getBullets();
-
-    /**
-     * @return whether the player1 won the game
-     */
-    boolean player1Won();
 }

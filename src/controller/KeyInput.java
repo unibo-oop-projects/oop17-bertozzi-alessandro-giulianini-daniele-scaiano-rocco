@@ -19,7 +19,6 @@ public class KeyInput extends KeyAdapter {
     private boolean [] keyDownPlayer2 = new boolean[NUMBER_OF_KEY_EACH_PLAYER_CAN_PRESS];
     private boolean p1ShotReady = true;
     private boolean p2ShotReady = true;
-    private boolean isPaused;
     private final Game game;
     private final ViewObserver observer;
 
@@ -67,13 +66,6 @@ public class KeyInput extends KeyAdapter {
         break;
         case KeyEvent.VK_P : 
             this.observer.update(null, ViewState.PAUSE);
-           /* if (!isPaused) {
-                observer.update(null, ViewState.PAUSE);
-                this.isPaused = true; 
-            } else {
-                observer.update(null, ViewState.RESUME);
-                this.isPaused = false;
-            }*/
             break;
         case KeyEvent.VK_ESCAPE : Runtime.getRuntime().exit(0);
         default:

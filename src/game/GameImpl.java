@@ -245,11 +245,6 @@ public final class GameImpl implements Game {
         return this.bullets;
     }
 
-    @Override
-    public boolean player1Won() {
-        return !this.player1.isDead();
-    }
-
     /**
      * @return the list of enemies in the game
      */
