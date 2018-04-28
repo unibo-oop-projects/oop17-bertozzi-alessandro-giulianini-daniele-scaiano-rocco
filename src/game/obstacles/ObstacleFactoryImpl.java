@@ -24,8 +24,8 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createSimpleObstacle() {
-        return new Obstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
+    public AbstractObstacle createSimpleObstacle() {
+        return new AbstractObstacle.SimpleObstacle(this.getRandomGameSpaceLocation(), 
                                                                                     this.getRandomVelocity(),
                                                                                     this.getRandomVelocity(),
                                                                                     this.getRandomSideLength());
@@ -33,67 +33,67 @@ public class ObstacleFactoryImpl implements ObstacleFactory {
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createBouncingObstacle() {
+    public AbstractObstacle createBouncingObstacle() {
         return new ObstacleDecorator.BouncingObstacle(
                 this.createSimpleObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createEnlargingObstacle() {
+    public AbstractObstacle createEnlargingObstacle() {
         return new ObstacleDecorator.EnlargingObstacle(
                 this.createSimpleObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedObstacle() {
+    public AbstractObstacle createTimeLimitedObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
                 this.createSimpleObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createEnlargingBouncingObstacle() {
+    public AbstractObstacle createEnlargingBouncingObstacle() {
         return new ObstacleDecorator.EnlargingObstacle(
                 this.createBouncingObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedEnlargingObstacle() {
+    public AbstractObstacle createTimeLimitedEnlargingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
                 this.createEnlargingBouncingObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedBouncingObstacle() {
+    public AbstractObstacle createTimeLimitedBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
                 this.createBouncingObstacle());
     }
 
     /** {@inheritDoc}*/
     @Override
-    public Obstacle createTimeLimitedEnlargingBouncingObstacle() {
+    public AbstractObstacle createTimeLimitedEnlargingBouncingObstacle() {
         return new ObstacleDecorator.TimeLimitedObstacle(
                 this.createEnlargingBouncingObstacle());
     }
 
     /** {@inheritDoc} */
-    public List<Obstacle> createObstaclesShower() {
+    public List<AbstractObstacle> createObstaclesShower() {
         final int distanceCoefficient = 5;
-        final List<Obstacle> list = new ArrayList<>();
+        final List<AbstractObstacle> list = new ArrayList<>();
         final int vx = this.getRandomVelocity();
         final int vy = this.getRandomVelocity();
         final int sideLength = this.getRandomSideLength();
         final Pair<Integer, Integer> position = this.getRandomGameSpaceLocation();
         final int distance = distanceCoefficient * sideLength;
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, sideLength)));      //centro
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() + distance), vx, vy, sideLength)));     //sopra
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() - distance, position.getY()), vx, vy, sideLength)));     //sx
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() + distance, position.getY()), vx, vy, sideLength)));     //dx
-        list.add(new ObstacleDecorator.BouncingObstacle(new Obstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() - distance), vx, vy, sideLength)));     //sotto
+        list.add(new ObstacleDecorator.BouncingObstacle(new AbstractObstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY()), vx, vy, sideLength)));      //centro
+        list.add(new ObstacleDecorator.BouncingObstacle(new AbstractObstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() + distance), vx, vy, sideLength)));     //sopra
+        list.add(new ObstacleDecorator.BouncingObstacle(new AbstractObstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() - distance, position.getY()), vx, vy, sideLength)));     //sx
+        list.add(new ObstacleDecorator.BouncingObstacle(new AbstractObstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX() + distance, position.getY()), vx, vy, sideLength)));     //dx
+        list.add(new ObstacleDecorator.BouncingObstacle(new AbstractObstacle.SimpleObstacle(new Pair<Integer, Integer>(position.getX(), position.getY() - distance), vx, vy, sideLength)));     //sotto
         return list;
     }
 

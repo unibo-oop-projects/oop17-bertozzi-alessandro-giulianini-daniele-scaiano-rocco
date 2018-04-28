@@ -3,53 +3,53 @@ package game.obstacles;
 import java.util.List;
 
 /**
- * A class with methods to create all the implementations of {@link Obstacle}.
+ * A class with methods to create all the implementations of {@link AbstractObstacle}.
  */
 public interface ObstacleFactory {
     /**
      * 
-     * @return a {@link Obstacle.SimpleObstacle} instance.
+     * @return a {@link AbstractObstacle.SimpleObstacle} instance.
      */
-    Obstacle createSimpleObstacle();
+    AbstractObstacle createSimpleObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createBouncingObstacle();
+    AbstractObstacle createBouncingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.EnlargingObstacle} instance.
      */
-    Obstacle createEnlargingObstacle();
+    AbstractObstacle createEnlargingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle} instance.
      */
-    Obstacle createTimeLimitedObstacle();
+    AbstractObstacle createTimeLimitedObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.EnlargingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createEnlargingBouncingObstacle();
+    AbstractObstacle createEnlargingBouncingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.EnlargingObstacle} instance.
      */
-    Obstacle createTimeLimitedEnlargingObstacle();
+    AbstractObstacle createTimeLimitedEnlargingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createTimeLimitedBouncingObstacle();
+    AbstractObstacle createTimeLimitedBouncingObstacle();
     /**
      * 
      * @return a {@link ObstacleDecorator.TimeLimitedObstacle}-{@link ObstacleDecorator.EnlargingObstacle}-{@link ObstacleDecorator.BouncingObstacle} instance.
      */
-    Obstacle createTimeLimitedEnlargingBouncingObstacle();
+    AbstractObstacle createTimeLimitedEnlargingBouncingObstacle();
 
     /**
-     * @return a list filled with {@link Obstacle} with same velocity, size and type.
+     * @return a list filled with {@link AbstractObstacle} with same velocity, size and type.
      * The aim of them being gathered is to simulate what in astronomical literature is reported as a "Meteor Shower".
      */
-    List<Obstacle> createObstaclesShower();
+    List<AbstractObstacle> createObstaclesShower();
 }

@@ -63,7 +63,7 @@ public class Level implements InterfaceLevel {
         }
     }
     /**
-     * Method for create a number of {@link game.enemy.InterfaceEnemy} and to create a number of {@link game.obstacles.Obstacle}.
+     * Method for create a number of {@link game.enemy.InterfaceEnemy} and to create a number of {@link game.obstacles.AbstractObstacle}.
      */
     private void createSomething() {
         createPowerUps();
@@ -127,7 +127,7 @@ public class Level implements InterfaceLevel {
         count++;
     }
     /**
-     * Method to create enemy {@link game.enemy.Interface} or obstacles {@link game.obstacles.Obstacle}.
+     * Method to create enemy {@link game.enemy.Interface} or obstacles {@link game.obstacles.AbstractObstacle}.
      * @param number
      * @param id
      */

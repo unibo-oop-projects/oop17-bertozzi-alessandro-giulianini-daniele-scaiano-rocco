@@ -12,7 +12,7 @@ import game.buffs.GlobalPowerUp;
 import game.buffs.PlayerPowerUp;
 import game.enemy.AbstractEnemy;
 import game.enemy.Shot;
-import game.obstacles.Obstacle;
+import game.obstacles.AbstractObstacle;
 
 /**
  * The logic core of the game. This class holds every entities present in the game and is responsible for their state.
@@ -37,7 +37,7 @@ public final class GameImpl implements Game {
     private final Player player1;
     private final Optional<Player> player2;
     private final Optional<List<AbstractEnemy>> enemies;
-    private final Optional<List<Obstacle>> obstacles;
+    private final Optional<List<AbstractObstacle>> obstacles;
     private final List<Bullet> bullets;
     private final List<SpecialEffect> effects;
     private final InterfaceLevel level;
@@ -170,7 +170,7 @@ public final class GameImpl implements Game {
                     .peek(e -> this.effects.add(new SpecialEffect(ID.EFFECT, e.getPosition(), e.getHitbox(), SpecialEffectType.EXPLOSION)))
                     .collect(Collectors.toList());
             deadEnemies.forEach(e -> this.enemies.get().remove(e));
-            final List<Obstacle> deadObstacles = this.obstacles.get().stream().filter(a -> a.isDead()).collect(Collectors.toList());
+            final List<AbstractObstacle> deadObstacles = this.obstacles.get().stream().filter(a -> a.isDead()).collect(Collectors.toList());
             deadObstacles.forEach(o -> this.obstacles.get().remove(o));
             this.shots.get().removeIf(s -> s.isDead());
             if (this.globalPowerUp.isPresent() && this.globalPowerUp.get().isDead()) {
@@ -266,7 +266,7 @@ public final class GameImpl implements Game {
     /**
      * @return the list of obstacles currently in game
      */
-    public List<Obstacle> getObstacles() {
+    public List<AbstractObstacle> getObstacles() {
         return this.obstacles.get();
     }
 
