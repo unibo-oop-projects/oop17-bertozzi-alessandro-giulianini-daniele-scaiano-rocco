@@ -43,7 +43,7 @@ public abstract class AbstractObstacle extends Entity implements Obstacle {
     /**
      * Updates all the not-physics aspects of the obstacle status.
      */
-    public abstract void updateEntity();
+    protected abstract void updateEntity();
 
     /**
      * Class that models the simplest version of an obstacle: vulnerable, moving, but not bouncing against the edges and other entities.
