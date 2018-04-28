@@ -21,10 +21,10 @@ public class MenuPanel extends GamePanel {
     private final MenuType type;
 
     /**String used to identify a MenuPanel instance and to put it into the JFrame. It is needed as JPanel in
-     * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
+     * View are supposed to be managed by {@link java.awt.CardLayout}. It has to be public because it must be accessed from outside this class.*/
     public static final String TITLE = "MenuStart";
     /**String used to identify a MenuPanelPause instance and to put it into the JFrame. It is needed as JPanel in
-     * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
+     * View are supposed to be managed by {@link java.awt.CardLayout}. It has to be public because it must be accessed from outside this class.*/
     public static final String TITLE_PAUSE = "MenuPause";
 
     /**Enumeration used outside this class to construct the MenuPanel.*/
