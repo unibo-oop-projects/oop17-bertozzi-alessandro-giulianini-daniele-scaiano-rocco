@@ -3,6 +3,7 @@ package test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import java.util.stream.IntStream;
@@ -12,6 +13,7 @@ import game.GameMode;
 import game.ID;
 import game.Player;
 import game.buffs.HighGradeBuff;
+import game.buffs.LowGradeBuff;
 import game.buffs.PlayerPowerUp;
 import game.buffs.PowerUpImpl;
 import game.buffs.PowerUpType;
@@ -25,6 +27,8 @@ public class TestPowerUp {
 
     private static final int EXPECTED_X = 5;
     private static final int EXPECTED_Y = 9;
+    private static final int INITIAL_HEALTH = 20;
+    private static final int FINAL_HEALTH = 40;
 
     /**
      * 
@@ -58,7 +62,15 @@ public class TestPowerUp {
         assertEquals(pu.getPosition().getY().intValue(), EXPECTED_Y);
         pu.collide(new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.SHIELD, new HighGradeBuff()));
         assertFalse(pu.isActivated());
+    }
+
+    /**
+     * 
+     */
+    @Test
+    public void testPowerUpEffects() {
         final Player player = new Player(ID.PLAYER, new GameImpl(GameMode.SINGLEPLAYER));
+        final PlayerPowerUp pu = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.SHIELD, new HighGradeBuff());
         pu.collide(player);
         assertTrue(player.getShield() > 0);
         assertTrue(pu.isActivated());
@@ -66,6 +78,14 @@ public class TestPowerUp {
         IntStream.range(0, PowerUpImpl.POWER_UP_LIFETIME + 1).forEach(i -> pu.update());
         assertTrue(pu.isDead());
         assertEquals(player.getShield(), 0);
+        final PlayerPowerUp pu2 = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.HEALTH_RECOVERY, new LowGradeBuff());
+        player.setHealth(INITIAL_HEALTH);
+        assertSame(player.getHealth(), INITIAL_HEALTH);
+        pu2.collide(player);
+        assertSame(player.getHealth(), FINAL_HEALTH);
+        assertTrue(pu.isDead());
+        pu2.update();
+        assertTrue(pu.isDead());
     }
 }
 
