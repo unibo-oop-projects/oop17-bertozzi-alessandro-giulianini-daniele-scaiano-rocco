@@ -37,7 +37,7 @@ public class MenuPanel extends GamePanel {
      * Constructs a menu panel with some feature based on the type specified. The Pause type supplies the menu with
      * a "back to game" button to continue the game from the point where it was suspended by pressing the "P" key.
      * @param view view to which this menu is hang to.
-     * @param type type of the menu. Either {@link MenuType.Start} or {@link MenuType.Pause}.
+     * @param type type of the menu. Either {@link MenuType#Start} or {@link MenuType#Pause}.
      */
     public MenuPanel(final View view, final MenuType type) {
         super(view, type == MenuType.Start ? MenuPanel.TITLE : MenuPanel.TITLE_PAUSE);
@@ -95,10 +95,10 @@ public class MenuPanel extends GamePanel {
         //this.view.getController().getInstructions() ??
         JOptionPane.showMessageDialog(this, "Singleplayer:"
                 + "\nPlayer moves by pressing arrow keys. " 
-                + "\nPlayer shots by pressing -."
+                + "\nPlayer shots by pressing L key."
                 + "\n\nMultiplayer:"
-                + "\nPlayer 1 moves by pressing arrow keys and shots by pressing -. " 
-                + "\nPlayer 2 moves by pressing W, A, S, D keys and shots by pressing the spacebar."
+                + "\nPlayer 1 moves by pressing arrow keys and shots by pressing L key. " 
+                + "\nPlayer 2 moves by pressing W, A, S, D keys and shots by pressing G key."
                 + "\n\nYou can also pause by pressing P");
     }
 

@@ -1,4 +1,7 @@
 bin/ 
 doc/ 
 *.log 
-*.pdf 
+*.pdf
+.pmd
+.checkstyle
+.settings

@@ -161,7 +161,7 @@ public final class ImageLoader {
             final BufferedImage img = ImageIO.read(url);
             IntStream.rangeClosed(0, rows).forEach(i -> IntStream.rangeClosed(0, cols).forEach(j -> {
                 list.add(img.getSubimage(j * width, i * height, width, height));
-                System.out.println("Loaded" + i + " " + j);
+//                System.out.println("Loaded" + i + " " + j);
             }));
         } catch (final IOException e) {
             System.out.println("Error loading SpriteSheet");

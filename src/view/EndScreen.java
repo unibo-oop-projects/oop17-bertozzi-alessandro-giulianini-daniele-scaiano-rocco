@@ -37,11 +37,11 @@ public final class EndScreen extends JPanel {
     private static final int COLS = 5;
     private static final int FIRST_BUTTON_POSITION = 12;
     private static final int SECOND_BUTTON_POSITION = 4;
-
     private static final List<String> NOT_USEFUL = Arrays.asList("You're not that good....", "Try again", 
             "Maybe next time you won't die so miserably", "Why you clicked here?", 
             "Wow, that was a good one.... if you were a monkey", "Looser");
     private static final String SECRET = "I HATE SWING!";
+
     private final BackgroundAnimator bgAnimator = new BackgroundAnimator(TITLE);
     private final JButton backToMenu;
     private final JButton text;
