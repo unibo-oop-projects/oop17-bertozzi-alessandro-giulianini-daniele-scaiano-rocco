@@ -20,7 +20,6 @@ public abstract class GamePanel extends JPanel {
 
     //package private should be better
     /**Size of the Button based to the actual dimension of the screen.*/
-    
     public static final Dimension BUTTON_SIZE = new Dimension(ViewImpl.SCREEN_WIDTH / 4, ViewImpl.SCREEN_HEIGHT / 7);
 
     /**Constructs a GamePanel associated to the specified view and the title. Title is needed because GamePanel 

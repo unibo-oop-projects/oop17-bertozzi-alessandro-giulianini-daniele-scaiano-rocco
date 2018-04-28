@@ -63,9 +63,6 @@ public class HighscoreManager {
             highscores.add(LAST_HIGHSCORE_INDEX, score);
             Collections.sort(highscores);
             Collections.reverse(highscores);
-            for (final int i : highscores) {
-                System.out.println(i);
-            }
             if (!file.exists()) {
                 try {
                     file.createNewFile();
@@ -93,13 +90,12 @@ public class HighscoreManager {
     public List<String> getHighscores() {
         final List<String> toBeReturned = new ArrayList<>();
         final File file = new File(FILE_NAME);
-        if (!file.exists()) {
-            try {
-                file.createNewFile();
+        try {
+            if (file.createNewFile()) {
                 initializeHighscores();
-            } catch (IOException e) {
-                e.printStackTrace();
             }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
         try {
             highscores.clear();
@@ -109,8 +105,6 @@ public class HighscoreManager {
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
-        } finally {
-            System.out.println("There you have your highscores.");
         }
         return toBeReturned;
     }

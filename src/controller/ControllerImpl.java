@@ -50,23 +50,6 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void abortGameLoop() {
-        if (this.gameLoop != null) {
-            this.gameLoop.abort();
-        }
-    }
-
-    @Override
-    public void pauseGameLoop() {
-        this.gameLoop.stop();
-    }
-
-    @Override
-    public void resumeGameLoop() {
-        this.gameLoop.resume();
-    }
-
-    @Override
     public GameState checkGameState() {
         return this.game.getState();
     }
@@ -81,6 +64,8 @@ public final class ControllerImpl implements Controller {
             this.gameLoop.abort();
         } else if (state.equals(ViewState.START_SINGLEPLAYER)) {
             this.startGame(GameMode.SINGLEPLAYER);
+        } else if (state.equals(ViewState.PAUSE)) {
+            this.gameLoop.stop();
         } else {
             this.startGame(GameMode.MULTIPLAYER);
         }

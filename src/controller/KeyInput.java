@@ -6,6 +6,7 @@ import game.Bullet;
 import game.Game;
 import game.GameImpl;
 import game.Player;
+import view.ViewState;
 
 /**
  * creating the class that manages the keyInput.
@@ -20,17 +21,17 @@ public class KeyInput extends KeyAdapter {
     private boolean p2ShotReady = true;
     private boolean isPaused;
     private final Game game;
-    private final Controller controller;
+    private final ViewObserver observer;
 
     /**
      * standard constructor for the KeyInput.
      * @param game {@link game.GameImpl}.
-     * @param controller {@link Controller}.
+     * @param observer {@link ViewObserver}.
      */
-    public KeyInput(final Game game, final Controller controller) {
+    public KeyInput(final Game game, final ViewObserver observer) {
         super();
         this.game = game;
-        this.controller = controller;
+        this.observer = observer;
         for (int i = 0; i < 4; i++) {
             keyDownPlayer1[i] = false;
             keyDownPlayer2[i] = false;
@@ -52,7 +53,7 @@ public class KeyInput extends KeyAdapter {
         break;
         case KeyEvent.VK_RIGHT : keyDownPlayer1[3] = true;
         break;
-        case KeyEvent.VK_MINUS : keyDownPlayer1[4] = true;
+        case KeyEvent.VK_L : keyDownPlayer1[4] = true;
         break;
         case KeyEvent.VK_W : keyDownPlayer2[0] = true;
         break;
@@ -62,18 +63,18 @@ public class KeyInput extends KeyAdapter {
         break;
         case KeyEvent.VK_D : keyDownPlayer2[3] = true;
         break;
-        case KeyEvent.VK_SPACE : keyDownPlayer2[4] = true;
+        case KeyEvent.VK_G : keyDownPlayer2[4] = true;
         break;
         case KeyEvent.VK_P : 
             if (!isPaused) {
-                controller.pauseGameLoop();
+                observer.update(null, ViewState.PAUSE);
                 this.isPaused = true; 
             } else {
-                controller.resumeGameLoop();
+                observer.update(null, ViewState.RESUME);
                 this.isPaused = false;
             }
             break;
-        case KeyEvent.VK_ESCAPE : System.exit(0);
+        case KeyEvent.VK_ESCAPE : Runtime.getRuntime().exit(0);
         default:
             break;
         }
@@ -94,13 +95,18 @@ public class KeyInput extends KeyAdapter {
         break;
         case KeyEvent.VK_RIGHT : keyDownPlayer1[3] = false;
         break;
-        case KeyEvent.VK_MINUS : keyDownPlayer1[4] = false;
+        case KeyEvent.VK_L : keyDownPlayer1[4] = false;
         break;
         case KeyEvent.VK_W : keyDownPlayer2[0] = false;
         break;
         case KeyEvent.VK_S : keyDownPlayer2[1] = false;
         break;
-        case KeyEvent.VK_ESCAPE : System.exit(0);
+        case KeyEvent.VK_A : keyDownPlayer2[2] = false;
+        break;
+        case KeyEvent.VK_D : keyDownPlayer2[3] = false;
+        break;
+        case KeyEvent.VK_G : keyDownPlayer2[4] = false;
+        break;
         default:
             break;
         }

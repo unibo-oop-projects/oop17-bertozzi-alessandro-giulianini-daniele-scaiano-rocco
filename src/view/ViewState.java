@@ -24,6 +24,10 @@ public enum ViewState {
     /**
      * A new multiplayer game needs to be started.
      */
-    START_MULTIPLAYER;
+    START_MULTIPLAYER, 
+    /**
+     * The gameLoop needs to be paused.
+     */
+    PAUSE;
 
 }
