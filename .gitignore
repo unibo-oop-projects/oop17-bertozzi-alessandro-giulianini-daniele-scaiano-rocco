@@ -4,3 +4,4 @@ doc/
 *.pdf
 .pmd
 .checkstyle
+.settings
