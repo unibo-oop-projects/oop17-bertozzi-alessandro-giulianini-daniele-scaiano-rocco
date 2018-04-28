@@ -75,14 +75,15 @@ public class KeyInput extends KeyAdapter {
 	        case KeyEvent.VK_SPACE : keyDownPlayer2[4] = true;
 	        break;
 	        case KeyEvent.VK_P : 
-	            if (!isPaused) {
-	                controller.pauseGameLoop();
-	                this.isPaused = true; 
-	                }
-	            else {
-	                controller.resumeGameLoop();
-	                this.isPaused = false;
-	            }
+	            controller.pauseGameLoop();
+//	            if (!isPaused) {
+//	                controller.pauseGameLoop();
+//	                this.isPaused = true; 
+//	                }
+//	            else {
+//	                controller.resumeGameLoop();
+//	                this.isPaused = false;
+//	            }
 	            break;
 	        case KeyEvent.VK_ESCAPE : System.exit(0);
 			default:

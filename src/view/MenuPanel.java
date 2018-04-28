@@ -22,9 +22,14 @@ public class MenuPanel extends GamePanel {
 
     /**String used to identify a MenuPanel instance and to put it into the JFrame. It is needed as JPanel in
      * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
-    public static final String TITLE = "Menu";
+    public static final String TITLE = "MenuStart";
+    /**String used to identify a MenuPanelPause instance and to put it into the JFrame. It is needed as JPanel in
+     * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
+    public static final String TITLE_PAUSE = "MenuPause";
 
-    enum MenuType {
+    /**Enumeration used outside this class to construct the MenuPanel.*/
+    public enum MenuType {
+         /** Start menu used after launching the application, pause when it stops.*/
         Start, Pause;
     }
 
@@ -35,7 +40,7 @@ public class MenuPanel extends GamePanel {
      * @param type type of the menu. Either {@link MenuType.Start} or {@link MenuType.Pause}.
      */
     public MenuPanel(final View view, final MenuType type) {
-        super(view, MenuPanel.TITLE);
+        super(view, type == MenuType.Start ? MenuPanel.TITLE : MenuPanel.TITLE_PAUSE);
         this.type = type;
         this.selectionPlayerScreen = new SelectionPlayerPanel(view);
         this.highScoresScreen = new HighScoresPanel(view);
@@ -55,17 +60,27 @@ public class MenuPanel extends GamePanel {
         if (this.type == MenuType.Pause) {
             this.prepareButton("Back To Game", this).addActionListener(e -> {
                 this.getView().getObserver().update(this, ViewState.RESUME);
+                this.getView().switchWindow(this, GameWindow.TITLE);   //è già inserita, switcho e basta, sono a posto
+                //this.getView().switchWindow(this, MenuPanel.TITLE); 
+                //this.highScoresScreen.display();
+                this.getView().start();
             });
         }
         this.prepareButton("New Game", this).addActionListener(e -> {
-            this.selectionPlayerScreen.display();
+        if (this.type == MenuType.Pause) {
+                this.getView().getObserver().update(this, ViewState.ABORT); //abortisco questo,non ho bisogno di fare nulla, sarà il quit che fa ritornare nel menu
+            } else {
+                this.selectionPlayerScreen.display();       //con questo nell'action listener del bottone istanzio un nuovo mondo
+            }
         });
         this.prepareButton("Instructions", this).addActionListener(e -> {
             this.displayInstructionPanel();
         });
-        this.prepareButton("High Scores", this).addActionListener(e -> {
-            this.highScoresScreen.display();
-        });
+        if (this.type == MenuType.Start) {
+            this.prepareButton("High Scores", this).addActionListener(e -> {
+                this.highScoresScreen.display();
+            });
+        }
         this.prepareButton("Close", this).addActionListener(e -> {
             if (this.type == MenuType.Pause) {
                 this.getView().getObserver().update(this, ViewState.ABORT);
