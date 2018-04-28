@@ -41,7 +41,11 @@ public class FastEnemy extends AbstractEnemy {
      */
     @Override
     public AbstractEnemy createThisEnemy() {
+        if (this.isDead()) {
+            this.setAlive();
+        }
         createEnemy();
+        deleteList();
         setHitbox();
         dir = randomMovement();
         return this;

@@ -3,9 +3,9 @@ package game;
 import game.buffs.PowerUpSpawner;
 import game.enemy.BasicEnemy;
 import game.enemy.FastEnemy;
+import game.enemy.InterfaceEnemy;
 import game.enemy.BigEnemy;
 import game.enemy.BossEnemy;
-import game.enemy.AbstractEnemy;
 import game.enemy.SmartEnemy;
 import game.obstacles.ObstacleFactory;
 import game.obstacles.ObstacleFactoryImpl;
@@ -21,7 +21,8 @@ public class Level implements InterfaceLevel {
     private static final int LEVELBOSS = 5;
     private final PowerUpSpawner puSpawner;
     private final ObstacleFactory obstacles;
-    private final AbstractEnemy bossEnemy;
+    private final InterfaceEnemy bossEnemy;
+    private final InterfaceEnemy fastEnemy;
     private int myLevel = 1;
     private int currentLevel = 1;
     private int nEnemy = 2;
@@ -37,6 +38,7 @@ public class Level implements InterfaceLevel {
         this.game = game;
         this.obstacles = new ObstacleFactoryImpl();
         this.bossEnemy = new BossEnemy(this.game);
+        this.fastEnemy = new FastEnemy(this.game);
         if (game.getMode() == GameMode.SINGLEPLAYER) {
             createSomething();
         } else {
@@ -148,6 +150,7 @@ public class Level implements InterfaceLevel {
         }
         break;
         case BOSS_ENEMY: game.getEnemies().get().add(bossEnemy.createThisEnemy());
+            game.getEnemies().get().add(fastEnemy.createThisEnemy());
         break;
         case SMP_OBSTACLE: for (int i = 0; i < number; i++) {
             game.getObstacles().add(obstacles.createSimpleObstacle());
