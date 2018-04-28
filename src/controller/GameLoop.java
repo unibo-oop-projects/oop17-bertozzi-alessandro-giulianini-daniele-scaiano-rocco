@@ -9,6 +9,7 @@ import game.GameMode;
 import game.GameState;
 import view.EndScreen;
 import view.MenuPanel;
+import view.MenuPanel.MenuType;
 import view.View;
 
 /**
