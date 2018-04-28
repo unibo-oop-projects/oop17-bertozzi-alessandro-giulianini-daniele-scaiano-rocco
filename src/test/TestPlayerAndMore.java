@@ -5,6 +5,7 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.Test;
 import game.Bullet;
 import game.GameImpl;
 import game.GameMode;
@@ -19,7 +20,7 @@ public class TestPlayerAndMore {
     /**
      *test if the player moves and loses hps. 
      */
-    @org.junit.Test //NOPMD
+    @Test
     public void testPlayer() {
         final GameImpl gameTest = new GameImpl(GameMode.SINGLEPLAYER);
         final Player testPlayer = new Player(ID.PLAYER, gameTest);
@@ -35,7 +36,7 @@ public class TestPlayerAndMore {
     /**
      * test if the bullet moves.
      */
-    @org.junit.Test //NOPMD
+    @Test
     public void testBullet() {
         final Bullet testBullet = new Bullet(0, 0, ID.PLAYER);
         assertNotNull(testBullet);

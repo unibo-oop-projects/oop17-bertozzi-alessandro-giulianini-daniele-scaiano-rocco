@@ -2,6 +2,3 @@ bin/
 doc/ 
 *.log 
 *.pdf
-.pmd
-.checkstyle
-.settings
