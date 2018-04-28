@@ -27,27 +27,27 @@ public abstract class ObstacleDecorator extends Obstacle {
     /**{@link game.Entity#getPosition()}. */
     @Override
     public Pair<Integer, Integer> getPosition() {
-        return this.decorated.getPosition();    //strategy
+        return this.decorated.getPosition();
     }
     /**{@link game.Entity#setVelocity(int velocityX, int velocityY)}. */
     @Override
     public void setVelocity(final int velocityX, final int velocityY) {
-        this.decorated.setVelocity(velocityX, velocityY);       //strategy
+        this.decorated.setVelocity(velocityX, velocityY);
     }
     /**{@link game.Entity#getVelocity()}. */
     @Override
     public Pair<Integer, Integer> getVelocity() {
-        return this.decorated.getVelocity();    //strategy
+        return this.decorated.getVelocity();
     }
     /**{@link game.Entity#setHitbox(Rectangle hb)}. */
     @Override
     public void setHitbox(final Rectangle hb) {
-        this.decorated.setHitbox(hb);        //strategy
+        this.decorated.setHitbox(hb);
     }
     /**{@link game.Entity#getHitbox()}. */
     @Override
     public Rectangle getHitbox() {
-        return this.decorated.getHitbox();      //strategy
+        return this.decorated.getHitbox();
     }
     /**{@link game.Entity#isDead()}. */
     @Override
