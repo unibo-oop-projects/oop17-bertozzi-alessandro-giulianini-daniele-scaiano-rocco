@@ -15,7 +15,6 @@ import game.Player;
 import game.buffs.HighGradeBuff;
 import game.buffs.LowGradeBuff;
 import game.buffs.PlayerPowerUp;
-import game.buffs.PowerUpImpl;
 import game.buffs.PowerUpType;
 import utilities.ImageLoader;
 import utilities.Pair;
@@ -68,23 +67,44 @@ public class TestPowerUp {
      * 
      */
     @Test
-    public void testPowerUpEffects() {
+    public void testShieldPowerUp() {
         final Player player = new Player(ID.PLAYER, new GameImpl(GameMode.SINGLEPLAYER));
         final PlayerPowerUp pu = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.SHIELD, new HighGradeBuff());
         pu.collide(player);
         assertTrue(player.getShield() > 0);
         assertTrue(pu.isActivated());
         assertNotNull(pu.getEntityToBuff());
-        IntStream.range(0, PowerUpImpl.POWER_UP_LIFETIME + 1).forEach(i -> pu.update());
+        IntStream.range(0, PowerUpType.SHIELD.getLifetime() + 1).forEach(i -> pu.update());
         assertTrue(pu.isDead());
         assertEquals(player.getShield(), 0);
-        final PlayerPowerUp pu2 = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.HEALTH_RECOVERY, new LowGradeBuff());
+    }
+
+    /**
+     * 
+     */
+    @Test
+    public void testHealthPowerUp() {
+        final Player player = new Player(ID.PLAYER, new GameImpl(GameMode.SINGLEPLAYER));
+        final PlayerPowerUp pu = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.HEALTH_RECOVERY, new LowGradeBuff());
         player.setHealth(INITIAL_HEALTH);
         assertSame(player.getHealth(), INITIAL_HEALTH);
-        pu2.collide(player);
+        pu.collide(player);
         assertSame(player.getHealth(), FINAL_HEALTH);
+        pu.update();
         assertTrue(pu.isDead());
-        pu2.update();
+    }
+
+    /**
+     * 
+     */
+    @Test
+    public void testSpeedPowerUp() {
+        final Player player = new Player(ID.PLAYER, new GameImpl(GameMode.SINGLEPLAYER));
+        final PlayerPowerUp pu = new PlayerPowerUp(ID.POWER_UP, new Pair<>(0, 0), 1, 1, PowerUpType.SPEED_BOOST, new LowGradeBuff());
+        player.setVelocity(2, 2);
+        pu.collide(player);
+        assertTrue(player.getVelocity().equals(new Pair<>(4, 4)));
+        IntStream.range(0, PowerUpType.SPEED_BOOST.getLifetime() + 1).forEach(i -> pu.update());
         assertTrue(pu.isDead());
     }
 }
