@@ -61,7 +61,7 @@ public abstract class ObstacleDecorator extends AbstractObstacle {
     }
     /**{@link AbstractObstacle#updateEntity()}. */
     @Override
-    public void updateEntity() {
+    protected void updateEntity() {
         this.decorated.updateEntity();
     }
     /** @return encapsulated obstacle.*/
@@ -87,7 +87,7 @@ public abstract class ObstacleDecorator extends AbstractObstacle {
             this.getDecorated().collide(entity);
         }
         @Override
-        public void updateEntity() {
+        protected void updateEntity() {
             this.getDecorated().updateEntity();
             this.bounceOnBoundaries();
         }
@@ -124,7 +124,7 @@ public abstract class ObstacleDecorator extends AbstractObstacle {
             timer = 0;
         }
         @Override
-        public void updateEntity() {
+        protected void updateEntity() {
             this.getDecorated().updateEntity();
             this.enlarge();
         }
@@ -162,7 +162,7 @@ public abstract class ObstacleDecorator extends AbstractObstacle {
             this.getDecorated().collide(entity);
         }
         @Override
-        public void updateEntity() {
+        protected void updateEntity() {
             this.getDecorated().updateEntity();
             this.decreaseTimeLife();
         }

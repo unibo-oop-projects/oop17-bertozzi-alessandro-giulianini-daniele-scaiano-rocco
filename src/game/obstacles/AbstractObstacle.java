@@ -74,7 +74,7 @@ public abstract class AbstractObstacle extends Entity implements Obstacle {
          * {@inheritDoc}.
          */
         @Override
-        public void updateEntity() {
+        protected void updateEntity() {
             if (((ObstacleHitBox) (this.getHitbox())).isOutOfGameArea()) {
                 this.setDead();
             }
