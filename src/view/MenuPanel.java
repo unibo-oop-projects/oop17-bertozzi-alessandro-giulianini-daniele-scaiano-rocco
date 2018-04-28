@@ -21,7 +21,7 @@ public class MenuPanel extends GamePanel {
     private final MenuType type;
 
     /**String used to identify a MenuPanel instance and to put it into the JFrame. It is needed as JPanel in
-     * View are supposed to be managed by {@link CardLayout}. It has to be public because it must be accessed from outside this class.*/
+     * View are supposed to be managed by {@link java.awt.CardLayout}. It has to be public because it must be accessed from outside this class.*/
     public static final String TITLE = "Menu";
 
     enum MenuType {
@@ -32,7 +32,7 @@ public class MenuPanel extends GamePanel {
      * Constructs a menu panel with some feature based on the type specified. The Pause type supplies the menu with
      * a "back to game" button to continue the game from the point where it was suspended by pressing the "P" key.
      * @param view view to which this menu is hang to.
-     * @param type type of the menu. Either {@link MenuType.Start} or {@link MenuType.Pause}.
+     * @param type type of the menu. Either {@link MenuType#Start} or {@link MenuType#Pause}.
      */
     public MenuPanel(final View view, final MenuType type) {
         super(view, MenuPanel.TITLE);
