@@ -83,22 +83,28 @@ public abstract class ObstacleDecorator extends Obstacle {
         }
         @Override
         public void collide(final GameObject entity) {
-            if (entity instanceof Player) {   //to try, eventually to remove
-                this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
-                        (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
-            }
+            this.bounceOnThePlayer(entity);
             this.getDecorated().collide(entity);
         }
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
+            this.bounceOnBoundaries();
+        }
+        private void bounceOnThePlayer(final GameObject entity) {
+            if (entity instanceof Player) {
+                this.setVelocity((-this.getVelocity().getX() + 2 * entity.getVelocity().getX()) % MAX_VELOCITY,
+                        (-this.getVelocity().getY() + 2 * entity.getVelocity().getY()) % MAX_VELOCITY); //supposto massa ostacolo irrilevante rispetto a massa player (total-elastic rebound)
+            }
+        }
+        private void bounceOnBoundaries() {
             if (this.getPosition().getX() + Math.floor(this.getHitbox().getWidth() / 2) > GameImpl.GAMEAREA_WIDTH
-                  || this.getPosition().getX() - Math.ceil(this.getHitbox().getWidth() / 2) < 0) {
-              this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
-          }
-          if (this.getPosition().getY() + Math.floor(this.getHitbox().getHeight() / 2) > GameImpl.GAMEAREA_HEIGHT
-                  || this.getPosition().getY() - Math.ceil(this.getHitbox().getHeight() / 2) < 0) {
-              this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
+                    || this.getPosition().getX() - Math.ceil(this.getHitbox().getWidth() / 2) < 0) {
+                this.setVelocity(-this.getVelocity().getX(), this.getVelocity().getY());        //flipX
+            }
+            if (this.getPosition().getY() + Math.floor(this.getHitbox().getHeight() / 2) > GameImpl.GAMEAREA_HEIGHT
+                    || this.getPosition().getY() - Math.ceil(this.getHitbox().getHeight() / 2) < 0) {
+                this.setVelocity(this.getVelocity().getX(), -this.getVelocity().getY());       //flipY
             }
         }
     }
@@ -120,14 +126,17 @@ public abstract class ObstacleDecorator extends Obstacle {
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
-            timer++;
-            if (timer % TIME_RATE == 0) {
-                this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
-            }
+            this.enlarge();
         }
         @Override
         public void collide(final GameObject entity) {
             this.getDecorated().collide(entity);
+        }
+        private void enlarge() {
+            timer++;
+            if (timer % TIME_RATE == 0) {
+                this.setHitbox(new ObstacleHitBox(this.getPosition(), (int) this.getHitbox().getHeight() + 1)); 
+            }
         }
     }
 
@@ -149,15 +158,15 @@ public abstract class ObstacleDecorator extends Obstacle {
             this.timer = TIME_LIFE;
         }
         @Override
-        public void collide(final GameObject entity) {      //it dies immediately after colliding with the player
+        public void collide(final GameObject entity) {
             this.getDecorated().collide(entity);
-            if (entity instanceof Player) { //to try, eventually to remove 
-                this.setDead();
-            }
         }
         @Override
         public void updateEntity() {
             this.getDecorated().updateEntity();
+            this.decreaseTimeLife();
+        }
+        private void decreaseTimeLife() {
             timer--;
             if (timer <= 0) {
                 this.setDead();
