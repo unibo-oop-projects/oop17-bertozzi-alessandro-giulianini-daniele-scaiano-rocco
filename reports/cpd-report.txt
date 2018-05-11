@@ -1,0 +1,377 @@
+Found a 57 line (456 tokens) duplication in the following files: 
+Starting at line 44 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BossEnemy.java
+Starting at line 39 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/SmartEnemy.java
+
+        deleteList();
+        setHitbox();
+        return this;
+    }
+    /**
+     * Method of {@link InterfaceEnemy}.
+     */
+    @Override
+    public void followPlayer() {
+        dir = null;
+        final int kingX = game.getPlayer().get(0).getPosition().getX().intValue();
+        final int kingY = game.getPlayer().get(0).getPosition().getY().intValue();
+        if (this.getPosition().getX() == kingX) {
+            if (kingY >= this.getPosition().getY()) {
+                this.getPosition().setY(this.getPosition().getY() + VEL);
+                dir = DirEnemy.UP;
+            } else {
+                this.getPosition().setY(this.getPosition().getY() - VEL);
+                dir = DirEnemy.DOWN;
+            }
+        } else if (this.getPosition().getY() == kingY) {
+            if (kingX > this.getPosition().getX()) {
+                this.getPosition().setX(this.getPosition().getX() + VEL);
+                dir = DirEnemy.RIGHT;
+            } else {
+                this.getPosition().setX(this.getPosition().getX() - VEL);
+                dir = DirEnemy.LEFT;
+            }
+        } else {
+            if (kingY > this.getPosition().getY()) {
+                this.getPosition().setY(this.getPosition().getY() + VEL);
+                if (kingX > this.getPosition().getX()) {
+                    this.getPosition().setX(this.getPosition().getX() + VEL);
+                    dir = DirEnemy.U_R;
+                } else {
+                    this.getPosition().setX(this.getPosition().getX() - VEL);
+                    dir = DirEnemy.U_L;
+                }
+            } else {
+                this.getPosition().setY(this.getPosition().getY() - VEL);
+                if (kingX > this.getPosition().getX()) {
+                    this.getPosition().setX(this.getPosition().getX() + VEL);
+                    dir = DirEnemy.D_R;
+                } else {
+                    this.getPosition().setX(this.getPosition().getX() - VEL);
+                    dir = DirEnemy.D_L;
+                }
+            }
+        }
+        setHitbox();
+    }
+    /**
+     * Method of {@link game.Entity}.
+     */
+    @Override
+    public void update() {
+        shotgun++;
+=====================================================================
+Found a 83 line (282 tokens) duplication in the following files: 
+Starting at line 34 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BasicEnemy.java
+Starting at line 32 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BigEnemy.java
+
+    public BasicEnemy(final GameImpl game) {
+        super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
+        this.game = game;
+        this.done = false;
+        ran = new Random();
+    }
+    /**
+     * Method of {@link InterfaceEnemy}.
+     * @return {@link AbstractEnemy}.
+     */
+    @Override 
+    public AbstractEnemy createThisEnemy() {
+        createEnemy();
+        setHitbox();
+        dir = randomMovement();
+        return this;
+    }
+    /**
+     * Method of {@link InterfaceEnemy}.
+     * @return {@link DirEnemy}.
+     */
+    @Override
+    public DirEnemy randomMovement() {
+        if (ran.nextBoolean()) {
+            if (ran.nextBoolean()) {
+                dir = DirEnemy.RIGHT;
+            } else {
+                dir  = DirEnemy.LEFT;
+            }
+        } else if (ran.nextBoolean()) {
+            dir = DirEnemy.UP;
+        } else {
+            dir = DirEnemy.DOWN;
+        }
+        return dir;
+    }
+    /**
+    * Method of {@link game.Entity}.
+    */
+    @Override
+    public void update() {
+        shotgun++;
+        if (!done) {
+            deleteList();
+            done = true;
+        }
+        if (count == CMOVIM) {
+            dir = randomMovement();
+            movement(dir);
+            count = 0;
+        } else {
+            count++;
+            movement(dir);
+            dir = checkPosition(dir);
+        }
+        if (checkShotgun(shotgun, TIMESHOT)) {
+            createShot(dir, game, MYID);
+            shotgun = 0;
+        }
+    }
+    /**
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
+     */
+    @Override
+    public void collide(final GameObject entity) {
+        switch (entity.getID()) {
+        case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
+            break;
+        default: 
+            life--;
+        }
+        if (life == 0) {
+            this.setDead();
+        }
+    }
+    /**
+    * Method of {@link InterfaceEnemy}.
+    */
+    @Override
+    public void followPlayer() {
+    }
+}
+=====================================================================
+Found a 58 line (200 tokens) duplication in the following files: 
+Starting at line 46 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BasicEnemy.java
+Starting at line 44 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BigEnemy.java
+Starting at line 48 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/FastEnemy.java
+
+        createEnemy();
+        setHitbox();
+        dir = randomMovement();
+        return this;
+    }
+    /**
+     * Method of {@link InterfaceEnemy}.
+     * @return {@link DirEnemy}.
+     */
+    @Override
+    public DirEnemy randomMovement() {
+        if (ran.nextBoolean()) {
+            if (ran.nextBoolean()) {
+                dir = DirEnemy.RIGHT;
+            } else {
+                dir  = DirEnemy.LEFT;
+            }
+        } else if (ran.nextBoolean()) {
+            dir = DirEnemy.UP;
+        } else {
+            dir = DirEnemy.DOWN;
+        }
+        return dir;
+    }
+    /**
+    * Method of {@link game.Entity}.
+    */
+    @Override
+    public void update() {
+        shotgun++;
+        if (!done) {
+            deleteList();
+            done = true;
+        }
+        if (count == CMOVIM) {
+            dir = randomMovement();
+            movement(dir);
+            count = 0;
+        } else {
+            count++;
+            movement(dir);
+            dir = checkPosition(dir);
+        }
+        if (checkShotgun(shotgun, TIMESHOT)) {
+            createShot(dir, game, MYID);
+            shotgun = 0;
+        }
+    }
+    /**
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
+     */
+    @Override
+    public void collide(final GameObject entity) {
+        switch (entity.getID()) {
+        case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
+            break;
+        default: 
+=====================================================================
+Found a 30 line (93 tokens) duplication in the following files: 
+Starting at line 101 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BossEnemy.java
+Starting at line 100 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/SmartEnemy.java
+
+        followPlayer();
+        if (checkShotgun(shotgun, TIMESHOT)) {
+            createShot(dir, game, MYID);
+            shotgun = 0;
+        }
+    }
+    /**
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
+     */
+    @Override
+    public void collide(final GameObject entity) {
+        switch (entity.getID()) {
+        case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
+            break;
+        default: 
+            life--;
+        }
+        if (life == 0) {
+            this.setDead();
+        }
+    }
+    /**
+     * Method of {@link InterfaceEnemy}.
+     */
+    @Override
+    public DirEnemy randomMovement() {
+        return null;
+    }
+}
+=====================================================================
+Found a 26 line (81 tokens) duplication in the following files: 
+Starting at line 89 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BasicEnemy.java
+Starting at line 87 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BigEnemy.java
+Starting at line 102 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BossEnemy.java
+Starting at line 101 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/SmartEnemy.java
+
+        if (checkShotgun(shotgun, TIMESHOT)) {
+            createShot(dir, game, MYID);
+            shotgun = 0;
+        }
+    }
+    /**
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
+     */
+    @Override
+    public void collide(final GameObject entity) {
+        switch (entity.getID()) {
+        case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
+            break;
+        default: 
+            life--;
+        }
+        if (life == 0) {
+            this.setDead();
+        }
+    }
+    /**
+    * Method of {@link InterfaceEnemy}.
+    */
+    @Override
+    public void followPlayer() {
+=====================================================================
+Found a 3 line (75 tokens) duplication in the following files: 
+Starting at line 97 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/AbstractEnemy.java
+Starting at line 101 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/AbstractEnemy.java
+
+            case U_R: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() + vel, DirEnemy.UP));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY(), DirEnemy.RIGHT));
+=====================================================================
+Found a 3 line (75 tokens) duplication in the following files: 
+Starting at line 105 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/AbstractEnemy.java
+Starting at line 109 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/AbstractEnemy.java
+
+            case D_R: game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() - vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() - vel, DirEnemy.DOWN));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY(), DirEnemy.RIGHT));
+=====================================================================
+Found a 3 line (64 tokens) duplication in the following files: 
+Starting at line 81 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/AbstractEnemy.java
+Starting at line 93 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/AbstractEnemy.java
+
+            case UP: game.getShots().add(new Shot(this.getPosition().getX(), this.getPosition().getY() + vel, dir));
+            game.getShots().add(new Shot(this.getPosition().getX() + vel, this.getPosition().getY() + vel, DirEnemy.U_R));
+            game.getShots().add(new Shot(this.getPosition().getX() - vel, this.getPosition().getY() + vel, DirEnemy.U_L));
+=====================================================================
+Found a 3 line (63 tokens) duplication in the following files: 
+Starting at line 132 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/GameImpl.java
+Starting at line 134 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/GameImpl.java
+
+            this.checkForCollisions(this.enemies.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
+                    this.bullets.stream().filter(b -> !b.isDead()).collect(Collectors.toList()));
+            this.checkForCollisions(this.obstacles.get().stream().filter(e -> !e.isDead()).collect(Collectors.toList()), 
+=====================================================================
+Found a 3 line (62 tokens) duplication in the following files: 
+Starting at line 43 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/Player.java
+Starting at line 36 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/obstacles/AbstractObstacle.java
+
+    public void update() {
+        this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+        this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+=====================================================================
+Found a 15 line (61 tokens) duplication in the following files: 
+Starting at line 102 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BossEnemy.java
+Starting at line 91 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/FastEnemy.java
+Starting at line 101 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/SmartEnemy.java
+
+        if (checkShotgun(shotgun, TIMESHOT)) {
+            createShot(dir, game, MYID);
+            shotgun = 0;
+        }
+    }
+    /**
+     * Method of {@link game.Entity}.
+     * @param entity {@link game.GameObject}.
+     */
+    @Override
+    public void collide(final GameObject entity) {
+        switch (entity.getID()) {
+        case SMART_ENEMY: case BASIC_ENEMY: case BIG_ENEMY: case FAST_ENEMY: case SHOOT:
+            break;
+        default: 
+=====================================================================
+Found a 4 line (60 tokens) duplication in the following files: 
+Starting at line 43 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/Player.java
+Starting at line 52 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/buffs/PowerUpImpl.java
+
+    public void update() {
+        this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+        this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+        this.getPosition().setX(Clamp.clamp(this.getPosition().getX(), WIDTH / 2, GameImpl.GAMEAREA_WIDTH - WIDTH / 2));
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 52 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/buffs/PowerUpImpl.java
+Starting at line 36 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/obstacles/AbstractObstacle.java
+
+        if (!this.activated) {
+            this.getPosition().setX(this.getPosition().getX() + this.getVelocity().getX());
+            this.getPosition().setY(this.getPosition().getY() + this.getVelocity().getY());
+=====================================================================
+Found a 12 line (54 tokens) duplication in the following files: 
+Starting at line 34 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BasicEnemy.java
+Starting at line 32 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/BigEnemy.java
+Starting at line 32 of /datadisk/danysk/Downloads/oop17-bertozzi-alessandro-giulianini-daniele-scaiano-rocco/src/game/enemy/FastEnemy.java
+
+    public BasicEnemy(final GameImpl game) {
+        super(new Pair<Integer, Integer>(0, 0), VEL, VEL, MYID, HIT);
+        this.game = game;
+        this.done = false;
+        ran = new Random();
+    }
+    /**
+     * Method of {@link InterfaceEnemy}.
+     * @return {@link AbstractEnemy}.
+     */
+    @Override 
+    public AbstractEnemy createThisEnemy() {
